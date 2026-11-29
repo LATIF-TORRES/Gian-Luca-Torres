@@ -20,7 +20,7 @@ Voraussetzung: Node.js und Playwright (`npm i playwright`, danach `npx playwrigh
   (von jsDelivr: `@anthropic-ai/sdk`, ESM-Bundle). `akhi2-test.js` braucht dazu pdf.js unter
   `tests/pdfjs/node_modules/pdfjs-dist` (`npm i pdfjs-dist@4.10.38` im Ordner `tests/pdfjs`).
 - Bildschirmfotos landen in `tests/shots/`. Diesen Ordner vorher anlegen.
-- In jedem Test steht `gesehenVersion: '5.19'`. Nach einer neuen Version diese Zahl in allen Tests anpassen,
+- In jedem Test steht `gesehenVersion: '5.20'`. Nach einer neuen Version diese Zahl in allen Tests anpassen,
   sonst verdeckt das Fenster „Das ist neu“ die Knöpfe.
 
 ## Was welcher Test prüft

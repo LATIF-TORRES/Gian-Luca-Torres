@@ -39,7 +39,8 @@ S = {
 def P(t, st="p"): return Paragraph(t, S[st])
 def H1(t): return P(t, "h1")
 def H2(t): return P(t, "h2")
-def C(t): return Paragraph(t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\n", "<br/>"), S["code"])
+from reportlab.platypus import Preformatted
+def C(t): return Preformatted(t, S["code"])
 
 LISTE = ParagraphStyle("liste", parent=S["p"], leftIndent=16, bulletIndent=3, bulletFontName="Sans-Bold", bulletColor=GOLD, spaceAfter=3)
 def liste(punkte, nummern=False):
@@ -66,7 +67,7 @@ def tabelle(kopf, zeilen, breiten):
 def seite(c, doc):
     c.saveState()
     c.setFont("Sans", 7.5); c.setFillColor(GRAU)
-    c.drawString(18 * mm, 10 * mm, "A&T · Übergabe-Dokument · Version 5.19")
+    c.drawString(18 * mm, 10 * mm, "A&T · Übergabe-Dokument · Version 5.20")
     c.drawRightString(A4[0] - 18 * mm, 10 * mm, "Seite %d" % doc.page)
     c.setStrokeColor(GOLD); c.setLineWidth(0.6); c.line(18 * mm, 13.5 * mm, A4[0] - 18 * mm, 13.5 * mm)
     c.restoreState()
@@ -79,16 +80,16 @@ def A(x):
 # ---------- Titel ----------
 A(Spacer(1, 18 * mm))
 A(P("A&amp;T · Amanah &amp; Tijara", "titel"))
-A(P("Übergabe-Dokument für die Weiterentwicklung<br/>Stand: Version 5.19 · 29. November 2026", "unter"))
+A(P("Übergabe-Dokument für die Weiterentwicklung<br/>Stand: Version 5.20 · 29. November 2026", "unter"))
 A(P("<b>Wofür dieses Dokument ist:</b> Es beschreibt das ganze KI-System A&amp;T so, dass eine andere Person (Entwicklerin, Entwickler "
     "oder eine KI wie Claude) es verstehen, betreiben und weiterentwickeln kann: Ziel und Regeln, Aufbau, alle Funktionen, "
     "wie man eine neue Version veröffentlicht, wie man testet, was sicher bleiben muss und was noch offen ist.", "kasten"))
 A(P("<b>Nicht enthalten (bewusst):</b> API-Schlüssel, Passwörter, der Besitzer-Code und persönliche Daten. "
-    "Diese gibt die Besitzerin oder der Besitzer bei Bedarf separat und persönlich weiter (siehe Kapitel 9).", "kasten"))
+    "Diese gibt die Besitzerin oder der Besitzer bei Bedarf separat und persönlich weiter (siehe Kapitel 9 und 10).", "kasten"))
 A(H1("Inhalt"))
 A(liste(["Was A&amp;T ist und welche Regeln gelten", "Wo alles liegt", "Technischer Aufbau", "Dateien und ihre Aufgaben",
          "Funktionen im Detail", "Depot und selbstständiger Handel", "Eine neue Version veröffentlichen", "Testen",
-         "Sicherheit, Schlüssel und Besitzer-Code", "Bekannte Grenzen und offene Punkte", "Spickzettel: wichtige Funktionen im Code"], True))
+         "Sicherheit, Schlüssel und Besitzer-Code", "Versteckte Funktion: der Besitzer-Modus", "Bekannte Grenzen und offene Punkte", "Spickzettel: wichtige Funktionen im Code"], True))
 
 # ---------- 1 ----------
 A(PageBreak())
@@ -268,7 +269,70 @@ A(liste([
 ]))
 
 # ---------- 10 ----------
-A(H1("10. Bekannte Grenzen und offene Punkte"))
+A(H1("10. Versteckte Funktion: der Besitzer-Modus"))
+A(P("A&amp;T hat eine versteckte Funktion: den <b>Besitzer-Modus</b>. Kundinnen und Kunden sehen sie nicht. Nur wer den geheimen "
+    "Besitzer-Code kennt, schaltet damit das Depot und weitere Profi-Funktionen frei. So kann dieselbe App an Kunden gehen, ohne dass "
+    "diese an Aktienhandel, Überweisungen oder Echtgeld-Vorschläge kommen."))
+A(H2("So schaltet man ihn frei"))
+A(liste([
+    "Tab <b>„Ich“</b> öffnen und ganz nach unten zur Karte <b>„Daten“</b> scrollen.",
+    "<b>Fünfmal</b> auf die Zeile mit der Versionsnummer tippen („A&amp;T Version …“). Erst dann erscheint ein Eingabefeld.",
+    "Den Besitzer-Code eingeben (Form AT-XXXX-XXXX-XXXX). Gross- und Kleinschreibung, Leerzeichen und fehlende Bindestriche spielen keine Rolle.",
+    "Auf <b>„Freischalten“</b> tippen. Neben der Versionsnummer steht danach „Besitzer-Modus“, oben erscheint der Tab <b>„Depot“</b>.",
+], True))
+A(P("Der Modus gilt pro Gerät und Browser. Er bleibt nach dem Schliessen erhalten. Eine Sicherung „mit Schlüsseln“ nimmt ihn mit, "
+    "eine normale Sicherung nicht. Ausschalten: unter „Ich“ → „Besitzer-Modus ausschalten“. Die Depot-Daten bleiben dabei gespeichert."))
+A(H2("Was er freischaltet"))
+A(tabelle(["Bereich", "Was dazukommt"], [
+    ["Tab „Depot“", "Übungs-Depot, Halal-Liste (3'624 Aktien), Fonds, Scanner, selbstständiger Handel, Bilanz, Yuh-Echtgeld-Vorschläge"],
+    ["Tab „Geld“", "Karte „Überweisungen“: Zahlungen vorbereiten (IBAN-Prüfung, ausgeführt wird in der Bank-App)"],
+    ["Mentor", "Modus „Halal-Trader“"],
+    ["KI-Werkzeuge", "kurs_abfragen, halal_pruefen, halal_liste_suchen, kandidaten_scannen, depot_anzeigen, order_aufgeben, ueberweisung_vorbereiten"],
+    ["Regeln der KI", "zusätzliche Depot-Regeln (DEPOT_AUFTRAG) und der Depot-Stand im Kontext jeder Frage"],
+    ["Akhi-Dashboard", "Zeilen „Übungs-Depot“, „US-Börse“ und „Yuh-Vorschläge“"],
+    ["„Das ist neu“", "Einträge mit besitzer: true sehen nur Besitzer"],
+], [34, 140]))
+A(H2("So funktioniert es technisch"))
+A(liste([
+    "<b>Schalter:</b> Z.einstellungen.besitzer (true oder false). Abfrage überall mit <b>istBesitzer()</b> (speicher.js).",
+    "<b>Prüfung:</b> besitzerCodePruefen(code) in depot.js. Der eingegebene Code wird vereinheitlicht (besitzerCodeNormal) und mit SHA-256 gehasht. Stimmt der Hash mit <b>BESITZER_HASH</b> überein, ist der Code richtig. Der Code selbst steht nirgends im Programm.",
+    "<b>Anzeige:</b> besitzerAnzeigen() in app.js blendet Tab, Knöpfe und Modi ein oder aus. Die fünf Klicks zählt versionKlicks.",
+    "<b>Schutz im Programm:</b> Auch die KI-Werkzeuge prüfen istBesitzer(). Ohne Besitzer-Modus gibt es sie gar nicht.",
+], False))
+A(H2("Code wechseln"))
+A(P("Neuen Code wählen (Form AT-XXXX-XXXX-XXXX), Hash berechnen, in depot.js bei BESITZER_HASH eintragen, neue Version veröffentlichen "
+    "(Kapitel 7). Geräte, die schon freigeschaltet sind, bleiben es. Neue Geräte brauchen den neuen Code. Den Code nie als Beispiel in "
+    "Kommentare, Tests oder Dokumente schreiben: Das Repo ist öffentlich."))
+A(C("echo -n \"AT-ABCD-EFGH-IJKL\" | sha256sum      # Beispiel-Code, nicht den echten verwenden"))
+A(H2("Eine solche versteckte Funktion in eine andere App einbauen"))
+A(liste([
+    "Einen Schalter im gespeicherten Zustand anlegen (z. B. einstellungen.besitzer = false) und eine Funktion istBesitzer().",
+    "Einen unauffälligen Auslöser bauen (z. B. fünfmal auf die Versionsnummer tippen), der ein Eingabefeld zeigt.",
+    "Nur den SHA-256-Hash des Codes im Programm speichern und die Eingabe damit vergleichen.",
+    "Alle geschützten Ansichten, Knöpfe und KI-Werkzeuge an istBesitzer() koppeln, nicht nur verstecken.",
+    "Einen Knopf zum Ausschalten anbieten.",
+], True))
+A(C("""const HASH = "…";                          // sha256 des Codes
+async function sha256(t) {
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t));
+  return [...new Uint8Array(b)]
+    .map(x => x.toString(16).padStart(2, "0")).join("");
+}
+let klicks = 0;
+version.onclick = () => { if (++klicks >= 5) codeFeld.hidden = false; };
+codeForm.onsubmit = async e => {
+  e.preventDefault();
+  const h = await sha256(codeFeld.value.trim().toUpperCase());
+  if (h === HASH) {
+    zustand.besitzer = true;
+    speichern();
+    anzeigen();
+  }
+};"""))
+A(P("Hinweis: Ein versteckter Modus in einer Web-App schützt vor neugierigen Kunden, aber nicht vor Fachleuten, die den Code der Seite "
+    "lesen. Echte Geheimnisse (Schlüssel, Geld) gehören darum nie in die App selbst. Bei A&amp;T liegen sie nur auf dem Gerät der Person.", "klein"))
+
+A(H1("11. Bekannte Grenzen und offene Punkte"))
 A(tabelle(["Thema", "Stand / Idee"], [
     ["Handel läuft nur bei offener App", "Idee: Cloud-Version über GitHub Actions (alle 30 Min. während der Börsenzeit, Ergebnisse ins Repo)"],
     ["Bilanz auswerten", "Übungs-Depot 2 bis 4 Wochen laufen lassen, dann Profit-Faktor und SPUS-Vergleich prüfen"],
@@ -282,7 +346,7 @@ A(tabelle(["Thema", "Stand / Idee"], [
 ], [46, 128]))
 
 # ---------- 11 ----------
-A(H1("11. Spickzettel: wichtige Funktionen im Code"))
+A(H1("12. Spickzettel: wichtige Funktionen im Code"))
 A(tabelle(["Funktion", "Datei", "Wozu"], [
     ["grundauftrag(name)", "daten.js", "Systemanweisung der KI"],
     ["auftragAktuell(chat, name)", "daten.js", "bringt bestehende Gespräche auf die aktuellen Regeln"],

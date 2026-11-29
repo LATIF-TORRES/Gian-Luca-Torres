@@ -8,7 +8,7 @@
  */
 
 // SHA-256 des Besitzer-Codes. Der Code selbst steht nirgends im Programm.
-var BESITZER_HASH = "c67da2576ce17843d0803fd0d5b0ae96b3db7cab9f146f3be12372b9ea3d4eaa";
+var BESITZER_HASH = "e7a696b3e80bd0a8ff4bba16effc02a9b2e62ae20032528d200ef698e9720bb7";
 
 // Kleine SHA-256-Funktion (funktioniert auch, wenn crypto.subtle fehlt, z. B. bei file://).
 function sha256(text) {
@@ -35,7 +35,7 @@ function sha256(text) {
   }
   return H.map(function (v) { return ("00000000" + (v >>> 0).toString(16)).slice(-8); }).join("");
 }
-// Toleriert Leerzeichen, fehlende Bindestriche und Kleinbuchstaben (Handy-Tastatur): "at pebl…" = "AT-PEBL-…"
+// Toleriert Leerzeichen, fehlende Bindestriche und Kleinbuchstaben (Handy-Tastatur): "at abcd efgh ijkl" = "AT-ABCD-EFGH-IJKL"
 function besitzerCodeNormal(code) {
   var z = String(code || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
   return /^AT[A-Z0-9]{12}$/.test(z) ? "AT-" + z.slice(2, 6) + "-" + z.slice(6, 10) + "-" + z.slice(10, 14) : String(code || "").trim().toUpperCase();
