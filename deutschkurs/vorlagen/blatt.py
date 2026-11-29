@@ -105,7 +105,7 @@ def write_lines(c, x, y, width, n, gap=9 * mm, sol_lines=None, size=10):
 
 def merkkasten(c, y, title, lines, size=9.5):
     """Grauer Kasten; die Höhe ergibt sich aus dem Text."""
-    rows = [split_lines(ln, W - 8 * mm, size) for ln in lines]
+    rows = [split_lines(ln, W - 8 * mm, size, "Sans-Bold" if ln.startswith("**") else "Sans") for ln in lines]
     lead = size * 1.38
     h = 12 * mm + sum(len(r) for r in rows) * lead + len(rows) * 0.5 * mm
     c.setFillColor(SOFT)
@@ -114,9 +114,9 @@ def merkkasten(c, y, title, lines, size=9.5):
     c.roundRect(L, y - h, W, h, 3 * mm, stroke=1, fill=1)
     text(c, L + 4 * mm, y - 6.5 * mm, title, 11.5, "Sans-Bold")
     yy = y - 12 * mm
-    for r in rows:
+    for src, r in zip(lines, rows):
+        bold = src.startswith("**")
         for ln in r:
-            bold = ln.startswith("**")
             text(c, L + 4 * mm, yy, ln.lstrip("*"), size, "Sans-Bold" if bold else "Sans")
             yy -= lead
         yy -= 0.5 * mm
