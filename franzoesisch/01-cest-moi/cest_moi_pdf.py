@@ -4,6 +4,7 @@ Aufruf:  python3 cest_moi_pdf.py
 Ausgabe:
   cest-moi-uebungsblatt.pdf    / cest-moi-uebungsblatt-loesungen.pdf
   cest-moi-lernkontrolle.pdf   / cest-moi-lernkontrolle-loesungen.pdf
+  cest-moi-lernkontrolle-2.pdf / cest-moi-lernkontrolle-2-loesungen.pdf  (schwieriger)
 
 Lernziele (Blatt der Lehrperson):
   1. Wörtli S. 51 lesen, verstehen und richtig schreiben
@@ -616,10 +617,170 @@ def t_page3(c, sol):
     c.showPage()
 
 
+# ===========================================================================
+# Lernkontrolle 2 (schwieriger): weniger Hilfen, ganze Sätze, Fallen bei mon/ma/mes
+# ===========================================================================
+T2_FIG = ["tête", "cheveux", "yeux", "nez", "bouche", "bras", "doigt", "ventre", "jambe", "pied"]
+T2_FD = [SENT["bike"], SENT["patinage"], SENT["passion"], HOBBY["cartes"], HOBBY["athle"], HOBBY["gym"]]
+T2_DF = [(de, fr) for fr, de in [SENT["escalade"], ("J'adore dessiner.", "Ich liebe zeichnen."), HOBBY["photos"],
+                                 HOBBY["console"], HOBBY["guitare"], HOBBY["voile"], HOBBY["bricoler"],
+                                 SENT["entraine"]]]
+T2_POSS = [  # (Deutsch, Person, Nomen, Geschlecht, Warum)
+    ("mein Ohr", "je", "oreille", "f", "l'oreille: weiblich, aber vor Vokal mon"),
+    ("deine Augen", "tu", "yeux", "pl", "les yeux: Mehrzahl"),
+    ("sein Knie", "il", "genou", "m", "le genou: männlich"),
+    ("ihre Hand", "il", "main", "f", "la main: weiblich"),
+    ("mein Hals", "je", "cou", "m", "le cou: männlich"),
+    ("ihre Haare", "il", "cheveux", "pl", "les cheveux: Mehrzahl"),
+    ("dein Mund", "tu", "bouche", "f", "la bouche: weiblich"),
+    ("seine Nase", "il", "nez", "m", "le nez: männlich, auch wenn es «seine» heisst"),
+    ("ihr Bauch", "il", "ventre", "m", "le ventre: männlich, auch wenn es «ihr» heisst"),
+    ("deine Schule", "tu", "école", "f", "l'école: weiblich, aber vor Vokal ton"),
+]
+T2_FACTS = [("In welcher Stadt wohnt Vincent?", "in Montreuil"),
+            ("In welcher Stadt wohnt Shemsi?", "in Casablanca"),
+            ("Was möchte Akim später werden? Schreibe 2 Berufe.", "Bankier oder Arzt"),
+            ("Welches Schulfach mag Turereura am liebsten?", "Naturwissenschaft (la science)"),
+            ("Wie oft pro Woche trainiert Akim Karate?", "3-mal pro Woche"),
+            ("Wovon träumt Turereura?", "als Tänzerin um die Welt reisen")]
+T2_QUOTE = [("«Ma passion, c'est ma collection de cailloux.»", "Vincent"),
+            ("«Mon cheval s'appelle Jupiter.»", "Shemsi"),
+            ("«Quand je danse, je me sens heureuse et libre.»", "Turereura"),
+            ("«Le karaté m'enseigne comment me défendre.»", "Akim")]
+T2_OWN = [("J'aime", "jouer de la guitare."), ("J'adore", "la luge."), ("J'ai une passion:", "le patinage.")]
+T2_SPEAK = ["les yeux", "l'oreille", "le genou", "le doigt", "les cheveux", "la jambe", "la gymnastique",
+            "prendre des photos", "J'aime l'escalade.", "Je m'entraîne."]
+T2_SPEAK_TIP = {"les yeux": "lesjö", "l'oreille": "lorej", "le genou": "lö schönu", "le doigt": "lö dua",
+                "les cheveux": "le schöwö", "la jambe": "la schãb (durch die Nase)", "la gymnastique": "la schimnastik",
+                "prendre des photos": "prãdr de foto", "J'aime l'escalade.": "schäm lesskalad",
+                "Je m'entraîne.": "schö mãträn"}
+T2_POINTS = {1: len(T2_FIG), 2: len(T2_FD), 3: len(T2_DF), 4: len(T2_POSS), 5: len(T2_FACTS) + len(T2_QUOTE),
+             6: 2 * len(T2_OWN), 7: len(T2_SPEAK)}
+T2_TOTAL = sum(T2_POINTS.values())
+assert all(name in KID_NAMES for _, name in T2_QUOTE)
+SUB2 = "Französisch · Mille feuilles 4.1 · C'est moi · Lernkontrolle 2"
+
+
+def t2_page1(c, sol):
+    header(c, "Lernkontrolle Französisch", SUB2 + " · Seite 1", name_fields=not sol)
+    y = PAGE_H - 38 * mm
+    y = task_head(c, y, 1, "Le corps: der Körper",
+                  "Schreibe zu jeder Nummer das französische Wort mit le, la, l' oder les auf.", goal(1),
+                  points=T2_POINTS[1])
+    oy = y - 113 * mm
+    draw_body(c, L + W / 2, oy)
+    body_labels(c, L + W / 2, oy, T2_FIG, sol)
+    y = oy - 10 * mm
+    y = task_head(c, y, 2, "Französisch → Deutsch", "Schreibe auf Deutsch, was es heisst.", goal(2),
+                  points=T2_POINTS[2])
+    y = pair_rows(c, y, T2_FD, sol, cols=1, label_w=75 * mm, size=10)
+    footer_note(c, sol, 1, y)
+    c.showPage()
+
+
+def t2_page2(c, sol):
+    header(c, "Lernkontrolle Französisch", SUB2 + " · Seite 2", name_fields=False)
+    y = PAGE_H - 38 * mm
+    y = task_head(c, y, 3, "Deutsch → Französisch",
+                  "Schreibe auf Französisch. Schreibe bei Nomen le, la, l' oder les dazu.", goal(1, 2),
+                  points=T2_POINTS[3])
+    y = pair_rows(c, y, T2_DF, sol, cols=1, label_w=65 * mm, size=10) - 4 * mm
+    y = task_head(c, y, 4, "mon, ma, mes · ton, ta, tes · son, sa, ses",
+                  "Schreibe das richtige Wort in die Lücke. Achtung: Es gibt Fallen!  "
+                  "Denke daran: Das französische Nomen entscheidet, nicht das deutsche Wort.", goal(4),
+                  points=T2_POINTS[4])
+    for i, (de, person, noun, g, why) in enumerate(T2_POSS):
+        xx = L + 9 * mm
+        text(c, xx, y, f"{'abcdefghij'[i]})  {de}", 10)
+        text(c, xx + 40 * mm, y, "=", 10)
+        answer(c, xx + 47 * mm, y, 15 * mm, sol, poss(person, noun, g))
+        text(c, xx + 64 * mm, y, noun, 10)
+        if sol:
+            text(c, xx + 88 * mm, y, why, 8, "Sans", SOL)
+        y -= 8.5 * mm
+    footer_note(c, sol, 2, y)
+    c.showPage()
+
+
+def t2_page3(c, sol):
+    header(c, "Lernkontrolle Französisch", SUB2 + " · Seite 3", name_fields=False)
+    y = PAGE_H - 38 * mm
+    y = task_head(c, y, 5, "Die Kinder aus dem magazine",
+                  "a) Beantworte die Frage auf Deutsch. Ein paar Wörter genügen.  "
+                  "b) Wer sagt das? Schreibe den Namen auf: Akim, Shemsi, Vincent oder Turereura.", goal(5),
+                  points=T2_POINTS[5])
+    text(c, L + 9 * mm, y, "a)", 10, "Sans-Bold", FIG)
+    for q, a in T2_FACTS:
+        text(c, L + 16 * mm, y, q, 10)
+        answer(c, R - 62 * mm, y, 62 * mm, sol, a, 9.5)
+        y -= 8.5 * mm
+    y -= 2 * mm
+    text(c, L + 9 * mm, y, "b)", 10, "Sans-Bold", FIG)
+    for q, a in T2_QUOTE:
+        text(c, L + 16 * mm, y, q, 10)
+        answer(c, R - 38 * mm, y, 38 * mm, sol, a)
+        y -= 8.5 * mm
+    if sol:
+        y = wrap(c, L + 9 * mm, y + 3 * mm, "a) Auch richtig: Antworten auf Französisch oder mit anderen Worten, wenn "
+                 "der Inhalt stimmt (z. B. «Er will Arzt werden» = ½ P., weil nur 1 Beruf).", W - 9 * mm, 8.5,
+                 color=SOL) - 1 * mm
+    y -= 4 * mm
+
+    y = task_head(c, y, 6, "Meine Hobbys",
+                  "Schreibe 3 Sätze über deine Hobbys auf Französisch. Ergänze jeden Satz mit einem anderen Hobby "
+                  "von Seite 51.", goal(1, 2), points=T2_POINTS[6])
+    for a, ex in T2_OWN:
+        text(c, L + 9 * mm, y, a, 11)
+        answer(c, L + 9 * mm + pdfmetrics.stringWidth(a, "Sans", 11) + 2 * mm, y, 85 * mm, sol, ex)
+        y -= 10 * mm
+    if sol:
+        y = wrap(c, L + 9 * mm, y + 4 * mm, "Beispiel. Viele Lösungen sind richtig. Je 2 Punkte: 1 Punkt für ein "
+                 "passendes Hobby von Seite 51, 1 Punkt für die richtige Schreibweise mit Begleiter und Punkt.",
+                 W - 9 * mm, 8.5, color=SOL)
+    footer_note(c, sol, 3, y)
+    c.showPage()
+
+
+def t2_page4(c, sol):
+    header(c, "Lernkontrolle Französisch", SUB2 + " · Seite 4", name_fields=False)
+    y = PAGE_H - 38 * mm
+    y = task_head(c, y, 7, "Laut vorlesen",
+                  "Lies jedes Wort und jeden Satz laut vor. Die Lehrperson hört zu und macht ein Häkchen, wenn die "
+                  "Aussprache stimmt.", goal(3), points=T2_POINTS[7])
+    for w_ in T2_SPEAK:
+        checkbox(c, L + 9 * mm, y)
+        text(c, L + 15 * mm, y, w_, 11, "Sans-Bold")
+        if sol:
+            text(c, L + 15 * mm + pdfmetrics.stringWidth(w_, "Sans-Bold", 11) + 3 * mm, y, f"«{T2_SPEAK_TIP[w_]}»",
+                 8.5, "Sans", SOL)
+        y -= 9 * mm
+    y -= 4 * mm
+    c.setStrokeColor(INK)
+    c.setLineWidth(1)
+    c.roundRect(R - 66 * mm, y - 9 * mm, 66 * mm, 13 * mm, 3 * mm, stroke=1, fill=0)
+    text(c, R - 62 * mm, y - 3.6 * mm, f"Total:  _____ / {T2_TOTAL} Punkte", 11.5, "Sans-Bold")
+    if sol:
+        yy = y
+        text(c, L, yy, "Bewertung", 10, "Sans-Bold", SOL)
+        for ln in ["Punkte: " + " · ".join(f"{k}: {v}" for k, v in T2_POINTS.items()),
+                   "Aufgabe 1 und 3: Der Begleiter (le, la, l', les) gehört dazu.",
+                   "Nur das Nomen statt des ganzen Ausdrucks (randonnée statt faire de la randonnée): ½ Punkt.",
+                   "Kleine Schreibfehler (z. B. fehlender Akzent): ½ Punkt.",
+                   f"Richtwert: ab {round(T2_TOTAL * 0.9)} P. sehr gut · ab {round(T2_TOTAL * 0.78)} P. gut · "
+                   f"ab {round(T2_TOTAL * 0.62)} P. Lernziele erreicht."]:
+            yy -= 4.2 * mm
+            text(c, L, yy, ln, 8, "Sans", SOL)
+        y = min(y - 9 * mm, yy)
+    footer_note(c, sol, 4, y)
+    c.showPage()
+
+
 def build():
     for stem, title, pages in [("cest-moi-uebungsblatt", "Übungsblatt Französisch: C'est moi",
                                 u_pages()),
-                               ("cest-moi-lernkontrolle", "Lernkontrolle Französisch: C'est moi", [t_page1, t_page2, t_page3])]:
+                               ("cest-moi-lernkontrolle", "Lernkontrolle Französisch: C'est moi", [t_page1, t_page2, t_page3]),
+                               ("cest-moi-lernkontrolle-2", "Lernkontrolle 2 Französisch: C'est moi",
+                                [t2_page1, t2_page2, t2_page3, t2_page4])]:
         for sol in (False, True):
             build_pdf(OUT_DIR / (stem + ("-loesungen" if sol else "") + ".pdf"), title, pages, sol)
 
