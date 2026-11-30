@@ -8,7 +8,7 @@
  */
 
 // SHA-256 des Besitzer-Codes. Der Code selbst steht nirgends im Programm.
-var BESITZER_HASH = "c67da2576ce17843d0803fd0d5b0ae96b3db7cab9f146f3be12372b9ea3d4eaa";
+var BESITZER_HASH = "72acf43a27d0f64cbf9c7bf286b0a151b9598137b2aae71174e0918bb83c671b";
 
 // Kleine SHA-256-Funktion (funktioniert auch, wenn crypto.subtle fehlt, z. B. bei file://).
 function sha256(text) {
