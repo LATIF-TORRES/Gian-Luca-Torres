@@ -353,7 +353,7 @@
     v.querySelectorAll(".kopieren").forEach(function (btn) {
       btn.onclick = function () { kopieren(btn.closest(".blase").querySelector(".md").innerText); };
     });
-    $("#kosten").textContent = c && c.anbieter === "lokal" ? "Lokal · kostenlos, ohne Limit" : c && c.anbieter === "gemini" ? "Gemini · kostenlos" : c && c.kosten ? "Gespräch ca. $" + c.kosten.toFixed(3) : "";
+    $("#kosten").textContent = c && c.anbieter === "lokal" ? "Lokal · kostenlos, ohne Limit" : c && c.anbieter === "abo" ? "Claude über dein Abo · keine Extra-Kosten" : c && c.anbieter === "gemini" ? "Gemini · kostenlos" : c && c.kosten ? "Gespräch ca. $" + c.kosten.toFixed(3) : "";
     v.scrollTop = v.scrollHeight;
     window.scrollTo(0, document.body.scrollHeight);
   }
@@ -384,7 +384,7 @@
     if (c && (c.anbieter || "claude") !== e.anbieter && c.nachrichten.length) {
       // Anderer Anbieter: neues Gespräch, weil die Formate verschieden sind.
       Z.aktiverChat = null;
-      toast("Neues Gespräch mit " + ({ claude: "Claude", gemini: "Gemini", lokal: "der lokalen KI" })[e.anbieter] + ".");
+      toast("Neues Gespräch mit " + ({ claude: "Claude", gemini: "Gemini", lokal: "der lokalen KI", abo: "Claude (Abo)" })[e.anbieter] + ".");
     }
     c = aktiverChat(true);
     auftragAktuell(c, e.kiName || STANDARD_NAME);
@@ -400,8 +400,8 @@
     var neueTeile = c.anbieter === "gemini" ? [{ text: kontext }, { text: text }] : [{ type: "text", text: kontext }, { type: "text", text: text }];
     var angehaengt = !!(letzteN && letzteN.role === "user");
     var vorher = angehaengt ? JSON.stringify(letzteN) : null;
-    if (c.anbieter === "lokal") {
-      // Ollama: Text als eine Zeichenkette; _anzeige ist nur für die Anzeige.
+    if (c.anbieter === "lokal" || c.anbieter === "abo") {
+      // Ollama und Claude-Abo: Text als eine Zeichenkette; _anzeige ist nur für die Anzeige.
       if (angehaengt) {
         letzteN.content += "\n\n" + kontext + "\n\n" + text;
         letzteN._anzeige = (letzteN._anzeige ? letzteN._anzeige + "\n" : "") + text;
@@ -645,6 +645,7 @@
   function anbieterZeigen() {
     var a = Z.einstellungen.anbieter;
     $("#zugang-lokal").classList.toggle("versteckt", a !== "lokal");
+    $("#zugang-abo").classList.toggle("versteckt", a !== "abo");
     $("#zugang-gemini").classList.toggle("versteckt", a !== "gemini");
     $("#info-gemini").classList.toggle("versteckt", a !== "gemini");
     $("#zugang-claude").classList.toggle("versteckt", a !== "claude");
@@ -687,6 +688,17 @@
     });
   }
   $("#lokal-pruefen").onclick = function () { lokalStatusPruefen(false); };
+  function aboStatusPruefen() {
+    var st = $("#abo-status");
+    st.className = "klein-text leise"; st.textContent = "Prüfe …";
+    return aboPruefen().then(function (p) {
+      st.className = "klein-text " + (p.ok ? "plus" : "minus");
+      st.textContent = p.ok ? "✓ Verbunden. A&T antwortet jetzt mit Claude über dein Abo."
+        : "Keine Verbindung. Starte das KI-Gehirn (Doppelklick auf „KI-Gehirn“ auf dem Desktop) und tipp dann nochmal auf „Verbindung prüfen“.";
+      return p;
+    });
+  }
+  $("#abo-pruefen").onclick = aboStatusPruefen;
   $("#modelle-laden").onclick = function () {
     var k = Z.einstellungen.geminiSchluessel;
     if (!k) { toast("Zuerst den Gemini-Schlüssel eintragen."); return; }
@@ -736,7 +748,7 @@
         speichern();
       }
       if (k === "geminiSchluessel" && wert && !Z.einstellungen.geminiModell) $("#modelle-laden").click();
-      if (k === "anbieter") { Z.einstellungen.anbieterManuell = true; speichern(); anbieterZeigen(); heuteZeigen(); if (wert === "lokal") lokalStatusPruefen(false); }
+      if (k === "anbieter") { Z.einstellungen.anbieterManuell = true; speichern(); anbieterZeigen(); heuteZeigen(); if (wert === "lokal") lokalStatusPruefen(false); if (wert === "abo") aboStatusPruefen(); }
     });
   });
   $("#e-weckwort").onchange = function () {

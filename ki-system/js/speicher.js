@@ -285,7 +285,7 @@ function kontextFuerKi() {
 
 function hatSchluessel() {
   var e = Z.einstellungen;
-  if (e.anbieter === "lokal") return true; // braucht keinen Schlüssel
+  if (e.anbieter === "lokal" || e.anbieter === "abo") return true; // braucht keinen Schlüssel
   return e.anbieter === "claude" ? !!e.schluessel : !!e.geminiSchluessel;
 }
 

@@ -68,7 +68,7 @@ function dokumentSpeichern(titel, art, inhalt, verbessert) {
 }
 function dokumentPruefen(art, inhalt) {
   var a = Z.einstellungen.anbieter;
-  return a !== "claude" && /plan|Plan|Konzept/.test(art || "") && inhalt.length > 600 && typeof kiEinfach === "function";
+  return a !== "claude" && a !== "abo" && /plan|Plan|Konzept/.test(art || "") && inhalt.length > 600 && typeof kiEinfach === "function";
 }
 async function dokumentVerbessern(titel, art, inhalt) {
   var system = "Du bist ein strenger Prüfer: erfahrener Investor, Schweizer Treuhänder und Scharia-Berater in einer Person. Du verbesserst Geschäftsdokumente, bis sie auf dem Niveau einer Top-Unternehmensberatung sind. Schweizer Rechtschreibung (ss statt ß), Beträge in CHF.";
@@ -349,7 +349,7 @@ var Akhi = (function () {
       zeilen.push(["US-Börse", boerseOffen() ? "offen" : "geschlossen"]);
       if (typeof yuhAn === "function" && yuhAn()) zeilen.push(["Yuh-Vorschläge", String(yuhOffen().length)]);
     }
-    zeilen.push(["KI", { lokal: "Lokal", gemini: "Gemini", claude: "Claude" }[e.anbieter] || "–"]);
+    zeilen.push(["KI", { lokal: "Lokal", gemini: "Gemini", claude: "Claude", abo: "Claude (Abo)" }[e.anbieter] || "–"]);
     $("#akhi-werte").innerHTML = zeilen.map(function (z) { return "<div class='akhi-wert'><span>" + esc(z[0]) + "</span><strong>" + esc(z[1]) + "</strong></div>"; }).join("");
   }
 
@@ -501,7 +501,7 @@ var Akhi = (function () {
     var letzte = c.nachrichten[c.nachrichten.length - 1];
     if (letzte && letzte.role === "user") c.nachrichten.pop();
     if (c.anbieter === "gemini") c.nachrichten.push({ role: "user", parts: [{ text: kontext }, { text: text }] });
-    else if (c.anbieter === "lokal") c.nachrichten.push({ role: "user", content: kontext + "\n\n" + text, _anzeige: text });
+    else if (c.anbieter === "lokal" || c.anbieter === "abo") c.nachrichten.push({ role: "user", content: kontext + "\n\n" + text, _anzeige: text });
     else c.nachrichten.push({ role: "user", content: [{ type: "text", text: kontext }, { type: "text", text: text }] });
     letzteFrage = String(text).split("<rat_der_kis>")[0].slice(0, 300); $("#akhi-feedback").classList.add("versteckt");
     if (!vorAktion) $("#akhi-du").textContent = "„" + (text.charAt(0).toUpperCase() + text.slice(1)).slice(0, 200) + (text.length > 200 ? " …" : "") + "“";

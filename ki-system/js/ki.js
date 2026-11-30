@@ -123,6 +123,7 @@ function fehlerText(sdk, e) {
  */
 function antwortHolen(chat, cb) {
   if (chat.anbieter === "lokal") return antwortLokal(chat, cb);
+  if (chat.anbieter === "abo") return antwortAbo(chat, cb);
   return chat.anbieter === "gemini" ? antwortGemini(chat, cb) : antwortClaude(chat, cb);
 }
 

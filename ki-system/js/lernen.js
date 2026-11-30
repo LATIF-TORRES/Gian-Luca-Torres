@@ -138,6 +138,7 @@ async function kiEinfach(system, text) {
   var a = Z.einstellungen.anbieter;
   if (a === "claude") return ratClaude(text, system);
   if (a === "lokal") return ratLokal(text, system);
+  if (a === "abo") return ratAbo(text, system);
   return ratGemini(text, system);
 }
 

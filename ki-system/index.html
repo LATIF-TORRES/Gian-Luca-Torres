@@ -343,11 +343,19 @@
           <div class="formular">
             <label>KI-Anbieter
               <select id="e-anbieter">
+                <option value="abo">Claude über mein Abo · am klügsten, keine Extra-Kosten (nur auf diesem PC)</option>
                 <option value="claude">Claude · empfohlen, am klügsten (wenige Rappen pro Antwort)</option>
                 <option value="lokal">Lokal auf deinem PC · kostenlos, ohne Limit</option>
                 <option value="gemini">Google Gemini · kostenlos mit Limit</option>
               </select>
             </label>
+          </div>
+          <div id="zugang-abo" class="zugang">
+            <div class="formular">
+              <button type="button" class="knopf klein" id="abo-pruefen">Verbindung prüfen</button>
+            </div>
+            <p id="abo-status" class="klein-text leise"></p>
+            <p class="leise klein-text">A&amp;T fragt Claude über dein Claude-Abo, mit Hilfe des KI-Gehirns auf diesem PC. Du brauchst keinen Schlüssel und zahlst nichts extra. Das KI-Gehirn muss dafür laufen (Doppelklick auf „KI-Gehirn“ auf dem Desktop). Auf dem Handy und für Kundinnen und Kunden geht das nicht.</p>
           </div>
           <div id="zugang-lokal" class="zugang">
             <div class="formular">
@@ -580,6 +588,7 @@
   <script src="js/ki.js"></script>
   <script src="js/gemini.js"></script>
   <script src="js/lokal.js"></script>
+  <script src="js/abo.js"></script>
   <script src="js/stimme.js"></script>
   <script src="js/einrichtung.js"></script>
   <script src="js/neuigkeiten.js"></script>

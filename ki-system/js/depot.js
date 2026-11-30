@@ -999,7 +999,7 @@ async function autoRunde(test) {
 // Eine Nachricht an die KI in der Handelsrunde; gibt Text, ausgeführte Orders und Fehler zurück.
 async function autoFragen(chat, frage, kontext) {
   if (chat.anbieter === "gemini") chat.nachrichten.push({ role: "user", parts: (kontext ? [{ text: kontext }] : []).concat([{ text: frage }]) });
-  else if (chat.anbieter === "lokal") chat.nachrichten.push({ role: "user", content: (kontext ? kontext + "\n\n" : "") + frage });
+  else if (chat.anbieter === "lokal" || chat.anbieter === "abo") chat.nachrichten.push({ role: "user", content: (kontext ? kontext + "\n\n" : "") + frage });
   else chat.nachrichten.push({ role: "user", content: (kontext ? [{ type: "text", text: kontext }] : []).concat([{ type: "text", text: frage }]) });
   var r = { text: "", aktionen: [], fehler: "" };
   await new Promise(function (fertig) {
