@@ -952,6 +952,26 @@
       toast("Lokale KI gefunden: A&T läuft jetzt unbegrenzt und kostenlos auf deinem PC.");
     }
   });
+  // „Claude über mein Abo“: mit #abo-verbinden direkt einschalten; sonst automatisch, wenn das KI-Gehirn läuft und nichts anderes gewählt ist.
+  if (location.hash === "#abo-verbinden") {
+    Z.einstellungen.anbieter = "abo";
+    Z.einstellungen.anbieterManuell = true;
+    speichern();
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    alles();
+    aboPruefen().then(function (p) {
+      toast(p.ok ? "✓ Verbunden: A&T antwortet jetzt mit Claude über dein Abo." : "Claude über dein Abo ist eingestellt. Starte noch das KI-Gehirn, dann klappt die Verbindung.");
+    });
+  } else {
+    aboPruefen().then(function (p) {
+      if (p.ok && Z.einstellungen.anbieter !== "abo" && !Z.einstellungen.anbieterManuell) {
+        Z.einstellungen.anbieter = "abo";
+        speichern();
+        alles();
+        toast("KI-Gehirn gefunden: A&T antwortet jetzt mit Claude über dein Abo.");
+      }
+    });
+  }
   // Auf einer Internet-Adresse (z. B. GitHub Pages) als App installierbar und schneller beim Start.
   if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol) && location.hostname !== "localhost") {
     navigator.serviceWorker.register("sw.js").catch(function () {});

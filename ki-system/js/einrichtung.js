@@ -30,7 +30,19 @@ var Einrichtung = (function () {
     $("#ein-weiter").textContent = schritt === ANZAHL - 1 ? "Fertig" : "Weiter";
     if (schritt === 3) {
       var info = $("#ein-lokal");
-      lokalPruefen().then(function (p) {
+      // Läuft das KI-Gehirn, nimmt A&T Claude über das Abo (ohne Schlüssel); sonst wie bisher die lokale KI.
+      (typeof aboPruefen === "function" ? aboPruefen() : Promise.resolve({ ok: false })).then(function (a) {
+        if (a.ok) {
+          info.className = "klein-text plus";
+          info.textContent = "✓ KI-Gehirn gefunden: A&T antwortet mit Claude über dein Abo. Du brauchst keinen Schlüssel und kannst gleich auf „Fertig“ tippen.";
+          Z.einstellungen.anbieter = "abo";
+          Z.einstellungen.anbieterManuell = true;
+          speichern();
+          return { abo: true };
+        }
+        return lokalPruefen();
+      }).then(function (p) {
+        if (p.abo) return;
         if (p.ok && p.modelle.length) {
           info.className = "klein-text plus";
           info.textContent = "✓ Lokale KI auf deinem PC gefunden (" + p.modell + "). A&T läuft damit unbegrenzt und kostenlos. Du brauchst keinen Schlüssel und kannst gleich auf „Fertig“ tippen.";
