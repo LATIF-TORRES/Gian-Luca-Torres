@@ -953,6 +953,14 @@
     }
   });
   // „Claude über mein Abo“: mit #abo-verbinden direkt einschalten; sonst automatisch, wenn das KI-Gehirn läuft und nichts anderes gewählt ist.
+  // Ohne Finnhub-Schlüssel: Kurse über das KI-Gehirn holen, sobald es erreichbar ist.
+  aboPruefen().then(function (p) {
+    if (p.ok && typeof depot === "function" && !depot().finnhubSchluessel) {
+      depot().finnhubSchluessel = KURSE_KI_GEHIRN;
+      speichern();
+      alles();
+    }
+  });
   if (location.hash === "#abo-verbinden") {
     Z.einstellungen.anbieter = "abo";
     Z.einstellungen.anbieterManuell = true;

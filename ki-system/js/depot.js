@@ -102,9 +102,21 @@ async function finnhubTesten() {
   FINNHUB_STATUS.stand = q.t ? q.t * 1000 : 0; // Zeit des letzten Kurses: zeigt, ob die Börse wirklich handelt
   return "Schlüssel funktioniert: Apple kostet gerade " + usd(q.c) + ".";
 }
+// Statt eines Finnhub-Schlüssels: Kurse über das KI-Gehirn auf diesem PC (ohne Konto). Gleiche Antwortform wie Finnhub.
+var KURSE_KI_GEHIRN = "KI-GEHIRN";
+async function kursUeberKiGehirn(pfad) {
+  var m = /^(quote|stock\/profile2)\?symbol=([^&]+)/.exec(pfad);
+  if (!m) throw finnhubFehler("server", "Diese Abfrage geht über das KI-Gehirn nicht.");
+  var r;
+  try { r = await fetch((typeof ABO_URL !== "undefined" ? ABO_URL : "http://localhost:8765") + "/abo/" + (m[1] === "quote" ? "kurs" : "firma") + "?symbol=" + m[2]); }
+  catch (e) { throw finnhubFehler("netz", "Keine Kurse: Das KI-Gehirn läuft nicht. Starte es mit Doppelklick auf „KI-Gehirn“ auf dem Desktop."); }
+  if (!r.ok) throw finnhubFehler("server", "Das KI-Gehirn liefert keine Kurse (" + r.status + ").");
+  return r.json();
+}
 async function finnhub(pfad) {
   var k = depot().finnhubSchluessel;
   if (!k) throw new Error("Für echte Kurse fehlt der kostenlose Finnhub-Schlüssel (Depot → Einstellungen).");
+  if (k === KURSE_KI_GEHIRN) return kursUeberKiGehirn(pfad);
   var r;
   try { r = await fetch(FINNHUB_URL + pfad + (pfad.indexOf("?") === -1 ? "?" : "&") + "token=" + encodeURIComponent(k)); }
   catch (e) { throw finnhubFehler("netz", "Keine Verbindung zu Finnhub. Ist das Internet an? (Manche Werbeblocker oder Firmen-Netze sperren finnhub.io.)"); }
