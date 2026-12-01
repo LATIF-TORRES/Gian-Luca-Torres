@@ -29,7 +29,7 @@ Eine Web-App für Browser und Handy. Ein KI-Mentor (Claude) hilft dir, gezielt u
 
 **Eigener Fonds (ab 4.0):** „A&T Welt-Halal-Fonds“ im Depot verteilt einen Betrag auf 10 bis 30 Aktien: Asien 35 %, Amerika 30 %, Europa 20 %, Afrika 10 %, Ozeanien 5 % (grösste Fondsgewichte zuerst, nur Aktien mit Kurs). Der Nahe Osten kommt mit der IBKR-Verbindung dazu.
 
-Kunden sehen davon nichts: kein Depot-Tab, keine Rolle „Halal-Trader“, keine Überweisungen. Auch die KI bekommt diese Werkzeuge und Anweisungen nicht. Freischalten: **Ich → Daten**, 5-mal auf die Versionsnummer tippen, Besitzer-Code eingeben. Im Programm steht nur der SHA-256-Hash des Codes (`BESITZER_HASH` in `js/depot.js`), nicht der Code selbst. Ausschalten geht unter **Ich**, die Depot-Daten bleiben dabei gespeichert.
+Kunden sehen davon nichts: kein Depot-Tab, keine Rolle „Halal-Trader“, keine Überweisungen. Auch die KI bekommt diese Werkzeuge und Anweisungen nicht. Freischalten: **Ich → Daten**, 5-mal auf die Versionsnummer tippen, Besitzer-Code eingeben. Im Programm steht nur der SHA-256-Hash des Codes (`BESITZER_HASHES` in `js/depot.js`, zwei gültige Codes), nicht der Code selbst. Ausschalten geht unter **Ich**, die Depot-Daten bleiben dabei gespeichert.
 
 
 - **Depot-Tab:** Spielgeld (Start 10 000 USD, einstellbar) mit echten US-Kursen von [Finnhub](https://finnhub.io) (kostenloser Schlüssel, nur für privaten Gebrauch).

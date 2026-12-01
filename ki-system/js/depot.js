@@ -7,8 +7,12 @@
  * Die KI handelt automatisch bis zum Tageslimit; darüber wartet die Order auf Freigabe.
  */
 
-// SHA-256 des Besitzer-Codes. Der Code selbst steht nirgends im Programm.
-var BESITZER_HASH = "72acf43a27d0f64cbf9c7bf286b0a151b9598137b2aae71174e0918bb83c671b";
+// SHA-256 der Besitzer-Codes. Die Codes selbst stehen nirgends im Programm.
+// Zwei Codes sind gültig: der vom Laptop (Geheimzugang-PDF vom 30.11.2026) und der aus Version 5.20.
+var BESITZER_HASHES = [
+  "72acf43a27d0f64cbf9c7bf286b0a151b9598137b2aae71174e0918bb83c671b",
+  "e7a696b3e80bd0a8ff4bba16effc02a9b2e62ae20032528d200ef698e9720bb7"
+];
 
 // Kleine SHA-256-Funktion (funktioniert auch, wenn crypto.subtle fehlt, z. B. bei file://).
 function sha256(text) {
@@ -35,13 +39,13 @@ function sha256(text) {
   }
   return H.map(function (v) { return ("00000000" + (v >>> 0).toString(16)).slice(-8); }).join("");
 }
-// Toleriert Leerzeichen, fehlende Bindestriche und Kleinbuchstaben (Handy-Tastatur): "at pebl…" = "AT-PEBL-…"
+// Toleriert Leerzeichen, fehlende Bindestriche und Kleinbuchstaben (Handy-Tastatur): "at abcd efgh ijkl" = "AT-ABCD-EFGH-IJKL"
 function besitzerCodeNormal(code) {
   var z = String(code || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
   return /^AT[A-Z0-9]{12}$/.test(z) ? "AT-" + z.slice(2, 6) + "-" + z.slice(6, 10) + "-" + z.slice(10, 14) : String(code || "").trim().toUpperCase();
 }
 function besitzerCodePruefen(code) {
-  return sha256(besitzerCodeNormal(code)) === BESITZER_HASH;
+  return BESITZER_HASHES.indexOf(sha256(besitzerCodeNormal(code))) !== -1;
 }
 
 var FINNHUB_URL = "https://finnhub.io/api/v1/";
@@ -100,7 +104,7 @@ async function finnhubTesten() {
   if (!q || !(q.c > 0)) throw new Error("Finnhub antwortet, liefert aber keinen Kurs. Versuch es in einer Minute nochmal.");
   FINNHUB_STATUS.fehler = null; FINNHUB_STATUS.ok = Date.now();
   FINNHUB_STATUS.stand = q.t ? q.t * 1000 : 0; // Zeit des letzten Kurses: zeigt, ob die Börse wirklich handelt
-  return "Schlüssel funktioniert: Apple kostet gerade " + usd(q.c) + ".";
+  return (depot().finnhubSchluessel === KURSE_KI_GEHIRN ? "Kurse über das KI-Gehirn funktionieren" : "Schlüssel funktioniert") + ": Apple kostet gerade " + usd(q.c) + ".";
 }
 // Statt eines Finnhub-Schlüssels: Kurse über das KI-Gehirn auf diesem PC (ohne Konto). Gleiche Antwortform wie Finnhub.
 var KURSE_KI_GEHIRN = "KI-GEHIRN";
@@ -1008,17 +1012,27 @@ async function autoRunde(test) {
   }
 }
 
+var AUTO_ZEITGRENZE = 6 * 60000;
 // Eine Nachricht an die KI in der Handelsrunde; gibt Text, ausgeführte Orders und Fehler zurück.
 async function autoFragen(chat, frage, kontext) {
   if (chat.anbieter === "gemini") chat.nachrichten.push({ role: "user", parts: (kontext ? [{ text: kontext }] : []).concat([{ text: frage }]) });
   else if (chat.anbieter === "lokal" || chat.anbieter === "abo") chat.nachrichten.push({ role: "user", content: (kontext ? kontext + "\n\n" : "") + frage });
   else chat.nachrichten.push({ role: "user", content: (kontext ? [{ type: "text", text: kontext }] : []).concat([{ type: "text", text: frage }]) });
   var r = { text: "", aktionen: [], fehler: "" };
-  await new Promise(function (fertig) {
-    antwortHolen(chat, {
-      text: function (t) { r.text += t; }, status: function () {}, quelle: function () {},
+  await new Promise(function (fertig0) {
+    // Zeitgrenze: Hängt die KI, wäre die Runde nie fertig und der Schutz (Stop-Loss) würde nicht mehr geprüft.
+    var erledigt = false, uhr, griff;
+    function fertig() { if (erledigt) return; erledigt = true; clearTimeout(uhr); fertig0(); }
+    uhr = setTimeout(function () {
+      if (erledigt) return;
+      r.fehler = "Die KI hat nach " + Math.round(AUTO_ZEITGRENZE / 60000) + " Minuten nicht geantwortet. Runde abgebrochen, der Schutz der Positionen läuft weiter.";
+      try { if (griff && griff.stoppen) griff.stoppen(); } catch (e) { /* egal */ }
+      fertig();
+    }, AUTO_ZEITGRENZE);
+    griff = antwortHolen(chat, {
+      text: function (t) { if (!erledigt) r.text += t; }, status: function () {}, quelle: function () {},
       werkzeug: function (name, ergebnis) { if (name === "order_aufgeben") r.aktionen.push(ergebnis); },
-      fertig: fertig, fehler: function (f) { r.fehler = f; fertig(); }
+      fertig: fertig, fehler: function (f) { if (!erledigt) r.fehler = f; fertig(); }
     });
   });
   return r;

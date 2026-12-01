@@ -11,7 +11,7 @@ const { chromium } = require('playwright');
     if (k.stream === false) return r.fulfill({ status: 200, contentType: 'application/json', headers: h, body: JSON.stringify({ message: { content: 'Hermes im Rat.' } }) });
     return r.fulfill({ status: 200, contentType: 'application/x-ndjson', headers: h, body: JSON.stringify({ message: { role: 'assistant', content: 'Salam, hier antwortet Hermes.\n\n>> Erstelle mir den Marketingplan' }, done: false }) + '\n' + JSON.stringify({ message: { role: 'assistant', content: '' }, done: true }) + '\n' });
   });
-  await p.addInitScript(() => { if (!sessionStorage.getItem('x')) { sessionStorage.setItem('x', '1'); localStorage.setItem('torres-ki-v1', JSON.stringify({ einstellungen: { eingerichtet: true, gesehenVersion: '5.19', anbieter: 'lokal', anbieterManuell: true, lokalModell: 'qwen3:8b' } })); } });
+  await p.addInitScript(() => { if (!sessionStorage.getItem('x')) { sessionStorage.setItem('x', '1'); localStorage.setItem('torres-ki-v1', JSON.stringify({ einstellungen: { eingerichtet: true, gesehenVersion: '5.21', anbieter: 'lokal', anbieterManuell: true, lokalModell: 'qwen3:8b' } })); } });
   await p.goto('http://localhost:8765/index.html'); await p.waitForTimeout(1500);
   console.log('1 Übernommen:', await p.evaluate(() => Z.einstellungen.lokalModell), '|', (await p.textContent('#toast')).slice(0, 70));
   await p.click('#tabs button[data-tab=chat]'); await p.fill('#frage', 'Wie starte ich?'); await p.press('#frage', 'Enter'); await p.waitForTimeout(2000);

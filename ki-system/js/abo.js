@@ -3,6 +3,7 @@
    Nachrichten werden im selben Format wie bei der lokalen KI gespeichert (content als Text, tool_calls, role "tool"). */
 
 var ABO_URL = "http://localhost:8765";
+var ABO_ZEITGRENZE = 10 * 60000; // längste Wartezeit auf eine Antwort
 
 var ABO_PROTOKOLL = "\n\n## So benutzt du die Werkzeuge der App\n" +
   "Du kannst die Werkzeuge unten aufrufen. Schreib dafür GANZ AM ENDE deiner Antwort pro Aufruf eine eigene Zeile, genau so:\n" +
@@ -55,6 +56,10 @@ async function aboAnfrage(system, prompt, signal, cb) {
   for (;;) {
     await aboWarten(1200);
     if (signal && signal.aborted) { var a = new Error("Abgebrochen"); a.name = "AbortError"; throw a; }
+    if (Date.now() - start > ABO_ZEITGRENZE) {
+      fetch(ABO_URL + "/abo/stopp?id=" + id, { method: "POST" }).catch(function () {});
+      throw new Error("Claude hat nach " + Math.round(ABO_ZEITGRENZE / 60000) + " Minuten nicht geantwortet. Bitte nochmal fragen.");
+    }
     var s = await (await fetch(ABO_URL + "/abo/status?id=" + id)).json();
     if (s.fertig) { if (!s.ok) throw new Error(s.text || "Unbekannter Fehler"); return s.text || ""; }
     if (cb) cb.status("denkt nach … " + Math.round((Date.now() - start) / 1000) + " s");

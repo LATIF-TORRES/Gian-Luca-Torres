@@ -12,7 +12,7 @@ const sse = obj => 'data: ' + JSON.stringify(obj) + '\n\n';
     return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ models: [{ name: 'models/gemini-2.5-flash', supportedGenerationMethods: ['generateContent'] }] }) });
   });
   const gd = Array.from({ length: 40 }, (_, i) => ({ text: 'Fakt Nummer ' + i + ' über die Person, etwas länger formuliert damit es realistisch ist.', datum: '2026-11-01' }));
-  await p.addInitScript(([gd]) => { if (!sessionStorage.getItem('x')) { sessionStorage.setItem('x', '1'); localStorage.setItem('torres-ki-v1', JSON.stringify({ einstellungen: { eingerichtet: true, gesehenVersion: '5.19', besitzer: true, anbieter: 'gemini', geminiSchluessel: 'G', name: 'Gian', ziel: 2000 }, gedaechtnis: gd, depot: { hinweisGesehen: true, finnhubSchluessel: 'FH' } })); } }, [gd]);
+  await p.addInitScript(([gd]) => { if (!sessionStorage.getItem('x')) { sessionStorage.setItem('x', '1'); localStorage.setItem('torres-ki-v1', JSON.stringify({ einstellungen: { eingerichtet: true, gesehenVersion: '5.21', besitzer: true, anbieter: 'gemini', geminiSchluessel: 'G', name: 'Gian', ziel: 2000 }, gedaechtnis: gd, depot: { hinweisGesehen: true, finnhubSchluessel: 'FH' } })); } }, [gd]);
   const t0 = Date.now();
   await p.goto('http://localhost:8765/index.html', { waitUntil: 'load' });
   const ladezeit = Date.now() - t0;
