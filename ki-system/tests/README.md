@@ -35,5 +35,6 @@ Voraussetzung: Node.js und Playwright (`npm i playwright`, danach `npx playwrigh
 | v13, auto-test2, depot-pruef-test, limit-test, yuh-test | Depot, selbstständiger Handel, Risiko, Bilanz, Yuh |
 | handeln-test | Bereich „Handeln“: Freischaltung über das KI-Gehirn, Code-Feld, Start-Karte, Startkapital, Plan mit Halal-ETFs, Kern ohne Stop, Handy-Breite |
 | autopilot-test | Autopilot: fällige Prüfungen nach Uhrzeit, Morgen-/Abendprüfung (Merkliste, Lehre, Einstellungen in Grenzen, keine Orders), Testphase und Auswertung, Hintergrund-Fenster schliesst sich bei offener App, startet den Plan selbst |
+| labor-test | Trading-Labor (Lage beim Kauf, Statistik), nur stärker als der Markt, Mindestgrösse, Aufräumen, Cockpit (Laptop und Handy), Boykott-Sperre |
 | abo-handel-test | Ende-zu-Ende ohne Finnhub und ohne KI-Schlüssel: Claude über das Abo, Kurse über das KI-Gehirn, Halal-Sperre, Stop-Loss, Zeitgrenze bei hängender KI |
 | geraete, knopf-test, mess-test | Darstellung auf Geräten, Startzeit, Grösse der KI-Anfragen |

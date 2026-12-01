@@ -197,6 +197,25 @@
       </div>
 
       <div id="handeln-inhalt">
+      <div class="karte cockpit" id="cockpit">
+        <div class="ck-kopf">
+          <div>
+            <div class="leise klein-text">Depot · Übungsgeld mit echten Kursen</div>
+            <div class="ck-wert" id="ck-wert">–</div>
+            <div class="klein-text" id="ck-veraenderung"></div>
+          </div>
+          <span class="ck-pille" id="ck-pilot"></span>
+        </div>
+        <div class="ck-chart-box"><svg id="ck-chart" class="ck-chart" viewBox="0 0 600 160" preserveAspectRatio="none" role="img" aria-label="Verlauf: Depot und Halal-ETF in Prozent"></svg><span class="ck-achse oben" id="ck-hi"></span><span class="ck-achse unten" id="ck-lo"></span><p class="ck-leer klein-text leise" id="ck-leer"></p></div>
+        <div class="ck-legende klein-text"><span><i class="ck-l depot"></i>Depot</span><span><i class="ck-l etf"></i>Halal-ETF SPUS einfach halten</span></div>
+        <div class="ck-test"><div class="klein-text" id="ck-test-text"></div><div class="ck-balken"><span id="ck-test-balken"></span></div></div>
+        <div class="ck-raster">
+          <div><h3 class="klein-titel">Merkliste für heute</h3><div id="ck-merkliste" class="ck-chips"></div></div>
+          <div><h3 class="klein-titel">Gelernt</h3><ul id="ck-lehren" class="ck-liste"></ul></div>
+        </div>
+        <h3 class="klein-titel">Zuletzt</h3>
+        <ul id="ck-zuletzt" class="ck-liste"></ul>
+      </div>
       <div class="karte start-karte" id="start-karte">
         <h2>Dein Start</h2>
         <ul id="start-status" class="start-status"></ul>
@@ -619,6 +638,7 @@
   <script src="js/halal-welt.js"></script>
   <script src="js/depot.js"></script>
   <script src="js/autopilot.js"></script>
+  <script src="js/labor.js"></script>
   <script src="js/yuh.js"></script>
   <script src="js/ki.js"></script>
   <script src="js/gemini.js"></script>

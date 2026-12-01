@@ -18,7 +18,7 @@ const call = (name, args) => sse({ candidates: [{ content: { role: 'model', part
     });
     await p.route('http://127.0.0.1:11434/**', r => r.abort());
     await p.route('https://raw.githubusercontent.com/**', r => r.abort());
-    await p.addInitScript(() => { if (!sessionStorage.getItem('x')) { sessionStorage.setItem('x', '1'); localStorage.setItem('torres-ki-v1', JSON.stringify({ einstellungen: { eingerichtet: true, gesehenVersion: '5.24', besitzer: true, anbieter: 'gemini', geminiSchluessel: 'TEST', geminiModell: 'gemini-2.5-flash' }, depot: { hinweisGesehen: true, finnhubSchluessel: 'FH' } })); } });
+    await p.addInitScript(() => { if (!sessionStorage.getItem('x')) { sessionStorage.setItem('x', '1'); localStorage.setItem('torres-ki-v1', JSON.stringify({ einstellungen: { eingerichtet: true, gesehenVersion: '5.25', besitzer: true, anbieter: 'gemini', geminiSchluessel: 'TEST', geminiModell: 'gemini-2.5-flash' }, depot: { hinweisGesehen: true, finnhubSchluessel: 'FH' } })); } });
     await p.goto('http://localhost:8765/index.html'); await p.waitForTimeout(1500);
     const r = await p.evaluate(async () => { autoEinstellungen().an = true; await autoRunde(true); return { protokoll: autoEinstellungen().protokoll.slice(-1)[0].text, positionen: Object.keys(depot().positionen) }; });
     const letzte = anfragen[anfragen.length - 1];

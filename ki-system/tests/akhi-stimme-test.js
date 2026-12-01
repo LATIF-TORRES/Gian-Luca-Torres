@@ -18,7 +18,7 @@ const ANTWORT = 'Klar, Bruder. Für dein Sneaker-Reselling erstelle ich dir gern
     Object.defineProperty(window, 'speechSynthesis', { value: { getVoices: () => stimmen, speaking: false, cancel() {}, speak(u) { window.__gesprochen.push(u.text); setTimeout(() => u.onend && u.onend(), 30); }, onvoiceschanged: null } });
     window.SpeechSynthesisUtterance = function (t) { this.text = t; };
     window.SpeechRecognition = function () { const self = this; this.start = () => { const t = window.__sprache.shift(); if (!t) return; setTimeout(() => { const res = [[{ transcript: t }]]; res[0].isFinal = true; self.onresult && self.onresult({ results: res }); setTimeout(() => self.onend && self.onend(), 20); }, 50); }; this.abort = () => {}; this.stop = () => {}; };
-    if (!sessionStorage.getItem('x')) { sessionStorage.setItem('x', '1'); localStorage.setItem('torres-ki-v1', JSON.stringify({ einstellungen: { eingerichtet: true, gesehenVersion: '5.24', anbieter: 'gemini', geminiSchluessel: 'G' },
+    if (!sessionStorage.getItem('x')) { sessionStorage.setItem('x', '1'); localStorage.setItem('torres-ki-v1', JSON.stringify({ einstellungen: { eingerichtet: true, gesehenVersion: '5.25', anbieter: 'gemini', geminiSchluessel: 'G' },
       akhiChat: { id: 'akhi', anbieter: 'gemini', modus: 'akhi', system: 'ALTER AUFTRAG', nachrichten: [{ role: 'user', parts: [{ text: 'Salam' }] }, { role: 'model', parts: [{ text: 'Salam!' }] }], kosten: 0, titel: 'Akhi' } })); }
   });
   await p.goto('http://localhost:8765/index.html'); await p.waitForTimeout(1200);

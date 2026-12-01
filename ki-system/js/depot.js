@@ -462,10 +462,10 @@ function handelsBilanz() {
     gebuehren += o.gebuehr || 0;
     if (o.seite === "kauf") {
       p.einstand = (p.einstand * p.anzahl + o.wert + (o.gebuehr || 0)) / (p.anzahl + o.anzahl);
-      p.anzahl += o.anzahl; p.quelle = p.quelle || o.quelle; p.seit = p.seit || o.zeit;
+      p.anzahl += o.anzahl; p.quelle = p.quelle || o.quelle; p.seit = p.seit || o.zeit; p.setup = p.setup || o.setup;
     } else {
       var g = o.gewinn !== undefined ? o.gewinn : (p.anzahl > 0 ? Math.round(((o.kurs - p.einstand) * o.anzahl - (o.gebuehr || 0)) * 100) / 100 : null);
-      if (g !== null) alle.push({ symbol: o.symbol, gewinn: g, zeit: o.zeit, seit: p.seit, auto: p.quelle === "auto" || p.quelle === "ki", grund: o.begruendung || "",
+      if (g !== null) alle.push({ symbol: o.symbol, gewinn: g, zeit: o.zeit, seit: p.seit, auto: p.quelle === "auto" || p.quelle === "ki", grund: o.begruendung || "", setup: p.setup || null,
         prozent: p.einstand > 0 ? (o.kurs / p.einstand - 1) * 100 : 0 });
       p.anzahl -= o.anzahl;
       if (p.anzahl <= 0.00005) pos[o.symbol] = { anzahl: 0, einstand: 0, quelle: null, seit: null };
@@ -493,11 +493,29 @@ function bilanzFuerKi() {
     ". Lerne daraus: Wiederhole, was funktioniert hat, und meide Muster, die Verlust gebracht haben.";
 }
 
+// Boykott-Sperre (Wunsch des Besitzers): Firmen auf Boykott-Listen werden nie gekauft, auch wenn sie halal-geprüft sind.
+// Quellen: Boykott-Aufrufe der BDS-Bewegung (Konsum-, Druck- und Tech-Ziele) und breite Konsum-Boykotte seit 2023, dazu Firmen mit Sitz in Israel.
+// Einzelne Kürzel kann der Besitzer mit depot().boykottErlaubt = ["KÜRZEL"] wieder freigeben.
+var BOYKOTT = {
+  "BDS-Boykott": ["HPQ", "HPE", "CVX", "CAT", "ABNB", "BKNG", "EXPE", "MSI", "SIEGY", "SIEGF", "CRRFY", "AXAHY", "MSFT", "PLTR", "ESLT"],
+  "BDS-Druckziel (Tech für das Militär)": ["GOOGL", "GOOG", "AMZN"],
+  "Konsum-Boykott": ["MCD", "SBUX", "DPZ", "YUM", "QSR", "KO", "PEP", "DIS", "NSRGY", "PZZA", "WEN"],
+  "Firma aus Israel": ["TEVA", "CHKP", "WIX", "NICE", "CYBR", "MNDY", "SEDG", "GLBE", "INMD", "ICL", "TSEM", "NVMI", "CAMT", "FVRR", "ORA", "SPNS", "CLBT", "OPRX", "KRNT", "SSYS", "NNOX"]
+};
+function boykottGrund(symbol) {
+  var s = symbolSauber(symbol), d = depot();
+  if ((d.boykottErlaubt || []).indexOf(s) >= 0) return null;
+  for (var k in BOYKOTT) if (BOYKOTT[k].indexOf(s) >= 0) return k;
+  if (typeof landVon === "function" && landVon(s) === "IL") return "Firma aus Israel";
+  return null;
+}
+
 // Prüft alle festen Regeln. Gibt einen Fehlertext zurück oder null.
 function orderRegeln(symbol, seite, anzahl, kurs) {
   var d = depot();
   if (istGesperrt(symbol)) return "„" + symbol + "“ ist wegen Sanktionen gesperrt (russische Aktien können nicht gehandelt werden).";
   // Kaufen nur von der Halal-Liste. Verkaufen (aussteigen) geht immer, auch wenn eine Aktie von der Liste entfernt wurde.
+  if (seite === "kauf" && boykottGrund(symbol)) return "„" + symbol + "“ steht auf der Boykott-Liste (" + boykottGrund(symbol) + "). Wird nicht gekauft.";
   if (seite === "kauf" && !aufHalalListe(symbol)) return "„" + symbol + "“ ist nicht auf deiner Halal-Liste. Nur geprüfte Aktien dürfen gekauft werden.";
   if (seite !== "kauf" && seite !== "verkauf") return "Seite muss kauf oder verkauf sein.";
   if (!(anzahl > 0)) return "Anzahl muss grösser als 0 sein (Bruchteile wie 0.25 sind erlaubt).";
@@ -535,6 +553,7 @@ function orderBuchen(symbol, seite, anzahl, kurs, quelle, begruendung) {
   if (pos.anzahl > 0.00005) d.positionen[symbol] = pos; else delete d.positionen[symbol];
   var o = { id: neueId(), zeit: new Date().toISOString(), symbol: symbol, seite: seite, anzahl: anzahl, kurs: kurs, wert: wert, gebuehr: gebuehr, quelle: quelle, begruendung: begruendung || "" };
   if (gewinn !== undefined) { o.gewinn = gewinn; o.einstand = Math.round(pos.einstand * 10000) / 10000; }
+  if (seite === "kauf" && (quelle === "auto" || quelle === "ki") && typeof setupErfassen === "function") { try { o.setup = setupErfassen(symbol); } catch (e) {} }
   d.orders.push(o);
   if (d.orders.length > 500) d.orders.shift();
   speichern();
@@ -790,6 +809,8 @@ async function depotWerkzeug(name, input) {
         // Rest des Tageslimits: selbstständig nur so viel, dass die Order wirklich ausgeführt wird (statt auf Freigabe zu warten)
         var rest = depot().tageslimit - heuteAutomatisch();
         if (rest < 1) return { fehler: true, text: "Tageslimit für automatische Orders (" + usd(depot().tageslimit) + ") ist heute ausgeschöpft." };
+        var mindest = Math.max(50, depotWertSchaetzung() * 0.01);
+        if (Math.min(kk.kurs * anzahlAuto, rest) < mindest) return { fehler: true, text: "Zu kleine Position (unter " + usd(mindest) + "): Sie lohnt sich nach Gebühren nicht. Keine Order." };
         if (kk.kurs * anzahlAuto > rest) {
           var neuT = Math.floor(rest / kk.kurs * 10000) / 10000;
           if (neuT * kk.kurs < 1) return { fehler: true, text: "Tageslimit fast ausgeschöpft: zu wenig für eine Order." };
@@ -853,7 +874,7 @@ function kandidaten(n) {
     var x = SCANNER.daten[s], ae = x.aenderung, lage = x.lage === undefined ? 0.5 : x.lage;
     var punkte = Math.min(ae, 8) * (0.4 + 0.6 * lage) - Math.max(0, ae - 12) * 0.5 - Math.max(0, x.spanne - 12) * 0.2;
     return { symbol: s, kurs: x.kurs, aenderung: ae, spanne: x.spanne, lage: lage, punkte: punkte };
-  }).filter(function (k) { return k.aenderung > 0.3 && k.aenderung <= 12 && k.lage >= 0.5; })
+  }).filter(function (k) { return !boykottGrund(k.symbol) && k.aenderung > 0.3 && k.aenderung <= 12 && k.lage >= 0.5 && (AUTO.markt === undefined || k.aenderung >= AUTO.markt + 0.5); })
     .sort(function (a, b) { return b.punkte - a.punkte; }).slice(0, n || 10);
 }
 // Marktbreite: Anteil der geprüften Aktien im Plus. Unter 35 % ist der Markt schwach.
@@ -866,7 +887,7 @@ function kandidatenText(liste) {
   return liste.map(function (k) {
     var l = landVon(k.symbol);
     return k.symbol + (l !== "US" ? " (" + landName(l) + ")" : "") + ": " + usd(k.kurs) + ", heute " + (k.aenderung >= 0 ? "+" : "") + k.aenderung.toFixed(2) + " %, Tagesspanne " + k.spanne.toFixed(1) +
-      " %, Lage im Tagesbereich " + Math.round((k.lage === undefined ? 0.5 : k.lage) * 100) + " % (100 = Tageshoch), Stop wäre etwa " + schutzWerte(k.symbol).abstand.toFixed(1) + " %";
+      " %" + (AUTO.markt !== undefined ? " (Markt " + (AUTO.markt >= 0 ? "+" : "") + AUTO.markt.toFixed(2) + " %, also " + (k.aenderung - AUTO.markt).toFixed(1) + " Punkte stärker)" : "") + ", Lage im Tagesbereich " + Math.round((k.lage === undefined ? 0.5 : k.lage) * 100) + " % (100 = Tageshoch), Stop wäre etwa " + schutzWerte(k.symbol).abstand.toFixed(1) + " %";
   }).join("\n");
 }
 
@@ -927,6 +948,19 @@ function stopBerechnen(symbol, p) {
   return { stop: Math.round(stop * 100) / 100, werte: w, abstandNach: abstandNach };
 }
 
+// Kleinstpositionen (unter 10 $, keine Halal-ETFs aus dem Plan) bringen nichts und lenken ab: verkaufen.
+async function kleinstAufraeumen() {
+  var d = depot(), n = 0;
+  var syms = Object.keys(d.positionen).filter(function (s) { var p = d.positionen[s], c = _kursCache[s]; return !p.kern && ((c ? c.kurs : p.einstand) * p.anzahl < 10 || boykottGrund(s)); });
+  for (var i = 0; i < syms.length && n < 10; i++) {
+    var p = d.positionen[syms[i]];
+    if (!p) continue;
+    try { var r = await orderAufgeben(syms[i], "verkauf", p.anzahl, "regel", boykottGrund(syms[i]) ? "Boykott-Liste (" + boykottGrund(syms[i]) + "): verkauft" : "Aufräumen: Kleinstposition unter $10"); if (!r.fehler) n++; } catch (e) {}
+  }
+  if (n) autoNotiz("Aufgeräumt: " + n + " Positionen verkauft (Kleinstpositionen unter $10 oder Firmen auf der Boykott-Liste). Das Geld steht wieder für sinnvolle Käufe bereit.");
+  return n;
+}
+
 async function regelnPruefen() {
   var d = depot(), syms = Object.keys(d.positionen), meldungen = [];
   for (var i = 0; i < syms.length; i++) {
@@ -966,7 +1000,7 @@ function autoFrage() {
   var a = autoEinstellungen();
   return "Selbstständige Handelsrunde (" + new Date().toLocaleString("de-CH") + "). " +
     "Hol mit kandidaten_scannen die Kauf-Kandidaten (Aktien der Halal-Liste mit Kraft: im Plus, nahe am Tageshoch), prüfe Interessantes mit kurs_abfragen und schau mit depot_anzeigen ins Depot. " +
-    "Regeln für gute Trades: Kauf nur mit dem Trend (Aktie im Plus, Kurs im oberen Teil der Tagesspanne). Kein Kauf von Aktien, die heute stark fallen, und keine Aktie, die heute schon mehr als 12 % gestiegen ist (überhitzt). Nicht nachkaufen, was im Depot im Minus liegt. Nicht zweimal dieselbe Aktie am selben Tag. In der letzten halben Stunde vor Börsenschluss (ab 21:30 Schweizer Zeit) keine neuen Käufe. " +
+    "Regeln für gute Trades: Kauf nur mit dem Trend (Aktie im Plus, Kurs im oberen Teil der Tagesspanne) und nur Aktien, die deutlich stärker sind als der Markt (Halal-ETF " + VERGLEICH_ETF + "). Keine Position unter 1 % des Depots. Keine Firmen auf der Boykott-Liste (BDS-Ziele, Konsum-Boykott, Firmen aus Israel; das Programm sperrt sie ohnehin). Kein Kauf von Aktien, die heute stark fallen, und keine Aktie, die heute schon mehr als 12 % gestiegen ist (überhitzt). Nicht nachkaufen, was im Depot im Minus liegt. Nicht zweimal dieselbe Aktie am selben Tag. In der letzten halben Stunde vor Börsenschluss (ab 21:30 Schweizer Zeit) keine neuen Käufe. " +
     bilanzFuerKi() + " " + (typeof pilotKontextText === "function" ? pilotKontextText() + " " : "") +
     "Bruchteile sind erlaubt: Bei wenig Geld rechnest du anzahl = Betrag ÷ Kurs. " +
     "Handle, wenn deine Zuversicht mindestens " + a.zuversicht + " von 10 ist und es einen konkreten Grund aus den Kursdaten gibt" +
@@ -993,11 +1027,14 @@ async function autoRunde(test) {
     // Feiertag: Die Uhr sagt „offen“, aber die Kurse sind alt. Dann nicht mit veralteten Kursen handeln.
     if (!test && FINNHUB_STATUS.stand && Date.now() - FINNHUB_STATUS.stand > 2 * 3600000) { autoNotiz("Übersprungen: Die Kurse sind nicht aktuell (Börse heute wohl geschlossen, z. B. Feiertag)."); return; }
     await regelnPruefen();
+    try { AUTO.markt = Number((await kursHolen(VERGLEICH_ETF, true)).aenderung) || 0; } catch (xm) { delete AUTO.markt; }
+    await kleinstAufraeumen();
     var bremse0 = verlustBremse();
     if (bremse0) { autoNotiz(bremse0); return; }
     // Marktfilter: Ist der ganze Markt schwach, verlieren auch gute Aktien meist. Dann keine neuen Käufe.
     var breite = marktBreite();
     if (breite !== null && breite < 0.3) { autoNotiz("Markt heute schwach (nur " + Math.round(breite * 100) + " % der Aktien im Plus): keine neuen Käufe, Positionen sind geschützt."); return; }
+    if (!test && 390 - boerseMinutenBisSchluss() < 15) { autoNotiz("Erste 15 Minuten nach Börsenbeginn: Die Kurse springen noch stark. Erst danach neue Käufe, Positionen sind geschützt."); return; }
     if (!test && boerseMinutenBisSchluss() < 30) { autoNotiz("Weniger als 30 Minuten bis Börsenschluss: keine neuen Käufe mehr heute."); return; }
     if ((typeof yuhAn === "function" && yuhAn() ? yuhVorschlaegeHeute("auto") : autoTradesHeute()) >= a.maxTrades) { autoNotiz("Höchstzahl Trades für heute erreicht. Nur Stop-Loss und Gewinnziel geprüft."); return; }
     if (!hatSchluessel()) { autoNotiz("Übersprungen: keine KI verbunden."); return; }
@@ -1191,6 +1228,7 @@ var Depot = (function () {
     syms.forEach(function (s) { wertPos += (kurse[s] || d.positionen[s].einstand) * d.positionen[s].anzahl; });
     var gesamt = d.bargeld + wertPos, erg = gesamt - d.start;
     bilanzZeigen(gesamt);
+    if (typeof cockpitZeigen === "function") { try { cockpitZeigen(gesamt); } catch (e) {} }
     $("#depot-kacheln").innerHTML =
       "<div class='karte kachel'><div class='leise klein-text'>Gesamtwert (Spielgeld)</div><div class='gross'>" + usd(gesamt) + "</div><div class='leise klein-text'>Start " + usd(d.start) + "</div></div>" +
       "<div class='karte kachel'><div class='leise klein-text'>Ergebnis</div><div class='gross " + (erg >= 0 ? "plus" : "minus") + "'>" + usd(erg) + "</div><div class='leise klein-text'>" + (d.start ? (erg / d.start * 100).toFixed(2).replace("-", "−") + " %" : "") + "</div></div>" +

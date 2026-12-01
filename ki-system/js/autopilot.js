@@ -93,6 +93,7 @@ function pilotKontextText() {
   var p = pilot(), teile = [];
   if (p.merkliste.length) teile.push("Merkliste aus der letzten Prüfung (zuerst ansehen, nur kaufen, wenn die Aktie jetzt Kraft zeigt): " + p.merkliste.join(", ") + (p.plan ? ". Plan: " + p.plan : "") + ".");
   if (p.lehren.length) teile.push("Deine Lehren aus früheren Tagen (halte dich daran): " + p.lehren.map(function (l) { return "• " + l.text; }).join(" ") + ".");
+  if (typeof statistikText === "function") teile.push(statistikText());
   return teile.join(" ");
 }
 

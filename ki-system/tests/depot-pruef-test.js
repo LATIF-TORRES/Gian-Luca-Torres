@@ -17,7 +17,7 @@ const call = (name, args) => sse({ candidates: [{ content: { role: 'model', part
     return r.fulfill({ status: 200, contentType: 'text/event-stream', body: antworten[Math.min(n++, antworten.length - 1)] || text('Entscheidung: Keine Order') });
   });
   await p.route('http://127.0.0.1:11434/**', r => r.abort()); await p.route('https://raw.githubusercontent.com/**', r => r.abort());
-  await p.addInitScript(() => { if (!sessionStorage.getItem('x')) { sessionStorage.setItem('x', '1'); localStorage.setItem('torres-ki-v1', JSON.stringify({ einstellungen: { eingerichtet: true, gesehenVersion: '5.24', besitzer: true, anbieter: 'gemini', geminiSchluessel: 'G', geminiModell: 'gemini-2.5-flash' }, depot: { hinweisGesehen: true, finnhubSchluessel: 'FH', auto: { stop: 3, schutzVersion: 2 } } })); } });
+  await p.addInitScript(() => { if (!sessionStorage.getItem('x')) { sessionStorage.setItem('x', '1'); localStorage.setItem('torres-ki-v1', JSON.stringify({ einstellungen: { eingerichtet: true, gesehenVersion: '5.25', besitzer: true, anbieter: 'gemini', geminiSchluessel: 'G', geminiModell: 'gemini-2.5-flash' }, depot: { hinweisGesehen: true, finnhubSchluessel: 'FH', auto: { stop: 3, schutzVersion: 2 } } })); } });
   await p.goto('http://localhost:8765/index.html'); await p.waitForTimeout(1500);
   const E = f => p.evaluate(f);
   console.log('0 Migration Stop 3→5:', await E(() => autoEinstellungen().stop), '| Gebühr:', await E(() => depot().gebuehr));
