@@ -23,7 +23,7 @@ const call = (name, args) => sse({ candidates: [{ content: { role: 'model', part
   await p.addInitScript(() => {
     Object.defineProperty(window, 'speechSynthesis', { value: { getVoices: () => [], speaking: false, cancel() {}, speak(u) { setTimeout(() => u.onend && u.onend(), 10); }, onvoiceschanged: null } });
     window.SpeechSynthesisUtterance = function (t) { this.text = t; };
-    if (!sessionStorage.getItem('x')) { sessionStorage.setItem('x', '1'); localStorage.setItem('torres-ki-v1', JSON.stringify({ einstellungen: { eingerichtet: true, gesehenVersion: '5.26', anbieter: 'gemini', geminiSchluessel: 'G', geminiModell: 'gemini-2.5-flash-lite' } })); }
+    if (!sessionStorage.getItem('x')) { sessionStorage.setItem('x', '1'); localStorage.setItem('torres-ki-v1', JSON.stringify({ einstellungen: { eingerichtet: true, gesehenVersion: '5.27', anbieter: 'gemini', geminiSchluessel: 'G', geminiModell: 'gemini-2.5-flash-lite' } })); }
   });
   await p.goto('http://localhost:8765/index.html'); await p.waitForTimeout(1200);
   console.log('0 Altes Lite zurückgesetzt:', JSON.stringify(await p.evaluate(() => Z.einstellungen.geminiModell)));

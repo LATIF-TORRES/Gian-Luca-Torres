@@ -107,3 +107,96 @@ function cockpitZeigen(gesamt) {
       ckEsc(x.text.length > 170 ? x.text.slice(0, 167) + " …" : x.text) + "</li>";
   }).join("") || "<li class='leise'>Noch keine Einträge.</li>";
 }
+
+/* ---------- Mehr Wissen für die KI (5.27): Nachrichten, Trends über mehrere Tage, Marktbild ----------
+   Läuft über das KI-Gehirn (Yahoo Finance). Halal-ETFs aus allen Bereichen kommen auf die Halal-Liste:
+   weltweit, Immobilien (REIT), Technologie, Sukuk (zinsfreie Anleihen). */
+
+var HALAL_ETF_UNIVERSUM = [
+  { symbol: "SPUS", name: "SP Funds S&P 500 Shariah ETF", bereich: "USA gross" },
+  { symbol: "HLAL", name: "Wahed FTSE USA Shariah ETF", bereich: "USA breit" },
+  { symbol: "MNZL", name: "Manzil Russell Halal USA Broad Market ETF", bereich: "USA ganzer Markt" },
+  { symbol: "SPWO", name: "SP Funds S&P World (ohne USA) Shariah ETF", bereich: "Welt ohne USA" },
+  { symbol: "UMMA", name: "Wahed Dow Jones Islamic World ETF", bereich: "Welt" },
+  { symbol: "SPTE", name: "SP Funds S&P Global Technology Shariah ETF", bereich: "Technologie weltweit" },
+  { symbol: "SPRE", name: "SP Funds S&P Global REIT Shariah ETF", bereich: "Immobilien weltweit" },
+  { symbol: "SPSK", name: "SP Funds Dow Jones Global Sukuk ETF", bereich: "Sukuk (zinsfreie Anleihen)" }
+];
+
+async function etfUniversumAufnehmen() {
+  var d = depot();
+  if (d.etfUniversum >= 1 || !d.finnhubSchluessel) return;
+  var fehlen = HALAL_ETF_UNIVERSUM.filter(function (e) { return !aufHalalListe(e.symbol); }).map(function (e) { return e.symbol; });
+  try { if (fehlen.length) await halalMehrereAufnehmen(fehlen, "Halal-ETF", null, true); } catch (e) { return; }
+  HALAL_ETF_UNIVERSUM.forEach(function (e) { var h = aufHalalListe(e.symbol); if (h) { h.name = e.name; h.branche = "Halal-ETF: " + e.bereich; } });
+  d.etfUniversum = 1; speichern();
+}
+
+async function aboJson(pfad) {
+  var st = new AbortController(), uhr = setTimeout(function () { st.abort(); }, 12000);
+  try { var r = await fetch(ABO_URL + pfad, { signal: st.signal }); return await r.json(); } finally { clearTimeout(uhr); }
+}
+
+async function nachrichtenText(suchwort) {
+  var j = await aboJson("/abo/news?q=" + encodeURIComponent(suchwort));
+  var liste = (j && j.news) || [];
+  if (!liste.length) return "Keine aktuellen Nachrichten zu „" + suchwort + "“ gefunden.";
+  var jetzt = Date.now() / 1000;
+  return "Nachrichten zu „" + suchwort + "“ (neueste zuerst):\n" + liste.slice(0, 8).map(function (n) {
+    var h = Math.max(0, Math.round((jetzt - n.zeit) / 3600));
+    return "• " + n.titel + " (" + n.quelle + ", vor " + (h < 48 ? h + " Std." : Math.round(h / 24) + " Tagen") + ")";
+  }).join("\n") + "\nAchtung: Alte oder schon bekannte Nachrichten sind meist schon im Kurs. Nur frische, klare Nachrichten zählen.";
+}
+
+// Trend über Tage und Wochen aus den Tagesschlusskursen
+async function trendDaten(symbol) {
+  var j = await aboJson("/abo/verlauf?symbol=" + encodeURIComponent(symbolSauber(symbol)));
+  var c = ((j && j.c) || []).filter(function (x) { return typeof x === "number" && x > 0; });
+  if (c.length < 25) return null;
+  var n = c.length, jetzt = c[n - 1];
+  var schnitt = function (k) { var s = c.slice(-k); return s.reduce(function (a, b) { return a + b; }, 0) / s.length; };
+  var veraend = function (k) { return n > k ? (jetzt / c[n - 1 - k] - 1) * 100 : null; };
+  var hoch = Math.max.apply(null, c);
+  return { tage5: veraend(5), tage20: veraend(20), tage60: veraend(60), ueber20: jetzt > schnitt(20), ueber50: n >= 50 ? jetzt > schnitt(50) : null,
+    abstandHoch: (jetzt / hoch - 1) * 100 };
+}
+function trendText(symbol, t) {
+  if (!t) return symbol + ": zu wenig Kursverlauf für einen Trend.";
+  var p = function (x) { return x === null ? "–" : (x >= 0 ? "+" : "") + x.toFixed(1) + " %"; };
+  var urteil = t.ueber20 && t.ueber50 !== false && t.tage20 > 0 ? "Aufwärtstrend (über dem 20- und 50-Tage-Schnitt)" :
+    !t.ueber20 && t.tage20 < 0 ? "Abwärtstrend (unter dem 20-Tage-Schnitt): kein Kauf" : "kein klarer Trend";
+  return symbol + ": 5 Tage " + p(t.tage5) + ", 20 Tage " + p(t.tage20) + ", 3 Monate " + p(t.tage60) + ", " + p(t.abstandHoch) + " unter dem 3-Monats-Hoch. Urteil: " + urteil + ".";
+}
+
+// Marktbild: Wie laufen die Halal-Bereiche heute? Zeigt, wo das Geld hinfliesst.
+async function marktBildText() {
+  var zeilen = [];
+  for (var i = 0; i < HALAL_ETF_UNIVERSUM.length; i++) {
+    var e = HALAL_ETF_UNIVERSUM[i];
+    try { var k = await kursHolen(e.symbol); zeilen.push({ e: e, ae: Number(k.aenderung) || 0 }); } catch (x) {}
+  }
+  if (!zeilen.length) return "Marktbild nicht verfügbar.";
+  zeilen.sort(function (a, b) { return b.ae - a.ae; });
+  return "Marktbild heute (Halal-Bereiche, stärkster zuerst): " + zeilen.map(function (z) { return z.e.bereich + " " + (z.ae >= 0 ? "+" : "") + z.ae.toFixed(2) + " % (" + z.e.symbol + ")"; }).join(", ") +
+    ". Kaufe bevorzugt in starken Bereichen; ist alles schwach, lieber abwarten.";
+}
+
+DEPOT_WERKZEUGE.push(
+  { name: "nachrichten_abfragen", description: "Aktuelle Nachrichten zu einer Aktie (Kürzel) oder einem Thema (z. B. „Fed“, „Halbleiter“, „Ölpreis“) aus Yahoo Finance: Titel, Quelle, wie alt. Vor einem Kauf prüfen: Gibt es frische gute oder schlechte Nachrichten?",
+    input_schema: { type: "object", properties: { suchwort: { type: "string", description: "Kürzel oder Thema" } }, required: ["suchwort"], additionalProperties: false } },
+  { name: "trend_abfragen", description: "Trend einer Aktie oder eines ETFs über 5 Tage, 20 Tage und 3 Monate, Lage zum 20- und 50-Tage-Schnitt und Abstand zum 3-Monats-Hoch. Vor einem Kauf prüfen: Nur kaufen, was auch über Wochen steigt.",
+    input_schema: { type: "object", properties: { symbol: { type: "string", description: "Börsenkürzel" } }, required: ["symbol"], additionalProperties: false } },
+  { name: "marktbild", description: "Wie laufen heute die Halal-Bereiche (USA, Welt, Technologie, Immobilien, Sukuk)? Zeigt, wohin das Geld fliesst.",
+    input_schema: { type: "object", properties: {}, additionalProperties: false } }
+);
+var _depotWerkzeugBasis = depotWerkzeug;
+depotWerkzeug = async function (name, input) {
+  if (name !== "nachrichten_abfragen" && name !== "trend_abfragen" && name !== "marktbild") return _depotWerkzeugBasis(name, input);
+  if (!istBesitzer()) return null;
+  if (depot().finnhubSchluessel !== KURSE_KI_GEHIRN) return { fehler: true, text: "Dafür braucht es das KI-Gehirn (Kurse über das KI-Gehirn)." };
+  try {
+    if (name === "nachrichten_abfragen") return { text: await nachrichtenText(String(input.suchwort || "").slice(0, 60)) };
+    if (name === "trend_abfragen") { var s = symbolSauber(input.symbol); return { text: trendText(s, await trendDaten(s)) }; }
+    return { text: await marktBildText() };
+  } catch (e) { return { fehler: true, text: "Nicht erreichbar: " + (e && e.message ? e.message : e) }; }
+};

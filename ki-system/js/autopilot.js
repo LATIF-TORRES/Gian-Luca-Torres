@@ -109,7 +109,7 @@ function pruefungFrage(art) {
     "Ziel: Gewinn nach Gebühren und besser als einfach den Halal-ETF " + VERGLEICH_ETF + " zu halten. Bei vielen Verlusten vorsichtiger werden (höhere Zuversicht, weniger Trades), bei guter Bilanz darfst du mutiger werden.";
   if (art === "morgen") return "Morgenprüfung (" + new Date().toLocaleString("de-CH") + "), vor dem Börsentag in New York (offen etwa 15:30 bis 22:00 Schweizer Zeit). " +
     "Schau mit depot_anzeigen ins Depot. Hol mit kandidaten_scannen Kandidaten (die Kurse sind vom letzten Börsentag) und prüfe die interessantesten mit kurs_abfragen. " +
-    "Such Halal-Aktien, die gestern stark waren und einen klaren Trend haben. " + gemeinsam;
+    "Such Halal-Aktien und Halal-ETFs, die gestern stark waren und einen klaren Trend haben: Prüfe die besten mit trend_abfragen und nachrichten_abfragen. Schau mit nachrichten_abfragen auch auf das grosse Bild (z. B. „stock market today“, „Fed“). " + gemeinsam;
   return "Abendprüfung (" + new Date().toLocaleString("de-CH") + "), nach Börsenschluss. Schau mit depot_anzeigen ins Depot und werte den Tag aus: welche Trades heute, Gewinn oder Verlust, warum. " +
     "Was hat funktioniert, was nicht? Hol mit kandidaten_scannen die stärksten Aktien von heute für die Merkliste von morgen. " + gemeinsam;
 }
@@ -231,6 +231,7 @@ async function autopilotStarten() {
     try { var t0 = await planStarten(50); autoNotiz("Autopilot hat den Plan selbst gestartet. " + t0); } catch (x) { autoNotiz("Plan-Start fehlgeschlagen: " + (x && x.message ? x.message : x)); }
   }
   if (!autoEinstellungen().an) { pilotSchliessen("Selbstständiger Handel ist aus."); return; }
+  if (typeof etfUniversumAufnehmen === "function") { try { await etfUniversumAufnehmen(); } catch (x) {} }
   autoNotiz("Autopilot im Hintergrund gestartet" + (boerseOffen() ? " (Börse offen)." : "."));
   autoTakt();
   var uhr = setInterval(function () {

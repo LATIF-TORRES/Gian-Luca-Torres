@@ -1006,7 +1006,7 @@ async function regelnPruefen() {
 function autoFrage() {
   var a = autoEinstellungen();
   return "Selbstständige Handelsrunde (" + new Date().toLocaleString("de-CH") + "). " +
-    "Hol mit kandidaten_scannen die Kauf-Kandidaten (Aktien der Halal-Liste mit Kraft: im Plus, nahe am Tageshoch), prüfe Interessantes mit kurs_abfragen und schau mit depot_anzeigen ins Depot. " +
+    "Hol mit kandidaten_scannen die Kauf-Kandidaten (Aktien der Halal-Liste mit Kraft: im Plus, nahe am Tageshoch), prüfe Interessantes mit kurs_abfragen und schau mit depot_anzeigen ins Depot. Bevor du kaufst: Prüfe die 1 bis 2 besten Kandidaten mit trend_abfragen (nur kaufen, was auch über Wochen steigt) und nachrichten_abfragen (keine frischen schlechten Nachrichten). marktbild zeigt, welche Halal-Bereiche heute stark sind. " +
     "Regeln für gute Trades: Kauf nur mit dem Trend (Aktie im Plus, Kurs im oberen Teil der Tagesspanne) und nur Aktien, die deutlich stärker sind als der Markt (Halal-ETF " + VERGLEICH_ETF + "). Keine Position unter 1 % des Depots. Kein Gold und kein Silber in digitaler Form (Gold- und Silberfonds sind gesperrt, Gold nur physisch). Keine Firmen auf der Boykott-Liste (BDS-Ziele, Konsum-Boykott, Firmen aus Israel; das Programm sperrt sie ohnehin). Kein Kauf von Aktien, die heute stark fallen, und keine Aktie, die heute schon mehr als 12 % gestiegen ist (überhitzt). Nicht nachkaufen, was im Depot im Minus liegt. Nicht zweimal dieselbe Aktie am selben Tag. In der letzten halben Stunde vor Börsenschluss (ab 21:30 Schweizer Zeit) keine neuen Käufe. " +
     bilanzFuerKi() + " " + (typeof pilotKontextText === "function" ? pilotKontextText() + " " : "") +
     "Bruchteile sind erlaubt: Bei wenig Geld rechnest du anzahl = Betrag ÷ Kurs. " +

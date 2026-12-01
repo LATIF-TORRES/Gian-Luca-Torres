@@ -19,7 +19,7 @@ const fs = require('fs');
       return json({ ok: true });
     });
     await p.route('http://127.0.0.1:11434/**', r => r.abort()); await p.route('https://raw.githubusercontent.com/**', r => r.abort());
-    await p.addInitScript(o => { if (!sessionStorage.getItem('x')) { sessionStorage.setItem('x', '1'); localStorage.setItem('torres-ki-v1', JSON.stringify({ einstellungen: Object.assign({ eingerichtet: true, gesehenVersion: '5.26' }, o.einst || {}), depot: { hinweisGesehen: true } })); } }, opt);
+    await p.addInitScript(o => { if (!sessionStorage.getItem('x')) { sessionStorage.setItem('x', '1'); localStorage.setItem('torres-ki-v1', JSON.stringify({ einstellungen: Object.assign({ eingerichtet: true, gesehenVersion: '5.27' }, o.einst || {}), depot: { hinweisGesehen: true } })); } }, opt);
     await p.goto('http://localhost:8765/index.html'); await p.waitForTimeout(2500);
     return { p, err, setKurs: k => { kurs = k; } };
   }

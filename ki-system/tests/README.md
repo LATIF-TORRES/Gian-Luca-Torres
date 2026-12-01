@@ -36,5 +36,6 @@ Voraussetzung: Node.js und Playwright (`npm i playwright`, danach `npx playwrigh
 | handeln-test | Bereich „Handeln“: Freischaltung über das KI-Gehirn, Code-Feld, Start-Karte, Startkapital, Plan mit Halal-ETFs, Kern ohne Stop, Handy-Breite |
 | autopilot-test | Autopilot: fällige Prüfungen nach Uhrzeit, Morgen-/Abendprüfung (Merkliste, Lehre, Einstellungen in Grenzen, keine Orders), Testphase und Auswertung, Hintergrund-Fenster schliesst sich bei offener App, startet den Plan selbst |
 | labor-test | Trading-Labor (Lage beim Kauf, Statistik), nur stärker als der Markt, Mindestgrösse, Aufräumen, Cockpit (Laptop und Handy), Boykott-Sperre |
+| wissen-handel-test | Nachrichten, Trend über Tage und Marktbild für die KI, Halal-ETF-Universum. Braucht das echte KI-Gehirn (Endpunkte /abo/news und /abo/verlauf) |
 | abo-handel-test | Ende-zu-Ende ohne Finnhub und ohne KI-Schlüssel: Claude über das Abo, Kurse über das KI-Gehirn, Halal-Sperre, Stop-Loss, Zeitgrenze bei hängender KI |
 | geraete, knopf-test, mess-test | Darstellung auf Geräten, Startzeit, Grösse der KI-Anfragen |

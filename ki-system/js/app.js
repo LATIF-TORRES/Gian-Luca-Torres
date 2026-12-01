@@ -1005,6 +1005,7 @@
   try { start = sessionStorage.getItem("aundt-tab") || start; } catch (e) {}
   zeigeTab(start);
   if (typeof autopilotStarten === "function") autopilotStarten();
+  if (istBesitzer() && typeof etfUniversumAufnehmen === "function") setTimeout(function () { etfUniversumAufnehmen().catch(function () {}); }, 8000);
   // Auf dem PC mit KI-Gehirn: Handelsbereich ohne Code freischalten (das KI-Gehirn läuft nur beim Besitzer).
   if (!istBesitzer() && !Z.einstellungen.besitzerAusGewollt) (async function () {
     var st = new AbortController(), uhr = setTimeout(function () { st.abort(); }, 2500);
