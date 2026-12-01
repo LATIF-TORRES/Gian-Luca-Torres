@@ -213,7 +213,7 @@ function pilotKannSchliessen() {
   if (AUTO.laeuft || (typeof SCANNER !== "undefined" && SCANNER.laeuft)) return false;
   if (!autoEinstellungen().an) return true;
   if (pilotFaellig()) return false;
-  if (boerseOffen()) return false;
+  if (typeof weltBoerseOffen === "function" ? weltBoerseOffen() : boerseOffen()) return false;
   return true;
 }
 

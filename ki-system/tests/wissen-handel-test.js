@@ -6,7 +6,7 @@ const { chromium } = require('playwright');
   // Das KI-Gehirn lässt nur die echte App (file://) zu: Im Test leitet Playwright die Anfragen ohne Origin weiter.
   await ctx.route('http://localhost:8765/abo/**', async r => { const a = await fetch(r.request().url()); r.fulfill({ status: a.status, headers: { 'access-control-allow-origin': '*' }, contentType: 'application/json', body: await a.text() }); });
   await ctx.route('http://127.0.0.1:11434/**', r => r.abort()); await ctx.route('https://raw.githubusercontent.com/**', r => r.abort());
-  await ctx.addInitScript(() => { if (!localStorage.getItem('torres-ki-v1')) localStorage.setItem('torres-ki-v1', JSON.stringify({ einstellungen: { eingerichtet: true, gesehenVersion: '5.27', besitzer: true, anbieter: 'abo', anbieterManuell: true }, depot: { hinweisGesehen: true, finnhubSchluessel: 'KI-GEHIRN' } })); });
+  await ctx.addInitScript(() => { if (!localStorage.getItem('torres-ki-v1')) localStorage.setItem('torres-ki-v1', JSON.stringify({ einstellungen: { eingerichtet: true, gesehenVersion: '5.28', besitzer: true, anbieter: 'abo', anbieterManuell: true }, depot: { hinweisGesehen: true, finnhubSchluessel: 'KI-GEHIRN' } })); });
   const p = await ctx.newPage(); const err = [];
   p.on('pageerror', e => err.push(String(e)));
   await p.goto('http://localhost:8765/index.html'); await p.waitForTimeout(2500);

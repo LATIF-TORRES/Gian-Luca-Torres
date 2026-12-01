@@ -573,6 +573,9 @@ async function orderAufgeben(symbol, seite, anzahl, quelle, begruendung) {
   anzahl = Math.floor(Number(anzahl) * 10000) / 10000; // Bruchteile bis 4 Nachkommastellen
   if (istGesperrt(symbol)) return { fehler: true, text: "„" + symbol + "“ ist wegen Sanktionen gesperrt (russische Aktien können nicht gehandelt werden)." };
   if (!kursMoeglich(symbol)) return { fehler: true, text: keinKursText(symbol) };
+  // Ausländische Börse geschlossen: Der Kurs ist alt. Die KI kauft und verkauft dort nur während der Handelszeit.
+  if ((quelle === "ki" || quelle === "auto") && typeof boerseOffenFuer === "function" && boerseVon(symbol) !== "US" && !boerseOffenFuer(symbol))
+    return { fehler: true, text: "Die Börse " + boersenName(boerseVon(symbol)) + " ist gerade geschlossen. Gehandelt wird dort nur während der Handelszeit." };
   var k = await kursHolen(symbol);
   var fehler = orderRegeln(symbol, seite, anzahl, k.kurs);
   if (fehler) return { fehler: true, text: fehler };
@@ -847,7 +850,7 @@ async function scannerSchritt(anzahl) {
   if (!d.halalListe.some(function (h) { return kursMoeglich(h.symbol); })) return;
   SCANNER.laeuft = true;
   try {
-    var liste = d.halalListe.map(function (h) { return h.symbol; }).filter(function (s) { return kursMoeglich(s) && !istGesperrt(s) && !SCANNER.ohneKurs[s]; });
+    var liste = d.halalListe.map(function (h) { return h.symbol; }).filter(function (s) { return kursMoeglich(s) && !istGesperrt(s) && !SCANNER.ohneKurs[s] && (typeof boerseOffenFuer !== "function" || boerseOffenFuer(s)); });
     for (var i = 0; i < Math.min(anzahl, liste.length); i++) {
       if (SCANNER.pos >= liste.length) SCANNER.pos = 0;
       var s = liste[SCANNER.pos++];
@@ -881,7 +884,7 @@ function kandidaten(n) {
     var x = SCANNER.daten[s], ae = x.aenderung, lage = x.lage === undefined ? 0.5 : x.lage;
     var punkte = Math.min(ae, 8) * (0.4 + 0.6 * lage) - Math.max(0, ae - 12) * 0.5 - Math.max(0, x.spanne - 12) * 0.2;
     return { symbol: s, kurs: x.kurs, aenderung: ae, spanne: x.spanne, lage: lage, punkte: punkte };
-  }).filter(function (k) { return !boykottGrund(k.symbol) && !edelmetallDigital(k.symbol) && k.aenderung > 0.3 && k.aenderung <= 12 && k.lage >= 0.5 && (AUTO.markt === undefined || k.aenderung >= AUTO.markt + 0.5); })
+  }).filter(function (k) { return (typeof boerseOffenFuer !== "function" || boerseOffenFuer(k.symbol)) && !boykottGrund(k.symbol) && !edelmetallDigital(k.symbol) && k.aenderung > 0.3 && k.aenderung <= 12 && k.lage >= 0.5 && (AUTO.markt === undefined || k.aenderung >= AUTO.markt + 0.5); })
     .sort(function (a, b) { return b.punkte - a.punkte; }).slice(0, n || 10);
 }
 // Marktbreite: Anteil der geprüften Aktien im Plus. Unter 35 % ist der Markt schwach.
@@ -1009,6 +1012,7 @@ function autoFrage() {
     "Hol mit kandidaten_scannen die Kauf-Kandidaten (Aktien der Halal-Liste mit Kraft: im Plus, nahe am Tageshoch), prüfe Interessantes mit kurs_abfragen und schau mit depot_anzeigen ins Depot. Bevor du kaufst: Prüfe die 1 bis 2 besten Kandidaten mit trend_abfragen (nur kaufen, was auch über Wochen steigt) und nachrichten_abfragen (keine frischen schlechten Nachrichten). marktbild zeigt, welche Halal-Bereiche heute stark sind. " +
     "Regeln für gute Trades: Kauf nur mit dem Trend (Aktie im Plus, Kurs im oberen Teil der Tagesspanne) und nur Aktien, die deutlich stärker sind als der Markt (Halal-ETF " + VERGLEICH_ETF + "). Keine Position unter 1 % des Depots. Kein Gold und kein Silber in digitaler Form (Gold- und Silberfonds sind gesperrt, Gold nur physisch). Keine Firmen auf der Boykott-Liste (BDS-Ziele, Konsum-Boykott, Firmen aus Israel; das Programm sperrt sie ohnehin). Kein Kauf von Aktien, die heute stark fallen, und keine Aktie, die heute schon mehr als 12 % gestiegen ist (überhitzt). Nicht nachkaufen, was im Depot im Minus liegt. Nicht zweimal dieselbe Aktie am selben Tag. In der letzten halben Stunde vor Börsenschluss (ab 21:30 Schweizer Zeit) keine neuen Käufe. " +
     bilanzFuerKi() + " " + (typeof pilotKontextText === "function" ? pilotKontextText() + " " : "") +
+    (typeof offeneBoersenText === "function" ? "Offene Börsen jetzt: " + offeneBoersenText() + ". Alle Kurse sind in US-Dollar umgerechnet; die Kandidaten kommen nur von offenen Börsen. Mit branchen_radar siehst du die stärksten Branchen und Börsen. " : "") +
     "Bruchteile sind erlaubt: Bei wenig Geld rechnest du anzahl = Betrag ÷ Kurs. " +
     "Handle, wenn deine Zuversicht mindestens " + a.zuversicht + " von 10 ist und es einen konkreten Grund aus den Kursdaten gibt" +
     (a.zuversicht <= 6 ? " (die Person will bewusst mutiger handeln: nutze auch mittlere Chancen, statt nur abzuwarten)" : "") + ". " +
@@ -1023,7 +1027,7 @@ async function autoRunde(test) {
   var a = autoEinstellungen();
   if (AUTO.laeuft || !istBesitzer()) return;
   if (!test && !a.an) return;
-  if (!test && !boerseOffen()) return;
+  if (!test && !(typeof weltBoerseOffen === "function" ? weltBoerseOffen() : boerseOffen())) return;
   AUTO.laeuft = true; AUTO.orders = 0;
   a.letzte = Date.now(); speichern();
   try {
@@ -1032,17 +1036,18 @@ async function autoRunde(test) {
     // Erst prüfen, ob Finnhub Kurse liefert. Sonst die Runde sparen (die KI würde nur „keine Daten“ melden).
     try { await finnhubTesten(); } catch (fx) { autoNotiz("Übersprungen, keine Kurse: " + fx.message); return; }
     // Feiertag: Die Uhr sagt „offen“, aber die Kurse sind alt. Dann nicht mit veralteten Kursen handeln.
-    if (!test && FINNHUB_STATUS.stand && Date.now() - FINNHUB_STATUS.stand > 2 * 3600000) { autoNotiz("Übersprungen: Die Kurse sind nicht aktuell (Börse heute wohl geschlossen, z. B. Feiertag)."); return; }
+    if (!test && boerseOffen() && FINNHUB_STATUS.stand && Date.now() - FINNHUB_STATUS.stand > 2 * 3600000) { autoNotiz("Übersprungen: Die Kurse sind nicht aktuell (Börse heute wohl geschlossen, z. B. Feiertag)."); return; }
     await regelnPruefen();
-    try { AUTO.markt = Number((await kursHolen(VERGLEICH_ETF, true)).aenderung) || 0; } catch (xm) { delete AUTO.markt; }
+    // Massstab „stärker als der Markt“: der Halal-ETF SPUS, nur solange New York offen ist (sonst wäre es der Stand von gestern)
+    if (boerseOffen()) { try { AUTO.markt = Number((await kursHolen(VERGLEICH_ETF, true)).aenderung) || 0; } catch (xm) { delete AUTO.markt; } } else delete AUTO.markt;
     await kleinstAufraeumen();
     var bremse0 = verlustBremse();
     if (bremse0) { autoNotiz(bremse0); return; }
     // Marktfilter: Ist der ganze Markt schwach, verlieren auch gute Aktien meist. Dann keine neuen Käufe.
     var breite = marktBreite();
     if (breite !== null && breite < 0.3) { autoNotiz("Markt heute schwach (nur " + Math.round(breite * 100) + " % der Aktien im Plus): keine neuen Käufe, Positionen sind geschützt."); return; }
-    if (!test && 390 - boerseMinutenBisSchluss() < 15) { autoNotiz("Erste 15 Minuten nach Börsenbeginn: Die Kurse springen noch stark. Erst danach neue Käufe, Positionen sind geschützt."); return; }
-    if (!test && boerseMinutenBisSchluss() < 30) { autoNotiz("Weniger als 30 Minuten bis Börsenschluss: keine neuen Käufe mehr heute."); return; }
+    if (!test && boerseOffen() && 390 - boerseMinutenBisSchluss() < 15) { autoNotiz("Erste 15 Minuten nach Börsenbeginn: Die Kurse springen noch stark. Erst danach neue Käufe, Positionen sind geschützt."); return; }
+    if (!test && boerseOffen() && boerseMinutenBisSchluss() < 30) { autoNotiz("Weniger als 30 Minuten bis Börsenschluss: keine neuen Käufe mehr heute."); return; }
     if ((typeof yuhAn === "function" && yuhAn() ? yuhVorschlaegeHeute("auto") : autoTradesHeute()) >= a.maxTrades) { autoNotiz("Höchstzahl Trades für heute erreicht. Nur Stop-Loss und Gewinnziel geprüft."); return; }
     if (!hatSchluessel()) { autoNotiz("Übersprungen: keine KI verbunden."); return; }
     var e = Z.einstellungen;
@@ -1151,7 +1156,7 @@ function autoTakt() {
   if (!istBesitzer()) return;
   var a = autoEinstellungen();
   if (typeof pilotSchritt === "function") pilotSchritt();
-  if (!boerseOffen() || !depot().finnhubSchluessel) return;
+  if (!(typeof weltBoerseOffen === "function" ? weltBoerseOffen() : boerseOffen()) || !depot().finnhubSchluessel) return;
   // Scanner läuft, wenn selbstständig gehandelt wird oder das Depot offen ist
   if (a.an || document.querySelector("#tab-depot.aktiv")) scannerSchritt(35);
   if (a.an && Date.now() - a.letzte >= a.intervall * 60000) { autoRunde(false); return; }
@@ -1192,12 +1197,12 @@ var Depot = (function () {
     var kiName = { abo: "Claude über dein Abo", lokal: "lokale KI", gemini: "Gemini", claude: "Claude (Schlüssel)" }[e.anbieter] || e.anbieter;
     var kiOk = hatSchluessel() && (e.anbieter !== "abo" || aboOk !== false);
     var kurseOk = !!d.finnhubSchluessel && (d.finnhubSchluessel !== KURSE_KI_GEHIRN || aboOk !== false);
-    var offen = boerseOffen();
+    var offen = typeof weltBoerseOffen === "function" ? weltBoerseOffen() : boerseOffen();
     var zeilen = [
       [kiOk ? "ok" : "nein", kiOk ? "KI verbunden: " + kiName : (e.anbieter === "abo" ? "KI: Starte das KI-Gehirn auf dem Desktop." : "KI fehlt: unter „Ich“ einen KI-Zugang wählen.")],
       [kurseOk ? "ok" : "nein", kurseOk ? "Echte Kurse: " + (d.finnhubSchluessel === KURSE_KI_GEHIRN ? "über das KI-Gehirn" : "über Finnhub") : "Kurse fehlen: Starte das KI-Gehirn (oder trag unten einen Finnhub-Schlüssel ein)."],
       [d.halalListe.length ? "ok" : "nein", "Halal-Liste: " + d.halalListe.length.toLocaleString("de-CH") + " geprüfte Aktien und ETFs"],
-      [offen ? "ok" : "warte", offen ? "US-Börse offen: Die KI handelt jetzt." : "US-Börse geschlossen. Gehandelt wird Mo bis Fr, etwa 15:30 bis 22:00 Uhr Schweizer Zeit."],
+      [offen ? "ok" : "warte", offen ? "Börsen offen: " + (typeof offeneBoersenText === "function" ? offeneBoersenText() : "New York") + ". Die KI handelt jetzt." : "Gerade ist keine Börse offen (Wochenende). Ab Sonntag früh handelt die KI wieder, zuerst in Asien und Riad."],
       [a.an ? "ok" : "warte", a.an ? "Autopilot an: Runde alle " + a.intervall + " Minuten bei offener Börse, auch wenn A&T geschlossen ist. Prüfung jeden Morgen und Abend." : "Selbstständiger Handel ist aus."]
     ];
     var pl = typeof pilot === "function" ? pilot() : null, tt = typeof testText === "function" ? testText() : "";

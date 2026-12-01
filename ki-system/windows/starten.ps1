@@ -56,12 +56,16 @@ if (Test-Path $kiGehirn) {
     $pilot = Join-Path $ordner 'autopilot.ps1'
     $name = 'A und T Autopilot'
     $vorhanden = Get-ScheduledTask -TaskName $name -ErrorAction SilentlyContinue
-    if ((Test-Path $pilot) -and (-not $vorhanden -or $vorhanden.Description -notlike '*v2*')) {
+    if ((Test-Path $pilot) -and (-not $vorhanden -or $vorhanden.Description -notlike '*v3*')) {
       $aktion = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument ('-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "' + $pilot + '"')
       $tage = @('Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday')
-      $ausloeser = @('07:30', '14:35', '15:35', '17:00', '19:00', '21:00', '22:15') | ForEach-Object { New-ScheduledTaskTrigger -Weekly -DaysOfWeek $tage -At $_ }
+      $ausloeser = @(@('07:30', '14:35', '15:35', '22:15') | ForEach-Object { New-ScheduledTaskTrigger -Weekly -DaysOfWeek $tage -At $_ })
+      # Welt-Handel: Asien, Riad und Europa handeln, wenn New York schlaeft. Jede Stunde pruefen (Sonntag bis Freitag).
+      $stuendlich = New-ScheduledTaskTrigger -Weekly -DaysOfWeek @('Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday') -At '00:05'
+      $stuendlich.Repetition = (New-ScheduledTaskTrigger -Once -At '00:05' -RepetitionInterval (New-TimeSpan -Hours 1) -RepetitionDuration (New-TimeSpan -Hours 23 -Minutes 50)).Repetition
+      $ausloeser += $stuendlich
       $einst = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable -WakeToRun -ExecutionTimeLimit (New-TimeSpan -Minutes 5) -MultipleInstances IgnoreNew
-      Register-ScheduledTask -TaskName $name -Action $aktion -Trigger $ausloeser -Settings $einst -Description 'A und T handelt im Hintergrund (Autopilot v2)' -Force | Out-Null
+      Register-ScheduledTask -TaskName $name -Action $aktion -Trigger $ausloeser -Settings $einst -Description 'A und T handelt im Hintergrund, weltweit (Autopilot v3)' -Force | Out-Null
       Notiz 'Autopilot-Aufgabe eingerichtet'
     }
   } catch { Notiz ('Autopilot-Aufgabe nicht eingerichtet: ' + $_.Exception.Message) }

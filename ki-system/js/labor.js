@@ -57,7 +57,7 @@ function cockpitZeigen(gesamt) {
   var etfProz = t && t.etf && etfJetzt ? (etfJetzt / t.etf - 1) * 100 : null;
   $("ck-veraenderung").innerHTML = "<span class='" + (erg >= 0 ? "plus" : "minus") + "'>" + (erg >= 0 ? "+" : "−") + usd(Math.abs(erg)) + " (" + vz(proz) + ")</span> seit " +
     (t ? "Beginn der Testphase" : "Start") + (etfProz !== null ? "<br><span class='leise'>Zum Vergleich, einfach den Halal-ETF halten: " + vz(etfProz) + "</span>" : "");
-  var offen = boerseOffen();
+  var offen = typeof weltBoerseOffen === "function" ? weltBoerseOffen() : boerseOffen();
   $("ck-pilot").className = "ck-pille " + (a.an ? (offen ? "an" : "wartet") : "aus");
   $("ck-pilot").textContent = a.an ? (AUTO.laeuft ? "KI arbeitet …" : offen ? "Autopilot handelt" : "Autopilot bereit") : "Autopilot aus";
 

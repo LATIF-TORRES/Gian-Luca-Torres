@@ -13,7 +13,7 @@ const { chromium } = require('playwright');
     return json({ ok: true });
   });
   await ctx.route('http://127.0.0.1:11434/**', r => r.abort()); await ctx.route('https://raw.githubusercontent.com/**', r => r.abort());
-  await ctx.addInitScript(() => { if (!localStorage.getItem('torres-ki-v1')) localStorage.setItem('torres-ki-v1', JSON.stringify({ einstellungen: { eingerichtet: true, gesehenVersion: '5.27', besitzer: true, anbieter: 'abo', anbieterManuell: true }, depot: { hinweisGesehen: true, finnhubSchluessel: 'KI-GEHIRN' } })); });
+  await ctx.addInitScript(() => { if (!localStorage.getItem('torres-ki-v1')) localStorage.setItem('torres-ki-v1', JSON.stringify({ einstellungen: { eingerichtet: true, gesehenVersion: '5.28', besitzer: true, anbieter: 'abo', anbieterManuell: true }, depot: { hinweisGesehen: true, finnhubSchluessel: 'KI-GEHIRN' } })); });
   const p = await ctx.newPage(); const err = [];
   p.on('pageerror', e => err.push(String(e))); p.on('dialog', d => d.accept());
   await p.goto('http://localhost:8765/index.html'); await p.waitForTimeout(2000);
@@ -36,7 +36,7 @@ const { chromium } = require('playwright');
   // 2 Kandidaten: nur stärker als der Markt
   r = await p.evaluate(() => {
     SCANNER.daten = { AAPL: { kurs: 100, aenderung: 3, spanne: 3, lage: 0.9, zeit: Date.now() }, MSFT: { kurs: 100, aenderung: 1.2, spanne: 2, lage: 0.9, zeit: Date.now() } };
-    AUTO.markt = 1.0;
+    AUTO.markt = 1.0; boerseOffenFuer = () => true; // unabhängig von der Uhrzeit
     const k = kandidaten(10);
     return { liste: k.map(x => x.symbol), text: kandidatenText(k) };
   });

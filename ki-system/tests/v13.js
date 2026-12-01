@@ -20,7 +20,7 @@ const SHOTS = __dirname + '/shots';
     await p.goto('http://localhost:8765/index.html'); await p.waitForTimeout(1500);
     return { p, errs };
   }
-  const g = { eingerichtet: true, gesehenVersion: '5.27' };
+  const g = { eingerichtet: true, gesehenVersion: '5.28' };
 
   // 1. Besitzer mit alter Liste (Version 2, 3 Einträge, eine entfernt)
   let { p, errs } = await seite({ einstellungen: Object.assign({ besitzer: true }, g),
