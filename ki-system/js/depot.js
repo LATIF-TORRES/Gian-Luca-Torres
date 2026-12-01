@@ -742,6 +742,7 @@ async function depotWerkzeug(name, input) {
     }
     if (name === "depot_anzeigen") return { text: input.mit_kursen === false ? depotKurzFuerKi() : await depotText() };
     if (name === "order_aufgeben") {
+      if (typeof AUTOPILOT !== "undefined" && AUTOPILOT.pruefung) return { fehler: true, text: "Bei der Morgen- und Abendprüfung wird nicht gehandelt. Schreib die Aktie auf die Merkliste, gekauft wird in einer Handelsrunde bei offener Börse." };
       // Echtgeld-Modus (Yuh): nie selbst ausführen, sondern der Person vorschlagen
       if (typeof yuhAn === "function" && yuhAn()) {
         var zvY = parseInt(input.zuversicht, 10);
@@ -966,7 +967,7 @@ function autoFrage() {
   return "Selbstständige Handelsrunde (" + new Date().toLocaleString("de-CH") + "). " +
     "Hol mit kandidaten_scannen die Kauf-Kandidaten (Aktien der Halal-Liste mit Kraft: im Plus, nahe am Tageshoch), prüfe Interessantes mit kurs_abfragen und schau mit depot_anzeigen ins Depot. " +
     "Regeln für gute Trades: Kauf nur mit dem Trend (Aktie im Plus, Kurs im oberen Teil der Tagesspanne). Kein Kauf von Aktien, die heute stark fallen, und keine Aktie, die heute schon mehr als 12 % gestiegen ist (überhitzt). Nicht nachkaufen, was im Depot im Minus liegt. Nicht zweimal dieselbe Aktie am selben Tag. In der letzten halben Stunde vor Börsenschluss (ab 21:30 Schweizer Zeit) keine neuen Käufe. " +
-    bilanzFuerKi() + " " +
+    bilanzFuerKi() + " " + (typeof pilotKontextText === "function" ? pilotKontextText() + " " : "") +
     "Bruchteile sind erlaubt: Bei wenig Geld rechnest du anzahl = Betrag ÷ Kurs. " +
     "Handle, wenn deine Zuversicht mindestens " + a.zuversicht + " von 10 ist und es einen konkreten Grund aus den Kursdaten gibt" +
     (a.zuversicht <= 6 ? " (die Person will bewusst mutiger handeln: nutze auch mittlere Chancen, statt nur abzuwarten)" : "") + ". " +
@@ -1029,7 +1030,7 @@ function startkapitalSetzen(betrag, neuStartenErlaubt) {
   var d = depot();
   betrag = Math.round(Math.max(100, Number(betrag) || 0) * 100) / 100;
   if ((Object.keys(d.positionen).length || d.orders.length) && !neuStartenErlaubt) return false;
-  d.start = betrag; d.bargeld = betrag; d.positionen = {}; d.orders = []; d.offen = []; delete d.vergleich;
+  d.start = betrag; d.bargeld = betrag; d.positionen = {}; d.orders = []; d.offen = []; delete d.vergleich; delete d.test;
   d.tageslimit = Math.max(100, Math.round(betrag * 0.2 / 10) * 10);
   speichern();
   return true;
@@ -1060,10 +1061,11 @@ async function planStarten(etfAnteil, fortschritt) {
     }
   }
   var a = autoEinstellungen();
-  a.an = etfAnteil < 100; a.letzte = 0;
+  a.an = etfAnteil < 100; a.letzte = 0; a.ausGewollt = false;
+  if (a.an && !d.test && typeof testphaseStarten === "function") await testphaseStarten();
   speichern();
   autoNotiz(a.an ? "Plan gestartet: " + etfAnteil + " % Halal-ETFs, der Rest wird selbstständig gehandelt." : "Plan gestartet: 100 % Halal-ETFs, kein selbstständiger Handel.");
-  return (meldungen.length ? meldungen.join(" ") + " " : "") + (a.an ? "Die KI handelt jetzt selbstständig mit " + usd(d.bargeld) + " Bargeld, sobald die US-Börse offen ist." : "Alles liegt in Halal-ETFs.");
+  return (meldungen.length ? meldungen.join(" ") + " " : "") + (a.an ? "Die KI handelt jetzt selbstständig mit " + usd(d.bargeld) + " Bargeld, sobald die US-Börse offen ist, auch wenn A&T geschlossen ist. Morgens und abends prüft sie alles neu. Die Testphase von 21 Tagen läuft." : "Alles liegt in Halal-ETFs.");
 }
 
 var AUTO_ZEITGRENZE = 6 * 60000;
@@ -1104,6 +1106,7 @@ function willHandeln(zeile) {
 function autoTakt() {
   if (!istBesitzer()) return;
   var a = autoEinstellungen();
+  if (typeof pilotSchritt === "function") pilotSchritt();
   if (!boerseOffen() || !depot().finnhubSchluessel) return;
   // Scanner läuft, wenn selbstständig gehandelt wird oder das Depot offen ist
   if (a.an || document.querySelector("#tab-depot.aktiv")) scannerSchritt(35);
@@ -1151,8 +1154,11 @@ var Depot = (function () {
       [kurseOk ? "ok" : "nein", kurseOk ? "Echte Kurse: " + (d.finnhubSchluessel === KURSE_KI_GEHIRN ? "über das KI-Gehirn" : "über Finnhub") : "Kurse fehlen: Starte das KI-Gehirn (oder trag unten einen Finnhub-Schlüssel ein)."],
       [d.halalListe.length ? "ok" : "nein", "Halal-Liste: " + d.halalListe.length.toLocaleString("de-CH") + " geprüfte Aktien und ETFs"],
       [offen ? "ok" : "warte", offen ? "US-Börse offen: Die KI handelt jetzt." : "US-Börse geschlossen. Gehandelt wird Mo bis Fr, etwa 15:30 bis 22:00 Uhr Schweizer Zeit."],
-      [a.an ? "ok" : "warte", a.an ? "Selbstständiger Handel läuft (Runde alle " + a.intervall + " Minuten, solange A&T offen ist)." : "Selbstständiger Handel ist aus."]
+      [a.an ? "ok" : "warte", a.an ? "Autopilot an: Runde alle " + a.intervall + " Minuten bei offener Börse, auch wenn A&T geschlossen ist. Prüfung jeden Morgen und Abend." : "Selbstständiger Handel ist aus."]
     ];
+    var pl = typeof pilot === "function" ? pilot() : null, tt = typeof testText === "function" ? testText() : "";
+    if (a.an && pl && (pl.merkliste.length || pl.lehren.length)) zeilen.push(["ok", "Merkliste: " + (pl.merkliste.join(", ") || "leer") + (pl.plan ? ". Plan: " + pl.plan : "") + (pl.lehren.length ? " · " + pl.lehren.length + " Lehren gelernt" : "")]);
+    if (tt) zeilen.push([testAuswertung().fertig ? (testAuswertung().bereit ? "ok" : "nein") : "warte", tt]);
     $("#start-status").innerHTML = zeilen.map(function (z) { return "<li class='" + z[0] + "'><span class='zeichen'>" + ({ ok: "✓", nein: "✗", warte: "…" })[z[0]] + "</span><span>" + esc(z[1]) + "</span></li>"; }).join("");
     if (document.activeElement !== $("#s-betrag")) $("#s-betrag").value = d.start;
     $("#s-plan").innerHTML = "Mit " + usd(d.start) + ": höchstens <strong>" + usd(d.start * 0.2) + "</strong> pro Kauf (20 %), höchstens <strong>" + usd(d.start * RISIKO_PRO_TRADE) +
@@ -1309,8 +1315,8 @@ var Depot = (function () {
   function verbinden() {
     $("#auto-an").onchange = function () {
       var a = autoEinstellungen();
-      if (this.checked && !confirm("Selbstständigen Handel einschalten? A&T handelt dann ohne Rückfrage bis zu deinem Tageslimit, solange A&T offen ist.")) { this.checked = false; return; }
-      a.an = this.checked; if (a.an) a.letzte = 0; speichern();
+      if (this.checked && !confirm("Selbstständigen Handel einschalten? A&T handelt dann ohne Rückfrage bis zu deinem Tageslimit, den ganzen Börsentag, auch wenn A&T geschlossen ist.")) { this.checked = false; return; }
+      a.an = this.checked; a.ausGewollt = !a.an; if (a.an) a.letzte = 0; speichern();
       autoNotiz(a.an ? "Selbstständiger Handel eingeschaltet." : "Selbstständiger Handel ausgeschaltet.");
       zeigen();
     };
@@ -1339,11 +1345,11 @@ var Depot = (function () {
     };
     $("#s-start").onclick = async function () {
       var a = autoEinstellungen(), k = this;
-      if (a.an) { a.an = false; speichern(); autoNotiz("Selbstständiger Handel ausgeschaltet."); meldung("Selbstständiger Handel gestoppt."); zeigen(); return; }
+      if (a.an) { a.an = false; a.ausGewollt = true; speichern(); autoNotiz("Selbstständiger Handel ausgeschaltet."); meldung("Selbstständiger Handel gestoppt."); zeigen(); return; }
       if (!hatSchluessel()) { meldung("Zuerst eine KI verbinden: Starte das KI-Gehirn oder wähle unter „Ich“ einen KI-Zugang."); return; }
       if (!depot().finnhubSchluessel) { meldung("Für echte Kurse das KI-Gehirn starten (oder unten einen Finnhub-Schlüssel eintragen)."); return; }
       var etf = Number($("#s-etf").value);
-      if (!confirm((kernPositionen().length || etf === 0 ? "" : etf + " % des Bargelds gehen in Halal-ETFs (langfristig). ") + (etf < 100 ? "Mit dem Rest handelt die KI selbstständig, ohne Rückfrage bis zum Tageslimit, solange A&T offen ist. " : "") + "Starten?")) return;
+      if (!confirm((kernPositionen().length || etf === 0 ? "" : etf + " % des Bargelds gehen in Halal-ETFs (langfristig). ") + (etf < 100 ? "Mit dem Rest handelt die KI selbstständig, ohne Rückfrage bis zum Tageslimit, den ganzen Börsentag, auch wenn A&T geschlossen ist. " : "") + "Starten?")) return;
       k.disabled = true;
       try { var t = await planStarten(etf, function (x) { $("#s-info").textContent = x; }); $("#s-info").textContent = t; meldung(t); }
       catch (x) { $("#s-info").textContent = "Fehler: " + (x && x.message ? x.message : x); }

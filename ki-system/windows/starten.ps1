@@ -48,6 +48,25 @@ if (Test-Path $kiGehirn) {
   }
 }
 
+# Autopilot: Auf dem PC mit KI-Gehirn oeffnet eine geplante Aufgabe A und T an Boersentagen im Hintergrund,
+# damit die KI auch handelt, wenn A und T geschlossen ist (Morgenpruefung, Handel 15:30 bis 22:00, Abendpruefung).
+# Ob gehandelt wird, entscheidet der Schalter in A und T. Ist er aus, schliesst sich das Fenster sofort.
+if (Test-Path $kiGehirn) {
+  try {
+    $pilot = Join-Path $ordner 'autopilot.ps1'
+    $name = 'A und T Autopilot'
+    $vorhanden = Get-ScheduledTask -TaskName $name -ErrorAction SilentlyContinue
+    if ((Test-Path $pilot) -and (-not $vorhanden -or $vorhanden.Description -notlike '*v2*')) {
+      $aktion = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument ('-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "' + $pilot + '"')
+      $tage = @('Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday')
+      $ausloeser = @('07:30', '14:35', '15:35', '17:00', '19:00', '21:00', '22:15') | ForEach-Object { New-ScheduledTaskTrigger -Weekly -DaysOfWeek $tage -At $_ }
+      $einst = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable -WakeToRun -ExecutionTimeLimit (New-TimeSpan -Minutes 5) -MultipleInstances IgnoreNew
+      Register-ScheduledTask -TaskName $name -Action $aktion -Trigger $ausloeser -Settings $einst -Description 'A und T handelt im Hintergrund (Autopilot v2)' -Force | Out-Null
+      Notiz 'Autopilot-Aufgabe eingerichtet'
+    }
+  } catch { Notiz ('Autopilot-Aufgabe nicht eingerichtet: ' + $_.Exception.Message) }
+}
+
 $app = Join-Path $ordner 'index.html'
 $url = ([System.Uri]$app).AbsoluteUri
 $edge = @(

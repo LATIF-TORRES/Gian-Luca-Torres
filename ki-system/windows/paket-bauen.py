@@ -16,7 +16,7 @@ SCHRIFT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 # Diese Dateien der Web-App kommen ins Paket (Ordner app/).
 APP_DATEIEN = ["index.html", "manifest.webmanifest", "css/style.css",
                "js/lib/marked.min.js", "js/lib/purify.min.js",
-               "js/daten.js", "js/speicher.js", "js/halal-welt.js", "js/depot.js", "js/yuh.js", "js/ki.js", "js/gemini.js", "js/lokal.js", "js/abo.js",
+               "js/daten.js", "js/speicher.js", "js/halal-welt.js", "js/depot.js", "js/autopilot.js", "js/yuh.js", "js/ki.js", "js/gemini.js", "js/lokal.js", "js/abo.js",
                "js/stimme.js", "js/einrichtung.js", "js/wissen.js", "js/export.js", "js/import.js", "js/rat.js", "js/lernen.js", "js/akhi.js", "js/neuigkeiten.js", "js/app.js",
                "a-und-t-192.png", "a-und-t-512.png"]
 
@@ -57,6 +57,7 @@ def main():
         zf.write(os.path.join(HIER, "installieren.ps1"), wurzel + "app/installieren.ps1")
         zf.write(os.path.join(HIER, "lokale-ki.ps1"), wurzel + "app/lokale-ki.ps1")
         zf.write(os.path.join(HIER, "starten.ps1"), wurzel + "app/starten.ps1")
+        zf.write(os.path.join(HIER, "autopilot.ps1"), wurzel + "app/autopilot.ps1")
         zf.write(os.path.join(KI, "version.json"), wurzel + "app/version.json")
     print("Gebaut:", ZIEL, os.path.getsize(ZIEL), "Bytes")
 

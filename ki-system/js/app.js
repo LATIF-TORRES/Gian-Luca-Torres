@@ -1004,6 +1004,7 @@
   var start = istBesitzer() ? "depot" : "heute";
   try { start = sessionStorage.getItem("aundt-tab") || start; } catch (e) {}
   zeigeTab(start);
+  if (typeof autopilotStarten === "function") autopilotStarten();
   // Auf dem PC mit KI-Gehirn: Handelsbereich ohne Code freischalten (das KI-Gehirn läuft nur beim Besitzer).
   if (!istBesitzer() && !Z.einstellungen.besitzerAusGewollt) (async function () {
     var st = new AbortController(), uhr = setTimeout(function () { st.abort(); }, 2500);
