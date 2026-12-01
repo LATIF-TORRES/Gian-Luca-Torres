@@ -502,6 +502,12 @@ var BOYKOTT = {
   "Konsum-Boykott": ["MCD", "SBUX", "DPZ", "YUM", "QSR", "KO", "PEP", "DIS", "NSRGY", "PZZA", "WEN"],
   "Firma aus Israel": ["TEVA", "CHKP", "WIX", "NICE", "CYBR", "MNDY", "SEDG", "GLBE", "INMD", "ICL", "TSEM", "NVMI", "CAMT", "FVRR", "ORA", "SPNS", "CLBT", "OPRX", "KRNT", "SSYS", "NNOX"]
 };
+// Gold und Silber nur physisch (Wunsch des Besitzers): keine Gold- oder Silberfonds, keine digitalen Edelmetall-Produkte.
+var EDELMETALL_DIGITAL = ["GLD", "IAU", "IAUM", "AAAU", "GLDM", "SGOL", "PHYS", "BAR", "OUNZ", "SLV", "SIVR", "PSLV", "PSLV", "SPPP", "GLTR", "PPLT", "PALL", "UGL", "DGP", "GDX", "GDXJ", "RING", "SGDM", "GOAU", "SIL", "SILJ", "SLVP"];
+function edelmetallDigital(symbol) {
+  var s = symbolSauber(symbol), h = aufHalalListe(s), text = ((h && (h.name || "") + " " + (h.branche || "")) || "").toLowerCase();
+  return EDELMETALL_DIGITAL.indexOf(s) >= 0 || /gold|silver|silber|precious metal|edelmetall/.test(text) && /etf|trust|fund|fonds/.test(text);
+}
 function boykottGrund(symbol) {
   var s = symbolSauber(symbol), d = depot();
   if ((d.boykottErlaubt || []).indexOf(s) >= 0) return null;
@@ -515,6 +521,7 @@ function orderRegeln(symbol, seite, anzahl, kurs) {
   var d = depot();
   if (istGesperrt(symbol)) return "„" + symbol + "“ ist wegen Sanktionen gesperrt (russische Aktien können nicht gehandelt werden).";
   // Kaufen nur von der Halal-Liste. Verkaufen (aussteigen) geht immer, auch wenn eine Aktie von der Liste entfernt wurde.
+  if (seite === "kauf" && edelmetallDigital(symbol)) return "„" + symbol + "“ ist ein Gold- oder Silberfonds. Gold und Silber nur physisch, nicht digital: Wird nicht gekauft.";
   if (seite === "kauf" && boykottGrund(symbol)) return "„" + symbol + "“ steht auf der Boykott-Liste (" + boykottGrund(symbol) + "). Wird nicht gekauft.";
   if (seite === "kauf" && !aufHalalListe(symbol)) return "„" + symbol + "“ ist nicht auf deiner Halal-Liste. Nur geprüfte Aktien dürfen gekauft werden.";
   if (seite !== "kauf" && seite !== "verkauf") return "Seite muss kauf oder verkauf sein.";
@@ -874,7 +881,7 @@ function kandidaten(n) {
     var x = SCANNER.daten[s], ae = x.aenderung, lage = x.lage === undefined ? 0.5 : x.lage;
     var punkte = Math.min(ae, 8) * (0.4 + 0.6 * lage) - Math.max(0, ae - 12) * 0.5 - Math.max(0, x.spanne - 12) * 0.2;
     return { symbol: s, kurs: x.kurs, aenderung: ae, spanne: x.spanne, lage: lage, punkte: punkte };
-  }).filter(function (k) { return !boykottGrund(k.symbol) && k.aenderung > 0.3 && k.aenderung <= 12 && k.lage >= 0.5 && (AUTO.markt === undefined || k.aenderung >= AUTO.markt + 0.5); })
+  }).filter(function (k) { return !boykottGrund(k.symbol) && !edelmetallDigital(k.symbol) && k.aenderung > 0.3 && k.aenderung <= 12 && k.lage >= 0.5 && (AUTO.markt === undefined || k.aenderung >= AUTO.markt + 0.5); })
     .sort(function (a, b) { return b.punkte - a.punkte; }).slice(0, n || 10);
 }
 // Marktbreite: Anteil der geprüften Aktien im Plus. Unter 35 % ist der Markt schwach.
@@ -1000,7 +1007,7 @@ function autoFrage() {
   var a = autoEinstellungen();
   return "Selbstständige Handelsrunde (" + new Date().toLocaleString("de-CH") + "). " +
     "Hol mit kandidaten_scannen die Kauf-Kandidaten (Aktien der Halal-Liste mit Kraft: im Plus, nahe am Tageshoch), prüfe Interessantes mit kurs_abfragen und schau mit depot_anzeigen ins Depot. " +
-    "Regeln für gute Trades: Kauf nur mit dem Trend (Aktie im Plus, Kurs im oberen Teil der Tagesspanne) und nur Aktien, die deutlich stärker sind als der Markt (Halal-ETF " + VERGLEICH_ETF + "). Keine Position unter 1 % des Depots. Keine Firmen auf der Boykott-Liste (BDS-Ziele, Konsum-Boykott, Firmen aus Israel; das Programm sperrt sie ohnehin). Kein Kauf von Aktien, die heute stark fallen, und keine Aktie, die heute schon mehr als 12 % gestiegen ist (überhitzt). Nicht nachkaufen, was im Depot im Minus liegt. Nicht zweimal dieselbe Aktie am selben Tag. In der letzten halben Stunde vor Börsenschluss (ab 21:30 Schweizer Zeit) keine neuen Käufe. " +
+    "Regeln für gute Trades: Kauf nur mit dem Trend (Aktie im Plus, Kurs im oberen Teil der Tagesspanne) und nur Aktien, die deutlich stärker sind als der Markt (Halal-ETF " + VERGLEICH_ETF + "). Keine Position unter 1 % des Depots. Kein Gold und kein Silber in digitaler Form (Gold- und Silberfonds sind gesperrt, Gold nur physisch). Keine Firmen auf der Boykott-Liste (BDS-Ziele, Konsum-Boykott, Firmen aus Israel; das Programm sperrt sie ohnehin). Kein Kauf von Aktien, die heute stark fallen, und keine Aktie, die heute schon mehr als 12 % gestiegen ist (überhitzt). Nicht nachkaufen, was im Depot im Minus liegt. Nicht zweimal dieselbe Aktie am selben Tag. In der letzten halben Stunde vor Börsenschluss (ab 21:30 Schweizer Zeit) keine neuen Käufe. " +
     bilanzFuerKi() + " " + (typeof pilotKontextText === "function" ? pilotKontextText() + " " : "") +
     "Bruchteile sind erlaubt: Bei wenig Geld rechnest du anzahl = Betrag ÷ Kurs. " +
     "Handle, wenn deine Zuversicht mindestens " + a.zuversicht + " von 10 ist und es einen konkreten Grund aus den Kursdaten gibt" +

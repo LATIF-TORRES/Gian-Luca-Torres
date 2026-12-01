@@ -14,7 +14,7 @@ const { chromium, devices } = require('playwright');
     window.__geoeffnet = []; window.open = (u) => { window.__geoeffnet.push(u); return {}; };
     Object.defineProperty(window, 'speechSynthesis', { value: { getVoices: () => [], speaking: false, cancel() {}, speak(u) { setTimeout(() => u.onend && u.onend(), 10); }, onvoiceschanged: null } });
     window.SpeechSynthesisUtterance = function (t) { this.text = t; };
-    if (!sessionStorage.getItem('x')) { sessionStorage.setItem('x', '1'); localStorage.setItem('torres-ki-v1', JSON.stringify({ einstellungen: { eingerichtet: true, gesehenVersion: '5.25' } })); }
+    if (!sessionStorage.getItem('x')) { sessionStorage.setItem('x', '1'); localStorage.setItem('torres-ki-v1', JSON.stringify({ einstellungen: { eingerichtet: true, gesehenVersion: '5.26' } })); }
   });
   await p.goto('http://localhost:8765/index.html'); await p.waitForTimeout(900);
   await p.click('.akhi-start'); await p.waitForTimeout(400);

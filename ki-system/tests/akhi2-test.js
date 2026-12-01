@@ -50,7 +50,7 @@ const ant = (typ, d) => 'event: ' + typ + '\ndata: ' + JSON.stringify(Object.ass
     window.print = () => { window.__gedruckt = (window.__gedruckt || 0) + 1; };
     Object.defineProperty(window, 'speechSynthesis', { value: { getVoices: () => [], speaking: false, cancel() {}, speak(u) { setTimeout(() => u.onend && u.onend(), 10); }, onvoiceschanged: null } });
     window.SpeechSynthesisUtterance = function (t) { this.text = t; };
-    if (!sessionStorage.getItem('x')) { sessionStorage.setItem('x', '1'); localStorage.setItem('torres-ki-v1', JSON.stringify({ einstellungen: { eingerichtet: true, gesehenVersion: '5.25', anbieter: 'gemini', geminiSchluessel: 'G', geminiModell: 'gemini-2.5-flash', schluessel: 'sk-ant-test', modell: 'claude-opus-5-5', openaiSchluessel: 'sk-oa', lokalModell: 'qwen3:8b', akhiRat: true } })); }
+    if (!sessionStorage.getItem('x')) { sessionStorage.setItem('x', '1'); localStorage.setItem('torres-ki-v1', JSON.stringify({ einstellungen: { eingerichtet: true, gesehenVersion: '5.26', anbieter: 'gemini', geminiSchluessel: 'G', geminiModell: 'gemini-2.5-flash', schluessel: 'sk-ant-test', modell: 'claude-opus-5-5', openaiSchluessel: 'sk-oa', lokalModell: 'qwen3:8b', akhiRat: true } })); }
   });
   await p.goto('http://localhost:8765/index.html'); await p.waitForTimeout(1200);
   await p.click('.akhi-start'); await p.waitForTimeout(500);

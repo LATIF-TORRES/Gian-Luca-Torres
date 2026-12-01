@@ -22,7 +22,7 @@ const sse = obj => 'data: ' + JSON.stringify(obj) + '\n\n';
     window.SpeechSynthesisUtterance = function (t) { this.text = t; };
     const m = (role, t) => role === 'user' ? { role: 'user', parts: [{ text: '<kontext>\nGEHEIM\n</kontext>' }, { text: t }] } : { role: 'model', parts: [{ text: t }] };
     if (!sessionStorage.getItem('x')) { sessionStorage.setItem('x', '1'); localStorage.setItem('torres-ki-v1', JSON.stringify({
-      einstellungen: { eingerichtet: true, gesehenVersion: '5.25', anbieter: 'gemini', geminiSchluessel: 'G', geminiModell: 'gemini-2.5-flash' },
+      einstellungen: { eingerichtet: true, gesehenVersion: '5.26', anbieter: 'gemini', geminiSchluessel: 'G', geminiModell: 'gemini-2.5-flash' },
       chats: [{ id: 'c1', titel: 'Reselling', datum: '2026-11-10', anbieter: 'gemini', modus: 'stratege', nachrichten: [m('user', 'Ich will Sneaker in Zürich verkaufen, habe 300 CHF.'), m('model', 'Gute Idee, starte mit gefragten Modellen.'), m('user', 'Bitte in CHF rechnen, nicht Euro.'), m('model', 'Klar, alles in CHF.')] }],
       lernen: { stand: { datum: gestern, verarbeitet: {} } } })); }
   }, [gestern]);

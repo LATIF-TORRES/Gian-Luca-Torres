@@ -13,7 +13,7 @@ const { chromium } = require('playwright');
     return json({ ok: true });
   });
   await ctx.route('http://127.0.0.1:11434/**', r => r.abort()); await ctx.route('https://raw.githubusercontent.com/**', r => r.abort());
-  await ctx.addInitScript(() => { if (!localStorage.getItem('torres-ki-v1')) localStorage.setItem('torres-ki-v1', JSON.stringify({ einstellungen: { eingerichtet: true, gesehenVersion: '5.25', besitzer: true, anbieter: 'abo', anbieterManuell: true }, depot: { hinweisGesehen: true, finnhubSchluessel: 'KI-GEHIRN' } })); });
+  await ctx.addInitScript(() => { if (!localStorage.getItem('torres-ki-v1')) localStorage.setItem('torres-ki-v1', JSON.stringify({ einstellungen: { eingerichtet: true, gesehenVersion: '5.26', besitzer: true, anbieter: 'abo', anbieterManuell: true }, depot: { hinweisGesehen: true, finnhubSchluessel: 'KI-GEHIRN' } })); });
   const p = await ctx.newPage(); const err = [];
   p.on('pageerror', e => err.push(String(e))); p.on('dialog', d => d.accept());
   await p.goto('http://localhost:8765/index.html'); await p.waitForTimeout(2000);
@@ -72,7 +72,7 @@ const { chromium } = require('playwright');
   console.log('6 Handy-Breite:', await p.evaluate(() => document.documentElement.scrollWidth));
   await p.screenshot({ path: __dirname + '/shots/cockpit-handy.png' });
   // 7 Boykott-Sperre
-  r = await p.evaluate(async () => ({ mcd: boykottGrund('MCD'), msft: boykottGrund('MSFT'), aapl: boykottGrund('AAPL'), kauf: (await orderAufgeben('PEP', 'kauf', 1, 'ich', 'x')).text }));
+  r = await p.evaluate(async () => ({ mcd: boykottGrund('MCD'), msft: boykottGrund('MSFT'), aapl: boykottGrund('AAPL'), gold: (await orderAufgeben('GLD', 'kauf', 1, 'ich', 'x')).text, kauf: (await orderAufgeben('PEP', 'kauf', 1, 'ich', 'x')).text }));
   console.log('7 Boykott:', JSON.stringify(r));
   console.log('Fehler:', err);
   await b.close();
