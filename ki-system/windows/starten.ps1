@@ -33,6 +33,21 @@ try {
   Notiz ('Kein Update: ' + $_.Exception.Message)
 }
 
+# Gibt es auf diesem PC das KI-Gehirn (Claude ueber das Abo, Kurse, Freischaltung), wird es mitgestartet, falls es nicht laeuft.
+$kiGehirn = Join-Path $env:USERPROFILE 'KI-Gehirn\server.ps1'
+if (Test-Path $kiGehirn) {
+  $laeuft = $false
+  try { Invoke-RestMethod -Uri 'http://localhost:8765/abo/ping' -TimeoutSec 2 | Out-Null; $laeuft = $true } catch {}
+  if (-not $laeuft) {
+    Notiz 'KI-Gehirn wird mitgestartet'
+    Start-Process -FilePath 'powershell.exe' -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', ('"' + $kiGehirn + '"'), '-NoOpen') -WindowStyle Minimized
+    for ($i = 0; $i -lt 20; $i++) {
+      Start-Sleep -Milliseconds 500
+      try { Invoke-RestMethod -Uri 'http://localhost:8765/abo/ping' -TimeoutSec 2 | Out-Null; break } catch {}
+    }
+  }
+}
+
 $app = Join-Path $ordner 'index.html'
 $url = ([System.Uri]$app).AbsoluteUri
 $edge = @(

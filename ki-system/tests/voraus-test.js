@@ -15,7 +15,7 @@ const ANTWORT = 'Starte mit Instagram und einem Gratis-Leitfaden als Lead-Magnet
   await p.addInitScript(() => {
     Object.defineProperty(window, 'speechSynthesis', { value: { getVoices: () => [], speaking: false, cancel() {}, speak(u) { window.__gesagt = u.text; setTimeout(() => u.onend && u.onend(), 10); }, onvoiceschanged: null } });
     window.SpeechSynthesisUtterance = function (t) { this.text = t; };
-    if (!sessionStorage.getItem('x')) { sessionStorage.setItem('x', '1'); localStorage.setItem('torres-ki-v1', JSON.stringify({ einstellungen: { eingerichtet: true, gesehenVersion: '5.22', anbieter: 'gemini', geminiSchluessel: 'G', ziel: 2000, name: 'Gian' }, dokumente: [{ id: 'd1', titel: 'Businessplan Sneaker-Reselling', art: 'Businessplan', inhalt: '# BP', datum: '2026-11-10' }] })); }
+    if (!sessionStorage.getItem('x')) { sessionStorage.setItem('x', '1'); localStorage.setItem('torres-ki-v1', JSON.stringify({ einstellungen: { eingerichtet: true, gesehenVersion: '5.23', anbieter: 'gemini', geminiSchluessel: 'G', ziel: 2000, name: 'Gian' }, dokumente: [{ id: 'd1', titel: 'Businessplan Sneaker-Reselling', art: 'Businessplan', inhalt: '# BP', datum: '2026-11-10' }] })); }
   });
   await p.goto('http://localhost:8765/index.html'); await p.waitForTimeout(1200);
   await p.click('#tabs button[data-tab=chat]'); await p.fill('#frage', 'Wie bekomme ich mehr Kunden für meinen Sneaker-Shop?'); await p.press('#frage', 'Enter'); await p.waitForTimeout(1800);

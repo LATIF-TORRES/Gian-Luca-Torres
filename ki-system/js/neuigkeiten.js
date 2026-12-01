@@ -1,11 +1,12 @@
 /* Version, „Das ist neu“ für bestehende Kunden und Hinweis auf Updates. */
 
-var APP_VERSION = "5.22"; // muss mit version.json übereinstimmen
+var APP_VERSION = "5.23"; // muss mit version.json übereinstimmen
 // Hier steht die neueste Version. Die Windows-Version prüft das einmal am Tag.
 var VERSION_URL = "https://raw.githubusercontent.com/LATIF-TORRES/Gian-Luca-Torres/claude/epic-hypatia-7apja5/ki-system/version.json";
 var DOWNLOAD_URL = "https://github.com/LATIF-TORRES/Gian-Luca-Torres/raw/claude/epic-hypatia-7apja5/ki-system/download/A-und-T-Windows.zip";
 
 var NEUIGKEITEN = [
+  { titel: "Ein Doppelklick genügt", text: "A&T startet das KI-Gehirn jetzt selbst mit, falls es nicht läuft. Du klickst nur noch auf A&T: Der Handelsbereich ist frei, Claude über dein Abo ist verbunden, die Kurse laufen. Läuft das KI-Gehirn, hat Claude Vorrang vor der lokalen KI, weil Claude klüger handelt." },
   { titel: "Neu: der Bereich „Handeln“", text: "Der Handel ist nicht mehr versteckt. Oben gibt es den Tab „📈 Handeln“. Auf deinem PC schaltet er sich von selbst frei, sobald das KI-Gehirn läuft, ganz ohne Code. Oben steht deine Start-Karte: Ist alles bereit (KI, Kurse, Börse)? Wie viel Geld setzt du ein? Wie viel geht in sichere Halal-ETFs (SPUS, SPWO, HLAL, langfristig, ohne Stop) und wie viel handelt die KI selbst? Ein Knopf startet alles. Die KI darf die ETFs nie verkaufen. Gehandelt wird mit Übungsgeld und echten Kursen. Für echtes Geld schlägt A&T dir die Käufe für die Yuh-App vor." },
   { besitzer: true, titel: "Startklar für den Handel über dein Abo", text: "Ohne Finnhub-Konto und ohne KI-Schlüssel: Läuft das KI-Gehirn, holt A&T die Kurse darüber und fragt Claude über dein Abo. Komplett geprüft: Kurse, Halal-Sperre (Banken und andere verbotene Branchen werden nie gekauft), Kauf, Stop-Loss. Neu: Hängt die KI in einer Handelsrunde, bricht A&T nach 6 Minuten ab. Vorher konnte eine hängende Runde den Schutz deiner Positionen (Stop-Loss) blockieren. Der Besitzer-Code vom Laptop und der aus Version 5.20 gelten beide." },
   { besitzer: true, titel: "Neuer Besitzer-Code", text: "Der Besitzer-Code wurde aus Sicherheitsgründen gewechselt. Auf diesem Gerät bleibt der Besitzer-Modus an. Auf neuen Geräten gilt nur noch der neue Code." },

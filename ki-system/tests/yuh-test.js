@@ -19,7 +19,7 @@ const call = (name, args) => sse({ candidates: [{ content: { role: 'model', part
   await p.addInitScript(() => {
     window.__meldungen = [];
     const N = window.Notification; window.Notification = function (t, o) { window.__meldungen.push(t + ' | ' + (o && o.body)); }; window.Notification.permission = 'granted'; window.Notification.requestPermission = async () => 'granted';
-    if (!sessionStorage.getItem('x')) { sessionStorage.setItem('x', '1'); localStorage.setItem('torres-ki-v1', JSON.stringify({ einstellungen: { eingerichtet: true, gesehenVersion: '5.22', besitzer: true, anbieter: 'gemini', geminiSchluessel: 'T', geminiModell: 'gemini-2.5-flash' }, depot: { hinweisGesehen: true, finnhubSchluessel: 'FH' } })); }
+    if (!sessionStorage.getItem('x')) { sessionStorage.setItem('x', '1'); localStorage.setItem('torres-ki-v1', JSON.stringify({ einstellungen: { eingerichtet: true, gesehenVersion: '5.23', besitzer: true, anbieter: 'gemini', geminiSchluessel: 'T', geminiModell: 'gemini-2.5-flash' }, depot: { hinweisGesehen: true, finnhubSchluessel: 'FH' } })); }
   });
   p.on('dialog', async d => { if (d.type() === 'prompt') await d.accept(d.defaultValue()); else await d.accept(); });
   await p.goto('http://localhost:8765/index.html'); await p.waitForTimeout(1500);

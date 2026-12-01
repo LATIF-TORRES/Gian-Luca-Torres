@@ -956,7 +956,8 @@
   });
   // Läuft eine lokale KI (Ollama) und hat man nichts anderes gewählt, wird sie automatisch genutzt.
   lokalStatusPruefen(true).then(function (p) {
-    if (p.ok && p.modelle.length && Z.einstellungen.anbieter !== "lokal" && !Z.einstellungen.anbieterManuell) {
+    // Claude über das Abo (KI-Gehirn) hat Vorrang: klüger, besonders für den Handel.
+    if (p.ok && p.modelle.length && Z.einstellungen.anbieter !== "lokal" && Z.einstellungen.anbieter !== "abo" && !Z.einstellungen.anbieterManuell) {
       Z.einstellungen.anbieter = "lokal";
       speichern();
       alles();
