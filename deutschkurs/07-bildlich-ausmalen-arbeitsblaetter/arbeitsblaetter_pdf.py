@@ -5,6 +5,7 @@ Ausgabe (je Aufgaben- und Lösungsdatei):
   arbeitsblatt-1-satz-treppe.pdf          Sätze Schritt für Schritt ausmalen, interessante Verben, Satz umstellen
   arbeitsblatt-2-wortspeicher.pdf         Mindestens 10 Wörter sammeln: Nomen, Verben, Adjektive, Textbausteine
   arbeitsblatt-3-vom-wortspeicher-zum-text.pdf   Aus Textbausteinen Sätze, Sätze ausmalen, Rechtschreibung, Text
+  ablaufplan-45-bis-90-minuten.pdf        Ablauf mit Memory: 90 Minuten (ganz) oder 45 Minuten (kurz)
 
 Lernziele (Blatt der Lehrperson):
   1. Zu einem Nomen mindestens 10 Nomen, Verben, Adjektive und Textbausteine sammeln
@@ -137,7 +138,7 @@ def task_stair(c, y, start, steps, sol, letter):
 
 
 def a1_page1(c, sol):
-    header(c, "Arbeitsblatt 1: Die Satz-Treppe", SUB + " · Seite 1", name_fields=not sol)
+    header(c, "Arbeitsblatt 1: Die Satz-Treppe", SUB + " · ca. 25 Minuten · Seite 1", name_fields=not sol)
     y = PAGE_H - 37 * mm
     y = merkkasten(c, y, "Merke: Mit jeder Frage wird dein Satz bunter", [
         "Ein ausgemalter Satz ist so genau, dass man ein Bild im Kopf sieht.",
@@ -158,7 +159,7 @@ def a1_page1(c, sol):
 
 
 def a1_page2(c, sol):
-    header(c, "Arbeitsblatt 1: Die Satz-Treppe", SUB + " · Seite 2", name_fields=False)
+    header(c, "Arbeitsblatt 1: Die Satz-Treppe", SUB + " · ca. 25 Minuten · Seite 2", name_fields=False)
     y = PAGE_H - 38 * mm
     y = task_head(c, y, 2, "Die Satz-Treppe ohne Hilfe",
                   "Male den Satz Stufe für Stufe aus. Finde eigene Wörter. Schreibe auf jeder Stufe den ganzen Satz "
@@ -185,7 +186,7 @@ def a1_page2(c, sol):
 
 
 def a1_page3(c, sol):
-    header(c, "Arbeitsblatt 1: Die Satz-Treppe", SUB + " · Seite 3", name_fields=False)
+    header(c, "Arbeitsblatt 1: Die Satz-Treppe", SUB + " · ca. 25 Minuten · Seite 3", name_fields=False)
     y = PAGE_H - 38 * mm
     y = task_head(c, y, 4, "Den Satz umstellen",
                   "Beginne den Satz mit dem Wo oder dem Wann. Das Verb kommt dann direkt danach, an die 2. Stelle.  "
@@ -246,7 +247,7 @@ def word_table(c, y, rows, sol, content=None, own_row=None, size=9, questions=Tr
 
 
 def a2_page1(c, sol):
-    header(c, "Arbeitsblatt 2: Der Wortspeicher", SUB + " · Seite 1", name_fields=not sol)
+    header(c, "Arbeitsblatt 2: Der Wortspeicher", SUB + " · ca. 15 Minuten · Seite 1", name_fields=not sol)
     y = PAGE_H - 37 * mm
     y = merkkasten(c, y, "Merke: Bevor du schreibst, sammelst du Wörter", [
         "Sammle zu deinem Thema mindestens 10 Wörter. Sie kommen in 4 Spalten:",
@@ -306,7 +307,7 @@ def wrong_text(sentences):
 
 
 def a3_page1(c, sol):
-    header(c, "Arbeitsblatt 3: Vom Wortspeicher zum Text", SUB + " · Seite 1", name_fields=not sol)
+    header(c, "Arbeitsblatt 3: Vom Wortspeicher zum Text", SUB + " · ca. 25 Minuten · Seite 1", name_fields=not sol)
     y = PAGE_H - 37 * mm
     y = merkkasten(c, y, "Merke: In 3 Schritten zum Text", [
         "**1. Aus dem Textbaustein wird ein Satz:  im Stall schlafen  →  Der Hase schläft im Stall.",
@@ -343,7 +344,7 @@ def a3_page1(c, sol):
 
 
 def a3_page2(c, sol):
-    header(c, "Arbeitsblatt 3: Vom Wortspeicher zum Text", SUB + " · Seite 2", name_fields=False)
+    header(c, "Arbeitsblatt 3: Vom Wortspeicher zum Text", SUB + " · ca. 25 Minuten · Seite 2", name_fields=False)
     y = PAGE_H - 38 * mm
     y = task_head(c, y, 3, "Rechtschreib-Detektiv",
                   "In diesem Text ist alles klein geschrieben, und die Punkte fehlen.  "
@@ -378,6 +379,74 @@ def a3_page2(c, sol):
     c.showPage()
 
 
+# ===========================================================================
+# Ablaufplan für die Lehrperson: 90 Minuten (ganz) oder 45 Minuten (kurz)
+# ===========================================================================
+PLAN_90 = [  # (Zeit, Was, Aufgaben, Tipp)
+    ("0–10", "Memory Textbausteine, Kartensatz 1", "1 Runde, 12 Paare",
+     "Karten vorher ausschneiden. Bei jedem Paar laut den kann-Satz sagen: «Der Hund kann den Ball holen.»"),
+    ("10–35", "Arbeitsblatt 1: Die Satz-Treppe", "Aufgaben 1, 2, 3 und 4",
+     "Zuerst das Vorbild mit der Kuh gemeinsam lesen. Bei Aufgabe 4 zeigen: Das Verb bleibt an 2. Stelle."),
+    ("35–40", "Pause", "", "Etwas trinken, bewegen."),
+    ("40–55", "Arbeitsblatt 2: Der Wortspeicher", "Aufgaben 1 und 2",
+     "Die Fragen über den Spalten laut lesen. Für Textbausteine: «Das Schwein kann …»"),
+    ("55–80", "Arbeitsblatt 3: Vom Wortspeicher zum Text", "Aufgaben 1, 2, 3 und 4",
+     "Aufgabe 4 ist die Probe für den Test: Kevin schreibt allein, danach gemeinsam mit der Checkliste prüfen."),
+    ("80–90", "Memory, Variante «schwer»", "Kartensatz 1 oder 2",
+     "Wer ein Paar findet, sagt einen ausgemalten Satz. So werden Textbausteine und Ausmalen verbunden."),
+]
+PLAN_45 = [
+    ("0–8", "Memory Textbausteine, Kartensatz 1", "nur 6 Paare", "Variante «leicht». kann-Satz laut sagen."),
+    ("8–20", "Arbeitsblatt 1: Die Satz-Treppe", "Aufgabe 1 und Aufgabe 4 a) und b)",
+     "Aufgaben 2 und 3 weglassen oder als Hausaufgabe mitgeben."),
+    ("20–30", "Arbeitsblatt 2: Der Wortspeicher", "nur Aufgabe 1",
+     "Aufgabe 2 (Wortspeicher «das Schwein») als Hausaufgabe."),
+    ("30–45", "Arbeitsblatt 3: Vom Wortspeicher zum Text", "Aufgabe 1 und Aufgabe 4 mit 3 Sätzen",
+     "Aufgaben 2 und 3 weglassen. Bei Aufgabe 4 genügen 3 ausgemalte Sätze."),
+]
+for plan, total in ((PLAN_90, 90), (PLAN_45, 45)):
+    starts = [int(z.split("–")[0]) for z, *_ in plan]
+    ends = [int(z.split("–")[1]) for z, *_ in plan]
+    assert starts[0] == 0 and ends[-1] == total and all(starts[k + 1] == ends[k] for k in range(len(plan) - 1))
+
+
+def plan_block(c, y, title, plan):
+    text(c, L, y, title, 12.5, "Sans-Bold")
+    y -= 7 * mm
+    for zeit, was, aufg, tipp in plan:
+        tl = split_lines(tipp, W - 36 * mm, 8.5)
+        h = 8 * mm + (len(tl) + (1 if aufg else 0)) * 3.9 * mm
+        c.setFillColor(SOFT)
+        c.roundRect(L, y - h + 5 * mm, W, h, 2 * mm, stroke=0, fill=1)
+        text(c, L + 3 * mm, y, zeit + " Min.", 10, "Sans-Bold", FIG)
+        text(c, L + 32 * mm, y, was, 10, "Sans-Bold")
+        yy = y - 5 * mm
+        if aufg:
+            text(c, L + 32 * mm, yy, aufg, 8.5, "Sans-Bold", ADD_C)
+            yy -= 3.9 * mm
+        for ln in tl:
+            text(c, L + 32 * mm, yy, ln, 8.5, "Sans", MUTED)
+            yy -= 3.9 * mm
+        y -= h + 1.5 * mm
+    return y
+
+
+def ablauf(c, sol=False):
+    header(c, "Ablaufplan: 45 bis 90 Minuten", SUB + " · Memory und Arbeitsblätter · Für die Lehrperson",
+           name_fields=False)
+    y = PAGE_H - 40 * mm
+    y = plan_block(c, y, "Ganze Lektion: 90 Minuten", PLAN_90) - 4 * mm
+    y = plan_block(c, y, "Kurze Lektion: 45 Minuten", PLAN_45) - 2 * mm
+    y = wrap(c, L, y, "Für eine Lektion zwischen 45 und 90 Minuten: mit der kurzen Lektion beginnen und dann die "
+             "weggelassenen Aufgaben in dieser Reihenfolge anhängen: Arbeitsblatt 3 Aufgabe 2 (10 Min.), "
+             "Arbeitsblatt 1 Aufgabe 2 (7 Min.), Arbeitsblatt 2 Aufgabe 2 (8 Min.), Arbeitsblatt 3 Aufgabe 3 "
+             "(5 Min.), Arbeitsblatt 1 Aufgabe 3 (3 Min.).", W, 9) - 2 * mm
+    y = wrap(c, L, y, "Die Lösungsblätter liegen bereit. Nach jeder Aufgabe kurz vergleichen. Die Königsdisziplin "
+             "darf schwierig sein: Loben, wenn Kevin sie versucht.", W, 9)
+    footer_note(c, False, 1, y)
+    c.showPage()
+
+
 def build():
     for stem, title, pages in [
         ("arbeitsblatt-1-satz-treppe", "Arbeitsblatt 1: Die Satz-Treppe", [a1_page1, a1_page2, a1_page3]),
@@ -386,6 +455,7 @@ def build():
     ]:
         for sol in (False, True):
             build_pdf(OUT_DIR / (stem + ("-loesungen" if sol else "") + ".pdf"), title, pages, sol)
+    build_pdf(OUT_DIR / "ablaufplan-45-bis-90-minuten.pdf", "Ablaufplan: Bildlich ausmalen", [ablauf], False)
 
 
 if __name__ == "__main__":

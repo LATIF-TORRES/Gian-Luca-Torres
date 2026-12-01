@@ -221,6 +221,7 @@ def rules_pages(c):
             "Auf der Textbaustein-Karte ist das Verb in der Grundform grün. Die Wörter davor sind blau.",
         ]),
         ("Varianten", [
+            "Dauer: ca. 10 Minuten pro Runde mit 12 Paaren, ca. 6 Minuten mit 6 Paaren.",
             "Leicht: Nur mit 6 Paaren spielen.",
             "Schwer: Wer ein Paar findet, sagt dazu einen ausgemalten Satz.",
             "     Beispiel: «Am Morgen holt der kleine Hund im Garten den roten Ball.»",
