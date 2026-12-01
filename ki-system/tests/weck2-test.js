@@ -16,7 +16,7 @@ const sse = obj => 'data: ' + JSON.stringify(obj) + '\n\n';
     Object.defineProperty(window, 'speechSynthesis', { value: { getVoices: () => [], speaking: false, paused: false, resume() {}, cancel() {}, speak(u) { if (u.volume !== 0) window.__gesprochen.push(u.text); setTimeout(() => u.onend && u.onend(), 20); }, onvoiceschanged: null } });
     window.SpeechSynthesisUtterance = function (t) { this.text = t; this.volume = 1; };
     window.SpeechRecognition = function () { const self = this; this.start = () => { const t = window.__sprache.shift(); if (!t) return; setTimeout(() => { const res = [[{ transcript: t }]]; res[0].isFinal = true; self.onresult && self.onresult({ results: res }); setTimeout(() => self.onend && self.onend(), 20); }, 50); }; this.abort = () => {}; this.stop = () => {}; };
-    if (!sessionStorage.getItem('x')) { sessionStorage.setItem('x', '1'); localStorage.setItem('torres-ki-v1', JSON.stringify({ einstellungen: { eingerichtet: true, gesehenVersion: '5.21', anbieter: 'gemini', geminiSchluessel: 'G' } })); }
+    if (!sessionStorage.getItem('x')) { sessionStorage.setItem('x', '1'); localStorage.setItem('torres-ki-v1', JSON.stringify({ einstellungen: { eingerichtet: true, gesehenVersion: '5.22', anbieter: 'gemini', geminiSchluessel: 'G' } })); }
   });
   await p.goto('http://localhost:8765/index.html'); await p.waitForTimeout(1000);
   await p.click('.akhi-start'); await p.waitForTimeout(300);

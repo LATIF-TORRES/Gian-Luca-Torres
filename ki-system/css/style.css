@@ -420,3 +420,17 @@ body[data-tab="chat"] .akhi-start { top: 12px; bottom: auto; right: 16px; width:
 #akhi .vorschlag { background: rgba(79, 209, 232, .08); color: #e6f6ff; border-color: rgba(79, 209, 232, .6); }
 #akhi .vorschlag::before { color: #4fd1e8; }
 #akhi .vorschlag:hover, #akhi .vorschlag:focus-visible { border-color: #4fd1e8; background: rgba(79, 209, 232, .16); }
+
+/* Handeln: Start-Karte */
+.start-karte { border-color: var(--gold); }
+.start-status { list-style: none; padding: 0; margin: 0 0 6px; display: grid; gap: 6px; }
+.start-status li { display: flex; gap: 10px; align-items: baseline; }
+.start-status .zeichen { flex: none; width: 1.4em; text-align: center; font-weight: 700; }
+.start-status .ok .zeichen { color: var(--plus); }
+.start-status .nein .zeichen { color: var(--minus); }
+.start-status .warte .zeichen { color: var(--gold); }
+.start-knopf { font-size: 1.1rem; padding: 14px 22px; width: 100%; max-width: 420px; white-space: normal; box-sizing: border-box; line-height: 1.3; }
+.start-knopf.stopp { background: var(--minus); color: #fff; }
+#s-etf { width: 100%; max-width: 420px; display: block; margin-top: 6px; }
+#tab-depot.gesperrt #handeln-inhalt { display: none; }
+#tab-depot:not(.gesperrt) #handeln-sperre { display: none; }

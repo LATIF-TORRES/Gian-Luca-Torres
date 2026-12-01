@@ -37,7 +37,7 @@
     if (name === "geld") geldZeigen();
     if (name === "chat") { verlaufZeigen(); setTimeout(function () { $("#frage").focus(); }, 50); }
     if (name === "einstellungen") einstellungenZeigen();
-    if (name === "depot") { if (!istBesitzer()) return zeigeTab("heute"); Depot.zeigen(); }
+    if (name === "depot" && istBesitzer()) Depot.zeigen();
     window.scrollTo(0, 0);
   }
   $("#tabs").addEventListener("click", function (ev) {
@@ -881,8 +881,8 @@
   // Besitzer-Modus: Depot, Halal-Trader und Überweisungen nur für den Besitzer.
   function besitzerAnzeigen() {
     var an = istBesitzer();
-    $("#tabs button[data-tab=depot]").classList.toggle("versteckt", !an);
-    $("#tab-depot").classList.toggle("versteckt-immer", !an);
+    // Der Handelsbereich ist immer sichtbar. Ohne Freischaltung zeigt er nur das Feld für den Code.
+    $("#tab-depot").classList.toggle("gesperrt", !an);
     $("#besitzer-aus").classList.toggle("versteckt", !an);
     if (an) $("#besitzer-form").classList.add("versteckt");
     $("#app-version").textContent = "A&T Version " + APP_VERSION + (an ? " · Besitzer-Modus" : "");
@@ -896,15 +896,25 @@
     if (istBesitzer()) return;
     if (++versionKlicks >= 5) { $("#besitzer-form").classList.remove("versteckt"); $("#besitzer-code").focus(); }
   };
+  function besitzerFreischalten(text) {
+    Z.einstellungen.besitzer = true;
+    delete Z.einstellungen.besitzerAusGewollt;
+    speichern();
+    besitzerAnzeigen();
+    toast(text || "Handelsbereich freigeschaltet.");
+    startlisteAutomatisch(function (r) { toast("Halal-Liste ergänzt: " + r.neu.length.toLocaleString("de-CH") + " Aktien aus der weltweiten Halal-Liste übernommen."); });
+    zeigeTab("depot");
+  }
+  $("#handeln-code-form").onsubmit = function (ev) {
+    ev.preventDefault();
+    if (besitzerCodePruefen($("#handeln-code").value)) { $("#handeln-code").value = ""; besitzerFreischalten("Handelsbereich freigeschaltet. Dieses Gerät bleibt freigeschaltet."); }
+    else toast("Dieser Code stimmt nicht. Er hat die Form AT-XXXX-XXXX-XXXX und steht in der Datei A-und-T-Besitzer-Code.txt.");
+  };
   $("#besitzer-form").onsubmit = function (ev) {
     ev.preventDefault();
     if (besitzerCodePruefen($("#besitzer-code").value)) {
-      Z.einstellungen.besitzer = true;
-      speichern();
       $("#besitzer-code").value = "";
-      besitzerAnzeigen();
-      toast("Besitzer-Modus an: Depot und Überweisungen sind freigeschaltet.");
-      startlisteAutomatisch(function (r) { toast("Halal-Liste ergänzt: " + r.neu.length.toLocaleString("de-CH") + " Aktien aus der weltweiten Halal-Liste übernommen."); });
+      besitzerFreischalten("Besitzer-Modus an: Handeln und Überweisungen sind freigeschaltet.");
     } else {
       var eingabe = $("#besitzer-code").value.trim();
       toast(/^AT/i.test(eingabe) ? "Besitzer-Code falsch. Er beginnt mit AT und hat 3 Vierergruppen, z. B. AT-XXXX-XXXX-XXXX." :
@@ -913,6 +923,7 @@
   };
   $("#besitzer-aus").onclick = function () {
     Z.einstellungen.besitzer = false;
+    Z.einstellungen.besitzerAusGewollt = true; // nicht automatisch über das KI-Gehirn wieder einschalten
     speichern();
     versionKlicks = 0;
     besitzerAnzeigen();
@@ -989,9 +1000,18 @@
   // Einmal am Tag im Hintergrund aus den Gesprächen lernen
   setTimeout(function () { if (typeof lernenAutomatisch === "function") lernenAutomatisch(function (t) { toast(t); }); }, 6000);
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function (ja) { if (!ja) navigator.storage.persist(); }); } catch (e) {}
-  var start = "heute";
-  try { start = sessionStorage.getItem("aundt-tab") || "heute"; } catch (e) {}
+  var start = istBesitzer() ? "depot" : "heute";
+  try { start = sessionStorage.getItem("aundt-tab") || start; } catch (e) {}
   zeigeTab(start);
+  // Auf dem PC mit KI-Gehirn: Handelsbereich ohne Code freischalten (das KI-Gehirn läuft nur beim Besitzer).
+  if (!istBesitzer() && !Z.einstellungen.besitzerAusGewollt) (async function () {
+    var st = new AbortController(), uhr = setTimeout(function () { st.abort(); }, 2500);
+    try {
+      var r = await fetch(ABO_URL + "/abo/besitzer", { signal: st.signal });
+      if (r.ok && (await r.json()).besitzer === true && !istBesitzer()) besitzerFreischalten("KI-Gehirn erkannt: Der Handelsbereich ist freigeschaltet.");
+    } catch (e) { /* KI-Gehirn läuft nicht oder ist alt: dann bleibt das Code-Feld */ }
+    finally { clearTimeout(uhr); }
+  })();
   // KI-Bibliothek schon im Hintergrund laden, damit die erste Antwort schneller kommt.
   if (Z.einstellungen.anbieter === "claude" && Z.einstellungen.schluessel) sdkLaden().catch(function () {});
 })();

@@ -20,7 +20,7 @@ Voraussetzung: Node.js und Playwright (`npm i playwright`, danach `npx playwrigh
   (von jsDelivr: `@anthropic-ai/sdk`, ESM-Bundle). `akhi2-test.js` braucht dazu pdf.js unter
   `tests/pdfjs/node_modules/pdfjs-dist` (`npm i pdfjs-dist@4.10.38` im Ordner `tests/pdfjs`).
 - Bildschirmfotos landen in `tests/shots/`. Diesen Ordner vorher anlegen.
-- In jedem Test steht `gesehenVersion: '5.21'`. Nach einer neuen Version diese Zahl in allen Tests anpassen,
+- In jedem Test steht `gesehenVersion: '5.22'`. Nach einer neuen Version diese Zahl in allen Tests anpassen,
   sonst verdeckt das Fenster „Das ist neu“ die Knöpfe.
 
 ## Was welcher Test prüft
@@ -33,5 +33,6 @@ Voraussetzung: Node.js und Playwright (`npm i playwright`, danach `npx playwrigh
 | lern-test | Gedächtnis und tägliches Lernen |
 | sicherung-test, sicherung2-test, zwei-fenster, groesse-test | Speicher, Sicherung, Schutz vor Datenverlust |
 | v13, auto-test2, depot-pruef-test, limit-test, yuh-test | Depot, selbstständiger Handel, Risiko, Bilanz, Yuh |
+| handeln-test | Bereich „Handeln“: Freischaltung über das KI-Gehirn, Code-Feld, Start-Karte, Startkapital, Plan mit Halal-ETFs, Kern ohne Stop, Handy-Breite |
 | abo-handel-test | Ende-zu-Ende ohne Finnhub und ohne KI-Schlüssel: Claude über das Abo, Kurse über das KI-Gehirn, Halal-Sperre, Stop-Loss, Zeitgrenze bei hängender KI |
 | geraete, knopf-test, mess-test | Darstellung auf Geräten, Startzeit, Grösse der KI-Anfragen |

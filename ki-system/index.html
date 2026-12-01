@@ -26,7 +26,7 @@
       <button data-tab="chat">Mentor</button>
       <button data-tab="vorbilder">Vorbilder</button>
       <button data-tab="geld">Geld</button>
-      <button data-tab="depot">Depot</button>
+      <button data-tab="depot">📈 Handeln</button>
       <button data-tab="einstellungen">Ich</button>
     </nav>
   </header>
@@ -185,8 +185,41 @@
 
     <!-- DEPOT -->
     <section id="tab-depot" class="tab">
-      <h1>Übungs-Depot</h1>
-      <p class="leise">Echte Kurse, Spielgeld. Der Mentor kann hier selbst handeln: bis zu deinem Tageslimit sofort, darüber nur mit deiner Freigabe.</p>
+      <h1>Handeln</h1>
+
+      <div class="karte" id="handeln-sperre">
+        <h2>Handelsbereich freischalten</h2>
+        <p>Hier handelt A&amp;T selbstständig mit Halal-Aktien und Halal-ETFs. Auf deinem PC schaltet sich dieser Bereich von selbst frei, sobald das <strong>KI-Gehirn</strong> läuft. Auf anderen Geräten gibst du einmal deinen Besitzer-Code ein (Datei <em>A-und-T-Besitzer-Code.txt</em> in deinen Downloads).</p>
+        <form id="handeln-code-form" class="zeile">
+          <input id="handeln-code" type="text" placeholder="Besitzer-Code, z. B. AT-ABCD-EFGH-JKLM" autocomplete="off" autocapitalize="characters" spellcheck="false">
+          <button class="knopf">Freischalten</button>
+        </form>
+      </div>
+
+      <div id="handeln-inhalt">
+      <div class="karte start-karte" id="start-karte">
+        <h2>Dein Start</h2>
+        <ul id="start-status" class="start-status"></ul>
+
+        <h3 class="klein-titel">1 · Wie viel Geld setzt du ein?</h3>
+        <div class="zeile" style="flex-wrap: wrap;">
+          <label>Betrag in $ <input id="s-betrag" type="number" min="100" step="100"></label>
+          <button class="knopf klein zart" id="s-betrag-ok" type="button">Übernehmen</button>
+        </div>
+        <p id="s-plan" class="klein-text"></p>
+
+        <h3 class="klein-titel">2 · Wohin geht das Geld?</h3>
+        <label>Anteil in sichere Halal-ETFs (langfristig halten): <strong id="s-etf-wert"></strong>
+          <input id="s-etf" type="range" min="0" max="100" step="10"></label>
+        <ul id="s-aufteilung" class="liste"></ul>
+
+        <h3 class="klein-titel">3 · Starten</h3>
+        <button class="knopf start-knopf" id="s-start" type="button">▶ Plan starten</button>
+        <p id="s-info" class="klein-text"></p>
+        <p class="klein-text leise">Dieses Depot handelt mit <strong>Übungsgeld</strong>, aber mit echten Kursen. So siehst du ohne Risiko, ob die KI wirklich Gewinn macht. <strong>Echtes Geld:</strong> Yuh hat keine Schnittstelle (Zugang für Programme). A&amp;T kann dort also nicht selbst kaufen. Schalte unten „Echtgeld mit Yuh“ ein, dann schlägt A&amp;T jeden Kauf und Verkauf vor, und du tippst ihn in der Yuh-App. Ganz selbstständig mit echtem Geld geht erst mit einem Broker mit Schnittstelle, zum Beispiel Interactive Brokers. Empfehlung: erst 2 bis 4 Wochen hier testen.</p>
+      </div>
+
+      <p class="leise">Echte Kurse, Übungsgeld. Die KI kauft und verkauft hier selbstständig: bis zu deinem Tageslimit sofort, darüber nur mit deiner Freigabe.</p>
 
       <div id="depot-hinweis" class="karte warnung">
         <div><strong>Halal-Regeln im Depot (fest eingebaut):</strong> nur Aktien von deiner Halal-Liste, nur eigenes Geld (kein Hebel, kein Kredit), keine Leerverkäufe, keine Optionen und keine CFDs. Banken, Versicherungen, Alkohol, Tabak und Glücksspiel werden automatisch blockiert. Viele Gelehrte sehen schnelles Day Trading kritisch (Nähe zu Spekulation, Verkauf vor der Abwicklung). Längerfristiges Halten geprüfter Aktien gilt als unbedenklicher.</div>
@@ -311,7 +344,8 @@
           <label>Startkapital (Spielgeld, USD) <input id="d-start" type="number" min="100" step="1000"></label>
           <button class="knopf klein rot" id="d-zuruecksetzen" type="button">Depot neu starten</button>
         </div>
-        <p class="leise klein-text">Den kostenlosen Finnhub-Schlüssel bekommst du auf finnhub.io (Registrieren, E-Mail bestätigen, „API Key“ kopieren). Er liefert Kurse für US-Aktien. Echtes Geld kommt erst dazu, wenn du einen Broker mit Schnittstelle anschliesst.</p>
+        <p class="leise klein-text">Den kostenlosen Finnhub-Schlüssel bekommst du auf finnhub.io (Registrieren, E-Mail bestätigen, „API Key“ kopieren). Er liefert Kurse für US-Aktien. Läuft das KI-Gehirn auf diesem PC, brauchst du keinen: Dann steht hier „KI-GEHIRN“. Echtes Geld kommt erst dazu, wenn du einen Broker mit Schnittstelle anschliesst.</p>
+      </div>
       </div>
     </section>
 

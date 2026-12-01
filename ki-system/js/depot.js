@@ -8,8 +8,10 @@
  */
 
 // SHA-256 der Besitzer-Codes. Die Codes selbst stehen nirgends im Programm.
-// Zwei Codes sind gültig: der vom Laptop (Geheimzugang-PDF vom 30.11.2026) und der aus Version 5.20.
+// Gültig: der aktuelle Code (Datei A-und-T-Besitzer-Code.txt, 01.12.2026) und zwei ältere Codes.
+// Auf dem PC mit laufendem KI-Gehirn braucht es keinen Code (siehe besitzerUeberKiGehirn).
 var BESITZER_HASHES = [
+  "3078573d29e6044f84c10b969da7aca06a8e310ad8310b762c8e54e3d43bc57d",
   "72acf43a27d0f64cbf9c7bf286b0a151b9598137b2aae71174e0918bb83c671b",
   "e7a696b3e80bd0a8ff4bba16effc02a9b2e62ae20032528d200ef698e9720bb7"
 ];
@@ -412,6 +414,13 @@ function heuteAutomatisch() {
 /* ---------- Risiko: Positionsgrösse, Verlust-Bremse ---------- */
 
 var RISIKO_PRO_TRADE = 0.01;
+// Halal-ETFs als langfristige Basis („Kern“): kein Stop-Loss, die KI darf sie nicht verkaufen.
+var HALAL_ETFS = [
+  { symbol: "SPUS", anteil: 50, name: "SP Funds S&P 500 Sharia ETF", text: "die grössten Halal-Firmen der USA" },
+  { symbol: "SPWO", anteil: 30, name: "SP Funds S&P World Sharia ETF", text: "Halal-Firmen der Welt ohne USA" },
+  { symbol: "HLAL", anteil: 20, name: "Wahed FTSE USA Shariah ETF", text: "breite Auswahl Halal-Firmen der USA" }
+];
+function kernPositionen() { var d = depot(); return Object.keys(d.positionen).filter(function (k) { return d.positionen[k].kern; }); }
 var VERGLEICH_ETF = "SPUS"; // SP Funds S&P 500 Sharia Industry Exclusions ETF: Massstab „einfach halten“ // höchstens 1 % des Depots darf bei einem Trade bis zum Stop verloren gehen
 // Depotwert ohne neue Kursabfragen (letzter bekannter Kurs, sonst Einstand)
 function depotWertSchaetzung() {
@@ -542,6 +551,8 @@ async function orderAufgeben(symbol, seite, anzahl, quelle, begruendung) {
   var fehler = orderRegeln(symbol, seite, anzahl, k.kurs);
   if (fehler) return { fehler: true, text: fehler };
   var d = depot(), wert = k.kurs * anzahl;
+  if (seite === "verkauf" && (quelle === "ki" || quelle === "auto") && d.positionen[symbol] && d.positionen[symbol].kern)
+    return { fehler: true, text: symbol + " ist ein langfristiger Halal-ETF (Kern des Depots). Den verkauft nur die Person selbst, nicht die KI." };
   if ((quelle === "ki" || quelle === "auto") && heuteAutomatisch() + wert > d.tageslimit) {
     d.offen.push({ id: neueId(), zeit: new Date().toISOString(), symbol: symbol, seite: seite, anzahl: anzahl, kurs: k.kurs, begruendung: begruendung || "" });
     speichern();
@@ -919,6 +930,7 @@ async function regelnPruefen() {
   var d = depot(), syms = Object.keys(d.positionen), meldungen = [];
   for (var i = 0; i < syms.length; i++) {
     var sym = syms[i], p = d.positionen[sym], k;
+    if (p.kern) continue; // langfristige Halal-ETFs: kein Stop, kein Teilverkauf
     try { k = (await kursHolen(sym, true)).kurs; } catch (e) { continue; }
     p.hoch = Math.max(p.hoch || p.einstand, k);
     var s = stopBerechnen(sym, p), r;
@@ -1012,6 +1024,48 @@ async function autoRunde(test) {
   }
 }
 
+// Startkapital festlegen. Gibt false zurück, wenn schon gehandelt wurde und nicht neu gestartet werden darf.
+function startkapitalSetzen(betrag, neuStartenErlaubt) {
+  var d = depot();
+  betrag = Math.round(Math.max(100, Number(betrag) || 0) * 100) / 100;
+  if ((Object.keys(d.positionen).length || d.orders.length) && !neuStartenErlaubt) return false;
+  d.start = betrag; d.bargeld = betrag; d.positionen = {}; d.orders = []; d.offen = []; delete d.vergleich;
+  d.tageslimit = Math.max(100, Math.round(betrag * 0.2 / 10) * 10);
+  speichern();
+  return true;
+}
+// Plan: ETF-Anteil als Kern kaufen, Rest handelt die KI selbstständig. Gibt Text zurück.
+async function planStarten(etfAnteil, fortschritt) {
+  var d = depot(), meldungen = [];
+  etfAnteil = Math.min(100, Math.max(0, Number(etfAnteil) || 0));
+  d.plan = { etfAnteil: etfAnteil, datum: heuteISO() };
+  if (etfAnteil > 0 && !kernPositionen().length) {
+    var betrag = d.bargeld * etfAnteil / 100;
+    for (var i = 0; i < HALAL_ETFS.length; i++) {
+      var e = HALAL_ETFS[i], teil = betrag * e.anteil / 100;
+      if (fortschritt) fortschritt("Kaufe " + e.symbol + " …");
+      if (!aufHalalListe(e.symbol)) {
+        await halalMehrereAufnehmen([e.symbol], "Halal-ETF", null, true);
+        var h = aufHalalListe(e.symbol); if (h) { h.name = e.name; h.branche = "Halal-ETF (Scharia-geprüfter Fonds)"; }
+      }
+      try {
+        var k = (await kursHolen(e.symbol, true)).kurs;
+        var anzahl = Math.floor(teil / k / (1 + gebuehrSatz()) * 10000) / 10000;
+        if (anzahl * k < 1) { meldungen.push(e.symbol + ": Betrag zu klein."); continue; }
+        var r = await orderAufgeben(e.symbol, "kauf", anzahl, "ich", "Plan: Halal-ETF, langfristig halten");
+        if (r.fehler) { meldungen.push(e.symbol + ": " + r.text); continue; }
+        if (d.positionen[e.symbol]) d.positionen[e.symbol].kern = true;
+        meldungen.push(e.symbol + " gekauft (" + usd(anzahl * k) + ").");
+      } catch (x) { meldungen.push(e.symbol + ": " + (x && x.message ? x.message : x)); }
+    }
+  }
+  var a = autoEinstellungen();
+  a.an = etfAnteil < 100; a.letzte = 0;
+  speichern();
+  autoNotiz(a.an ? "Plan gestartet: " + etfAnteil + " % Halal-ETFs, der Rest wird selbstständig gehandelt." : "Plan gestartet: 100 % Halal-ETFs, kein selbstständiger Handel.");
+  return (meldungen.length ? meldungen.join(" ") + " " : "") + (a.an ? "Die KI handelt jetzt selbstständig mit " + usd(d.bargeld) + " Bargeld, sobald die US-Börse offen ist." : "Alles liegt in Halal-ETFs.");
+}
+
 var AUTO_ZEITGRENZE = 6 * 60000;
 // Eine Nachricht an die KI in der Handelsrunde; gibt Text, ausgeführte Orders und Fehler zurück.
 async function autoFragen(chat, frage, kontext) {
@@ -1084,8 +1138,43 @@ var Depot = (function () {
     }
   }
 
+  // Start-Karte: Status, Betrag, Aufteilung, Start/Stopp
+  var aboOk = null;
+  function startZeigen() {
+    var d = depot(), a = autoEinstellungen(), e = Z.einstellungen;
+    var kiName = { abo: "Claude über dein Abo", lokal: "lokale KI", gemini: "Gemini", claude: "Claude (Schlüssel)" }[e.anbieter] || e.anbieter;
+    var kiOk = hatSchluessel() && (e.anbieter !== "abo" || aboOk !== false);
+    var kurseOk = !!d.finnhubSchluessel && (d.finnhubSchluessel !== KURSE_KI_GEHIRN || aboOk !== false);
+    var offen = boerseOffen();
+    var zeilen = [
+      [kiOk ? "ok" : "nein", kiOk ? "KI verbunden: " + kiName : (e.anbieter === "abo" ? "KI: Starte das KI-Gehirn auf dem Desktop." : "KI fehlt: unter „Ich“ einen KI-Zugang wählen.")],
+      [kurseOk ? "ok" : "nein", kurseOk ? "Echte Kurse: " + (d.finnhubSchluessel === KURSE_KI_GEHIRN ? "über das KI-Gehirn" : "über Finnhub") : "Kurse fehlen: Starte das KI-Gehirn (oder trag unten einen Finnhub-Schlüssel ein)."],
+      [d.halalListe.length ? "ok" : "nein", "Halal-Liste: " + d.halalListe.length.toLocaleString("de-CH") + " geprüfte Aktien und ETFs"],
+      [offen ? "ok" : "warte", offen ? "US-Börse offen: Die KI handelt jetzt." : "US-Börse geschlossen. Gehandelt wird Mo bis Fr, etwa 15:30 bis 22:00 Uhr Schweizer Zeit."],
+      [a.an ? "ok" : "warte", a.an ? "Selbstständiger Handel läuft (Runde alle " + a.intervall + " Minuten, solange A&T offen ist)." : "Selbstständiger Handel ist aus."]
+    ];
+    $("#start-status").innerHTML = zeilen.map(function (z) { return "<li class='" + z[0] + "'><span class='zeichen'>" + ({ ok: "✓", nein: "✗", warte: "…" })[z[0]] + "</span><span>" + esc(z[1]) + "</span></li>"; }).join("");
+    if (document.activeElement !== $("#s-betrag")) $("#s-betrag").value = d.start;
+    $("#s-plan").innerHTML = "Mit " + usd(d.start) + ": höchstens <strong>" + usd(d.start * 0.2) + "</strong> pro Kauf (20 %), höchstens <strong>" + usd(d.start * RISIKO_PRO_TRADE) +
+      "</strong> Verlust pro Trade bis zum Stop (1 %), die KI kauft höchstens für <strong>" + usd(d.tageslimit) + "</strong> pro Tag.";
+    if (!$("#s-etf").dataset.gesetzt) { $("#s-etf").value = d.plan ? d.plan.etfAnteil : 60; $("#s-etf").dataset.gesetzt = "1"; }
+    var etf = Number($("#s-etf").value), basis = kernPositionen().length ? null : d.bargeld, html = "";
+    $("#s-etf-wert").textContent = etf + " %";
+    HALAL_ETFS.forEach(function (x) {
+      html += "<li class='buchung'><span class='wachsen'><strong>" + x.symbol + "</strong> · " + esc(x.text) + "<br><span class='leise klein-text'>" + esc(x.name) + ", langfristig halten</span></span><strong>" +
+        (basis !== null ? usd(basis * etf / 100 * x.anteil / 100) : (d.positionen[x.symbol] ? "gekauft" : "–")) + "</strong></li>";
+    });
+    html += "<li class='buchung'><span class='wachsen'><strong>KI-Handel</strong> · Halal-Aktien mit Kraft (Scanner), die KI kauft und verkauft selbst<br><span class='leise klein-text'>mit Stop-Loss, nachziehendem Stop und Gewinnziel</span></span><strong>" +
+      usd(basis !== null ? basis * (100 - etf) / 100 : d.bargeld) + "</strong></li>";
+    $("#s-aufteilung").innerHTML = html;
+    var k = $("#s-start");
+    k.classList.toggle("stopp", a.an);
+    k.textContent = a.an ? "■ Selbstständigen Handel stoppen" : (kernPositionen().length || etf === 0 ? "▶ Selbstständigen Handel starten" : "▶ Plan starten: ETFs kaufen und KI handeln lassen");
+  }
+
   function zeigen() {
     var d = depot();
+    startZeigen();
     $("#depot-hinweis").classList.toggle("versteckt", d.hinweisGesehen);
     $("#d-finnhub").value = d.finnhubSchluessel || "";
     $("#d-limit").value = d.tageslimit;
@@ -1108,8 +1197,9 @@ var Depot = (function () {
       var li = document.createElement("li"); li.className = "buchung";
       var sb = stopBerechnen(s, p), stopK = p.stopKurs || sb.stop;
       li.innerHTML = "<span class='datum'><strong>" + esc(s) + "</strong></span><span class='wachsen'>" + anzahlText(p.anzahl) + " × " + usd(k) + "<br><span class='leise klein-text'>Einstand " + usd(p.einstand) +
+        (p.kern ? " · Halal-ETF, langfristig (kein Stop, die KI verkauft ihn nicht)</span></span>" :
         " · Stop " + usd(stopK) + (stopK >= p.einstand ? " (ohne Verlust)" : "") + (p.teilVerkauft ? " · Hälfte gesichert" : "") +
-        "<br>Schwankung ca. " + sb.werte.schwankung.toFixed(1) + " %/Tag · Ziel +" + sb.werte.ziel.toFixed(1) + " %</span></span><strong class='" + (e >= 0 ? "plus" : "minus") + "'>" + usd(w) + "<br><span class='klein-text'>" + (e >= 0 ? "+" : "") + usd(e) + "</span></strong>";
+        "<br>Schwankung ca. " + sb.werte.schwankung.toFixed(1) + " %/Tag · Ziel +" + sb.werte.ziel.toFixed(1) + " %</span></span>") + "<strong class='" + (e >= 0 ? "plus" : "minus") + "'>" + usd(w) + "<br><span class='klein-text'>" + (e >= 0 ? "+" : "") + usd(e) + "</span></strong>";
       ul.appendChild(li);
     });
 
@@ -1235,6 +1325,31 @@ var Depot = (function () {
       this.disabled = false; meldung("Runde fertig. Siehe Protokoll."); zeigen();
     };
     setInterval(autoTakt, 60000);
+    aboPruefen().then(function (p) { aboOk = p.ok; if (document.querySelector("#tab-depot.aktiv")) startZeigen(); });
+    $("#s-etf").oninput = startZeigen;
+    $("#s-betrag-ok").onclick = function () {
+      var b = parseFloat($("#s-betrag").value);
+      if (!(b >= 100)) { meldung("Bitte mindestens 100 $ eingeben."); return; }
+      if (!startkapitalSetzen(b, false)) {
+        if (!confirm("Depot mit " + usd(b) + " neu starten? Positionen und Orders im Übungs-Depot werden gelöscht, die Halal-Liste bleibt.")) return;
+        startkapitalSetzen(b, true);
+      }
+      meldung("Startkapital: " + usd(depot().start) + ". Die KI kauft höchstens für " + usd(depot().tageslimit) + " pro Tag.");
+      zeigen();
+    };
+    $("#s-start").onclick = async function () {
+      var a = autoEinstellungen(), k = this;
+      if (a.an) { a.an = false; speichern(); autoNotiz("Selbstständiger Handel ausgeschaltet."); meldung("Selbstständiger Handel gestoppt."); zeigen(); return; }
+      if (!hatSchluessel()) { meldung("Zuerst eine KI verbinden: Starte das KI-Gehirn oder wähle unter „Ich“ einen KI-Zugang."); return; }
+      if (!depot().finnhubSchluessel) { meldung("Für echte Kurse das KI-Gehirn starten (oder unten einen Finnhub-Schlüssel eintragen)."); return; }
+      var etf = Number($("#s-etf").value);
+      if (!confirm((kernPositionen().length || etf === 0 ? "" : etf + " % des Bargelds gehen in Halal-ETFs (langfristig). ") + (etf < 100 ? "Mit dem Rest handelt die KI selbstständig, ohne Rückfrage bis zum Tageslimit, solange A&T offen ist. " : "") + "Starten?")) return;
+      k.disabled = true;
+      try { var t = await planStarten(etf, function (x) { $("#s-info").textContent = x; }); $("#s-info").textContent = t; meldung(t); }
+      catch (x) { $("#s-info").textContent = "Fehler: " + (x && x.message ? x.message : x); }
+      k.disabled = false;
+      await kurseLaden(); zeigen();
+    };
     $("#depot-hinweis-ok").onclick = function () { depot().hinweisGesehen = true; speichern(); zeigen(); };
     async function schluesselTesten() {
       var info = $("#d-finnhub-info");

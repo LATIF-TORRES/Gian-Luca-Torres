@@ -27,7 +27,7 @@ const ant = (typ, d) => 'event: ' + typ + '\ndata: ' + JSON.stringify(Object.ass
     return { p, ctx, err, anfragen };
   }
   // A: Akhi-Dashboard
-  let { p, ctx, err, anfragen } = await seite({ einstellungen: { eingerichtet: true, gesehenVersion: '5.21', anbieter: 'gemini' } });
+  let { p, ctx, err, anfragen } = await seite({ einstellungen: { eingerichtet: true, gesehenVersion: '5.22', anbieter: 'gemini' } });
   await p.click('.akhi-start'); await p.waitForTimeout(400);
   console.log('A1 Claude-Feld sichtbar, Gemini eingeklappt:', await p.isVisible('#akhi-claude-schluessel'), !(await p.isVisible('#akhi-ki-schluessel')));
   await p.fill('#akhi-claude-schluessel', 'AIza-falsch'); await p.click('#akhi-claude-form button'); await p.waitForTimeout(300);
@@ -40,7 +40,7 @@ const ant = (typ, d) => 'event: ' + typ + '\ndata: ' + JSON.stringify(Object.ass
   console.log('A5 Gespräch über Claude:', (await p.textContent('#akhi-antwort')).trim(), '| Modell:', anfragen[0] && anfragen[0].model, '| Werkzeuge:', anfragen[0] && anfragen[0].tools.map(t => t.name || t.type).join(','), err);
   await ctx.close();
   // B: Einrichtung mit Claude-Schlüssel
-  ({ p, ctx, err } = await seite({ einstellungen: { gesehenVersion: '5.21' } }));
+  ({ p, ctx, err } = await seite({ einstellungen: { gesehenVersion: '5.22' } }));
   for (let i = 0; i < 3; i++) { await p.click('#ein-weiter'); await p.waitForTimeout(150); }
   await p.fill('#ein-schluessel', 'sk-ant-RICHTIG'); await p.click('#ein-testen'); await p.waitForTimeout(1500);
   console.log('B Einrichtung:', await p.textContent('#ein-test-ergebnis'), JSON.stringify(await p.evaluate(() => ({ a: Z.einstellungen.anbieter, k: !!Z.einstellungen.schluessel }))), '| Auswahl unter Ich, erste Option:', await p.$eval('#e-anbieter option, select option[value=claude]', o => o.textContent).catch(() => '?'), err);
