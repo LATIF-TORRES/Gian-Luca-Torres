@@ -4,6 +4,7 @@ Aufruf:  python3 textbausteine_einfach_pdf.py
 Ausgabe:
   textbausteine-einfach-uebungsblatt.pdf   / textbausteine-einfach-uebungsblatt-loesungen.pdf
   textbausteine-einfach-lernkontrolle.pdf  / textbausteine-einfach-lernkontrolle-loesungen.pdf
+  textbausteine-hase-lernkontrolle.pdf     / textbausteine-hase-lernkontrolle-loesungen.pdf  (einfach, 15 Punkte)
 
 Nur Textbausteine und wie man damit einen Satz baut. Keine Sortieraufgaben in Spalten.
 Erklärung mit Bausteinen:  [Wer?] + [Textbaustein] = Satz
@@ -401,11 +402,80 @@ def t_page3(c, sol):
     c.showPage()
 
 
+# ===========================================================================
+# Einfache Lernkontrolle «der Hase» (mit Hilfen, 15 Punkte)
+# ===========================================================================
+H_FILL = [("Der Hase frisst Karotten.", "Karotten", "fressen"),
+          ("Der Hase hoppelt über die Wiese.", "über die Wiese", "hoppeln"),
+          ("Der Hase schläft im Stall.", "im Stall", "schlafen"), ("Der Hase gräbt ein Loch.", "ein Loch", "graben")]
+H_KANN = [("Der Hase knabbert eine Karotte.", "eine Karotte knabbern"),
+          ("Der Hase springt über den Zaun.", "über den Zaun springen"), ("Der Hase trinkt Wasser.", "Wasser trinken")]
+H_BUILD = [("Der Hase", "Gras fressen", "frisst"), ("Der Hase", "im Garten spielen", "spielt"),
+           ("Der Hase", "ein Loch graben", "gräbt")]
+H_NICE = [("Der", "Hase", "flinke", "über die Wiese hoppeln", "hoppelt", "am Morgen", "Wann?")]
+check_fill(H_FILL)
+check_kann(H_KANN)
+H_POINTS = {1: len(H_FILL), 2: len(H_KANN), 3: 2 * len(H_BUILD), 4: 2 * len(H_NICE)}
+H_TOTAL = sum(H_POINTS.values())
+H_SUB = "Deutsch · Textbausteine · Thema «der Hase»"
+
+
+def h_page1(c, sol):
+    header(c, "Lernkontrolle: Textbausteine", H_SUB + " · Seite 1", name_fields=not sol)
+    y = PAGE_H - 38 * mm
+    y = task_head(c, y, 1, "Das Tun-Wort steht am Schluss",
+                  "Schreibe den Satz mit «kann» fertig. Das Tun-Wort steht schon da. Schreibe nur die Wörter davor.",
+                  None, points=H_POINTS[1])
+    y = task_fill(c, y, H_FILL, "Der Hase", sol)
+    y = task_head(c, y, 2, "Das Zauberwort «kann»",
+                  "Schreibe den Satz mit «kann». Schreibe dann den Textbaustein auf. Rechts steht das Tun-Wort als Hilfe.",
+                  None, points=H_POINTS[2])
+    y = task_kann(c, y, H_KANN, "Der Hase", sol, hints=True)
+    if sol:
+        y = note(c, y + 6 * mm, "Je 1 Punkt für den richtigen Textbaustein. Das Tun-Wort steht am Schluss.")
+    footer_note(c, sol, 1, y)
+    c.showPage()
+
+
+def h_page2(c, sol):
+    header(c, "Lernkontrolle: Textbausteine", H_SUB + " · Seite 2", name_fields=False)
+    y = PAGE_H - 38 * mm
+    y = task_head(c, y, 3, "Aus dem Textbaustein wird ein Satz",
+                  "Baue den Satz: Wer? + Textbaustein. Das Tun-Wort springt nach vorne. Der Tipp zeigt dir, wie es sich "
+                  "ändert.", None, points=H_POINTS[3])
+    y = task_build(c, y, H_BUILD, sol, hints=True)
+    if sol:
+        y = note(c, y + 6 * mm, "Je 2 Punkte: 1 Punkt für das richtige Tun-Wort an 2. Stelle, 1 Punkt für den ganzen "
+                 "Satz mit grossem Anfang und Punkt.")
+    y = task_head(c, y - 2 * mm, 4, "Einen schönen Satz bauen",
+                  "Baue einen schönen Satz aus allen 4 Bausteinen. Schreibe ihn auf die Linie.  "
+                  "So geht es: Wer? → Tun-Wort → Wo? oder Wann? → der Rest vom Textbaustein.", None, points=H_POINTS[4])
+    y = task_nice(c, y, H_NICE, sol)
+    if sol:
+        y = note(c, y + 6 * mm, "2 Punkte, wenn alle 4 Bausteine im Satz sind und das Tun-Wort an 2. Stelle steht. "
+                 "Auch richtig: «Am Morgen hoppelt der flinke Hase über die Wiese.»")
+    y -= 4 * mm
+    c.setStrokeColor(INK)
+    c.setLineWidth(1)
+    c.roundRect(R - 66 * mm, y - 9 * mm, 66 * mm, 13 * mm, 3 * mm, stroke=1, fill=0)
+    text(c, R - 62 * mm, y - 3.6 * mm, f"Total:  _____ / {H_TOTAL} Punkte", 11.5, "Sans-Bold")
+    if sol:
+        yy = y
+        for ln in ["Punkte: " + " · ".join(f"{k}: {v}" for k, v in H_POINTS.items()),
+                   f"Richtwert: ab {round(H_TOTAL * 0.9)} P. sehr gut · ab {round(H_TOTAL * 0.78)} P. gut",
+                   f"ab {round(H_TOTAL * 0.62)} P. Lernziel erreicht"]:
+            text(c, L, yy, ln, 8, "Sans", SOL)
+            yy -= 4.2 * mm
+    footer_note(c, sol, 2, y - 9 * mm)
+    c.showPage()
+
+
 def build():
     for stem, title, pages in [
         ("textbausteine-einfach-uebungsblatt", "Übungsblatt: Textbausteine für Anfänger",
          [u_page1, u_page2, u_page3, u_page4]),
         ("textbausteine-einfach-lernkontrolle", "Lernkontrolle: Textbausteine für Anfänger", [t_page1, t_page2, t_page3]),
+        ("textbausteine-hase-lernkontrolle", "Lernkontrolle: Textbausteine (der Hase)", [h_page1, h_page2]),
     ]:
         for sol in (False, True):
             build_pdf(OUT_DIR / (stem + ("-loesungen" if sol else "") + ".pdf"), title, pages, sol)
