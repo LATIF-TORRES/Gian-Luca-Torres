@@ -1,7 +1,7 @@
 const { chromium, devices } = require('playwright'); const fs = require('fs');
 (async () => {
   const b = await chromium.launch(); const S = __dirname;
-  fs.writeFileSync(S + '/sich.json', JSON.stringify({ einstellungen: { eingerichtet: true, gesehenVersion: '5.29', name: 'Testi', anbieter: 'gemini', geminiSchluessel: 'G-123', besitzer: true }, gedaechtnis: [{ text: 'Hat 300 CHF', datum: '2026-11-01' }], lernen: { regeln: [{ text: 'In CHF', quelle: 'x' }], rueckblicke: [], feedback: [], stand: { datum: '2026-11-11', verarbeitet: {} } } }));
+  fs.writeFileSync(S + '/sich.json', JSON.stringify({ einstellungen: { eingerichtet: true, gesehenVersion: '5.30', name: 'Testi', anbieter: 'gemini', geminiSchluessel: 'G-123', besitzer: true }, gedaechtnis: [{ text: 'Hat 300 CHF', datum: '2026-11-01' }], lernen: { regeln: [{ text: 'In CHF', quelle: 'x' }], rueckblicke: [], feedback: [], stand: { datum: '2026-11-11', verarbeitet: {} } } }));
   const ctx = await b.newContext(devices['iPhone 14']); const p = await ctx.newPage(); const err = [];
   p.on('pageerror', e => err.push(String(e)));
   await p.route('http://127.0.0.1:11434/**', r => r.abort()); await p.route('https://raw.githubusercontent.com/**', r => r.abort());

@@ -447,7 +447,9 @@ function anzahlNachRisiko(symbol, kurs, anzahl, geld, gesamt) {
 function verlustBremse() {
   // Aufräumen (Kleinstpositionen, Boykott-Liste) ist kein Handelsfehler und zählt nicht für die Bremse
   var heute = heuteISO(), b = handelsBilanz(), tag = b.alle.filter(function (t) { return t.zeit.slice(0, 10) === heute && !/^(Aufräumen|Boykott-Liste)/.test(t.grund || ""); });
-  var verluste = tag.filter(function (t) { return t.gewinn < 0; }).length, summe = tag.reduce(function (s, t) { return s + t.gewinn; }, 0);
+  // Nur spürbare Verluste zählen (ab 0.1 % des Startkapitals, mindestens 5 $): Cent-Beträge aus Kleinstpositionen stoppen den Handel nicht.
+  var spuerbar = Math.max(5, 0.001 * Math.max(depot().start, 1));
+  var verluste = tag.filter(function (t) { return t.gewinn < -spuerbar; }).length, summe = tag.reduce(function (s, t) { return s + t.gewinn; }, 0);
   if (verluste >= 2) return "Verlust-Bremse: heute schon " + verluste + " Trades mit Verlust. Für heute keine neuen Käufe, nur Schutz der Positionen.";
   if (summe < -0.02 * Math.max(depot().start, 1)) return "Verlust-Bremse: heute " + usd(summe) + " (mehr als 2 % des Startkapitals). Für heute keine neuen Käufe.";
   return null;
@@ -1011,7 +1013,7 @@ function autoFrage() {
   var a = autoEinstellungen();
   return "Selbstständige Handelsrunde (" + new Date().toLocaleString("de-CH") + "). " +
     "Hol mit kandidaten_scannen die Kauf-Kandidaten (Aktien der Halal-Liste mit Kraft: im Plus, nahe am Tageshoch), prüfe Interessantes mit kurs_abfragen und schau mit depot_anzeigen ins Depot. Bevor du kaufst: Prüfe die 1 bis 2 besten Kandidaten mit trend_abfragen (nur kaufen, was auch über Wochen steigt) und nachrichten_abfragen (keine frischen schlechten Nachrichten). marktbild zeigt, welche Halal-Bereiche heute stark sind. " +
-    "Regeln für gute Trades: Kauf nur mit dem Trend (Aktie im Plus, Kurs im oberen Teil der Tagesspanne) und nur Aktien, die deutlich stärker sind als der Markt (Halal-ETF " + VERGLEICH_ETF + "). Keine Position unter 1 % des Depots. Kein Gold und kein Silber in digitaler Form (Gold- und Silberfonds sind gesperrt, Gold nur physisch). Keine Firmen auf der Boykott-Liste (BDS-Ziele, Konsum-Boykott, Firmen aus Israel; das Programm sperrt sie ohnehin). Kein Kauf von Aktien, die heute stark fallen, und keine Aktie, die heute schon mehr als 12 % gestiegen ist (überhitzt). Nicht nachkaufen, was im Depot im Minus liegt. Nicht zweimal dieselbe Aktie am selben Tag. In der letzten halben Stunde vor Börsenschluss (ab 21:30 Schweizer Zeit) keine neuen Käufe. " +
+    "Regeln für gute Trades: Kauf nur mit dem Trend (Aktie im Plus, Kurs im oberen Teil der Tagesspanne) und nur Aktien, die deutlich stärker sind als der Markt (Halal-ETF " + VERGLEICH_ETF + "). Keine Position unter 1 % des Depots. Kein Gold und kein Silber in digitaler Form (Gold- und Silberfonds sind gesperrt, Gold nur physisch). Keine Firmen auf der Boykott-Liste (BDS-Ziele, Konsum-Boykott, Firmen aus Israel; das Programm sperrt sie ohnehin). Kein Kauf von Aktien, die heute stark fallen, und keine Aktie, die heute schon mehr als 12 % gestiegen ist (überhitzt). Nicht nachkaufen, was im Depot im Minus liegt. Nicht zweimal dieselbe Aktie am selben Tag. In der letzten Stunde vor Börsenschluss in New York (ab 21:00 Schweizer Zeit) keine neuen Käufe. " +
     bilanzFuerKi() + " " + (typeof pilotKontextText === "function" ? pilotKontextText() + " " : "") +
     (typeof offeneBoersenText === "function" ? "Offene Börsen jetzt: " + offeneBoersenText() + ". Alle Kurse sind in US-Dollar umgerechnet; die Kandidaten kommen nur von offenen Börsen. Mit branchen_radar siehst du die stärksten Branchen und Börsen. " : "") +
     "Bruchteile sind erlaubt: Bei wenig Geld rechnest du anzahl = Betrag ÷ Kurs. " +
@@ -1048,7 +1050,8 @@ async function autoRunde(test) {
     var breite = marktBreite();
     if (breite !== null && breite < 0.3) { autoNotiz("Markt heute schwach (nur " + Math.round(breite * 100) + " % der Aktien im Plus): keine neuen Käufe, Positionen sind geschützt."); return; }
     if (!test && boerseOffen() && 390 - boerseMinutenBisSchluss() < 15) { autoNotiz("Erste 15 Minuten nach Börsenbeginn: Die Kurse springen noch stark. Erst danach neue Käufe, Positionen sind geschützt."); return; }
-    if (!test && boerseOffen() && boerseMinutenBisSchluss() < 30) { autoNotiz("Weniger als 30 Minuten bis Börsenschluss: keine neuen Käufe mehr heute."); return; }
+    // Letzte Stunde vor Schluss: Momentum-Käufe bringen da im Schnitt nichts mehr (Gewinn-Suche, Nacht 2.12.2026)
+    if (!test && boerseOffen() && boerseMinutenBisSchluss() < 60) { autoNotiz("Letzte Stunde vor Börsenschluss in New York: keine neuen Käufe mehr heute, Positionen sind geschützt."); return; }
     if ((typeof yuhAn === "function" && yuhAn() ? yuhVorschlaegeHeute("auto") : autoTradesHeute()) >= a.maxTrades) { autoNotiz("Höchstzahl Trades für heute erreicht. Nur Stop-Loss und Gewinnziel geprüft."); return; }
     if (!hatSchluessel()) { autoNotiz("Übersprungen: keine KI verbunden."); return; }
     var e = Z.einstellungen;
