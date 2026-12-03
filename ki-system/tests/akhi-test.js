@@ -28,7 +28,7 @@ require('fs').mkdirSync(SHOTS, { recursive: true });
       window.SpeechSynthesisUtterance = function (t) { this.text = t; };
       // Spracherkennung simulieren: gibt nacheinander die Texte aus window.__sprache zurück
       window.SpeechRecognition = function () { const self = this; this.start = () => { const t = window.__sprache.shift(); if (!t) return; setTimeout(() => { const res = [[{ transcript: t }]]; res[0].isFinal = true; self.onresult && self.onresult({ results: res }); setTimeout(() => self.onend && self.onend(), 20); }, 50); }; this.abort = () => {}; this.stop = () => {}; };
-      if (!sessionStorage.getItem('x')) { sessionStorage.setItem('x', '1'); localStorage.setItem('torres-ki-v1', JSON.stringify({ einstellungen: { eingerichtet: true, gesehenVersion: '5.28', besitzer: bes, anbieter: 'gemini', geminiSchluessel: 'T', geminiModell: 'gemini-2.5-flash', name: 'Gian-Luca' }, depot: { hinweisGesehen: true, finnhubSchluessel: 'FH' } })); }
+      if (!sessionStorage.getItem('x')) { sessionStorage.setItem('x', '1'); localStorage.setItem('torres-ki-v1', JSON.stringify({ einstellungen: { eingerichtet: true, gesehenVersion: '5.29', besitzer: bes, anbieter: 'gemini', geminiSchluessel: 'T', geminiModell: 'gemini-2.5-flash', name: 'Gian-Luca' }, depot: { hinweisGesehen: true, finnhubSchluessel: 'FH' } })); }
     }, [besitzer]);
     p.on('dialog', d => d.accept());
     await p.goto('http://localhost:8765/index.html'); await p.waitForTimeout(1200);

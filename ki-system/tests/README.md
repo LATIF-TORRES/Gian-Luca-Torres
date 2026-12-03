@@ -38,5 +38,6 @@ Voraussetzung: Node.js und Playwright (`npm i playwright`, danach `npx playwrigh
 | labor-test | Trading-Labor (Lage beim Kauf, Statistik), nur stärker als der Markt, Mindestgrösse, Aufräumen, Cockpit (Laptop und Handy), Boykott-Sperre |
 | wissen-handel-test | Nachrichten, Trend über Tage und Marktbild für die KI, Halal-ETF-Universum. Braucht das echte KI-Gehirn (Endpunkte /abo/news und /abo/verlauf) |
 | welt-test | Welt-Handel: Kurse aller Börsen in USD, Handelszeiten (Sonntag Riad, nachts Asien, morgens Europa), keine Orders an geschlossenen Auslandsbörsen, Scanner nur offene Börsen, Branchen-Radar. Braucht das echte KI-Gehirn |
+| bremse-test | Aufräumen (Kleinstpositionen, Boykott) löst die Verlust-Bremse nicht aus, echte Verluste schon |
 | abo-handel-test | Ende-zu-Ende ohne Finnhub und ohne KI-Schlüssel: Claude über das Abo, Kurse über das KI-Gehirn, Halal-Sperre, Stop-Loss, Zeitgrenze bei hängender KI |
 | geraete, knopf-test, mess-test | Darstellung auf Geräten, Startzeit, Grösse der KI-Anfragen |

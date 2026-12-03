@@ -445,7 +445,8 @@ function anzahlNachRisiko(symbol, kurs, anzahl, geld, gesamt) {
 }
 // Verlust-Bremse: nach 2 Verlust-Trades oder −2 % an einem Tag keine neuen selbstständigen Käufe mehr.
 function verlustBremse() {
-  var heute = heuteISO(), b = handelsBilanz(), tag = b.alle.filter(function (t) { return t.zeit.slice(0, 10) === heute; });
+  // Aufräumen (Kleinstpositionen, Boykott-Liste) ist kein Handelsfehler und zählt nicht für die Bremse
+  var heute = heuteISO(), b = handelsBilanz(), tag = b.alle.filter(function (t) { return t.zeit.slice(0, 10) === heute && !/^(Aufräumen|Boykott-Liste)/.test(t.grund || ""); });
   var verluste = tag.filter(function (t) { return t.gewinn < 0; }).length, summe = tag.reduce(function (s, t) { return s + t.gewinn; }, 0);
   if (verluste >= 2) return "Verlust-Bremse: heute schon " + verluste + " Trades mit Verlust. Für heute keine neuen Käufe, nur Schutz der Positionen.";
   if (summe < -0.02 * Math.max(depot().start, 1)) return "Verlust-Bremse: heute " + usd(summe) + " (mehr als 2 % des Startkapitals). Für heute keine neuen Käufe.";

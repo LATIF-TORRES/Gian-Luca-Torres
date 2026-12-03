@@ -1,11 +1,12 @@
 /* Version, „Das ist neu“ für bestehende Kunden und Hinweis auf Updates. */
 
-var APP_VERSION = "5.28"; // muss mit version.json übereinstimmen
+var APP_VERSION = "5.29"; // muss mit version.json übereinstimmen
 // Hier steht die neueste Version. Die Windows-Version prüft das einmal am Tag.
 var VERSION_URL = "https://raw.githubusercontent.com/LATIF-TORRES/Gian-Luca-Torres/claude/epic-hypatia-7apja5/ki-system/version.json";
 var DOWNLOAD_URL = "https://github.com/LATIF-TORRES/Gian-Luca-Torres/raw/claude/epic-hypatia-7apja5/ki-system/download/A-und-T-Windows.zip";
 
 var NEUIGKEITEN = [
+  { besitzer: true, titel: "Fehler behoben: Aufräumen löste die Verlust-Bremse aus", text: "Wenn A&T Kleinstpositionen aufräumt, kostet das ein paar Cent. Das zählte bisher wie ein verlorener Trade, und nach zwei solchen Verkäufen stoppte die Verlust-Bremse den Handel für den ganzen Tag. Jetzt zählen nur echte Trades." },
   { besitzer: true, titel: "Dein Geld arbeitet weltweit, fast rund um die Uhr", text: "A&T handelt jetzt nicht mehr nur in New York (15:30 bis 22:00 Uhr), sondern an den Börsen der Welt: in der Nacht Tokio, Hongkong, Shanghai, Kuala Lumpur, Jakarta und Sydney, am Morgen Riad (auch am Sonntag), Dubai und Istanbul, tagsüber London, Frankfurt, Paris und Zürich, am Abend New York. Fast 3000 Halal-Aktien deiner Liste sind damit handelbar statt 400. Die Kurse werden in US-Dollar umgerechnet. Der Autopilot schaut jede Stunde, ob eine Börse offen ist, auch nachts und am Sonntag. Neu ist auch das Branchen-Radar: Die KI sieht, welche Branchen und Börsen gerade am stärksten sind, von Chips über Autos und Flugzeuge bis Schiffe, und kauft dort die Führenden." },
   { besitzer: true, titel: "Die KI liest Nachrichten und erkennt Trends", text: "Vor jedem Kauf prüft die KI jetzt drei neue Dinge: frische Nachrichten zur Aktie und zum Markt, den Trend über 5 Tage, 20 Tage und 3 Monate (gekauft wird nur, was auch über Wochen steigt) und das Marktbild: Welche Halal-Bereiche sind heute stark? Neu auf der Halal-Liste sind Halal-ETFs aus allen Bereichen: weltweit (UMMA), ganzer US-Markt (MNZL), Technologie (SPTE), Immobilien (SPRE) und Sukuk, also zinsfreie islamische Anleihen (SPSK). Nicht dabei, weil haram oder umstritten: Futures, Devisenhandel mit Hebel, Rohstoff-Fonds auf Futures-Basis und Krypto. Gold gibt es nur physisch." },
   { besitzer: true, titel: "Gold nur physisch", text: "Gold- und Silberfonds (zum Beispiel GLD, IAU, SLV) und Fonds von Minenfirmen sind gesperrt. Die KI kauft Gold und Silber nie in digitaler Form. Gold gibt es nur physisch." },

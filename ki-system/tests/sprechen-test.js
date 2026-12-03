@@ -19,7 +19,7 @@ const ANTWORT = 'Klar, Bruder. Für dein Sneaker-Reselling in Zürich empfehle i
     Object.defineProperty(window, 'speechSynthesis', { value: ss });
     window.SpeechSynthesisUtterance = function (t) { this.text = t; this.volume = 1; };
     window.SpeechRecognition = function () { this.start = () => { window.__zuhoeren++; }; this.abort = () => {}; this.stop = () => {}; };
-    if (!sessionStorage.getItem('x')) { sessionStorage.setItem('x', '1'); localStorage.setItem('torres-ki-v1', JSON.stringify({ einstellungen: { eingerichtet: true, gesehenVersion: '5.28', anbieter: 'gemini', geminiSchluessel: 'G' } })); }
+    if (!sessionStorage.getItem('x')) { sessionStorage.setItem('x', '1'); localStorage.setItem('torres-ki-v1', JSON.stringify({ einstellungen: { eingerichtet: true, gesehenVersion: '5.29', anbieter: 'gemini', geminiSchluessel: 'G' } })); }
   });
   await p.goto('http://localhost:8765/index.html'); await p.waitForTimeout(1000);
   await p.click('.akhi-start'); await p.waitForTimeout(300);
