@@ -6,26 +6,189 @@ Jede Nacht sucht die KI neue Wege, mit vollautomatischem An- und Verkauf halal G
 
 ---
 
-## Laufende Top-10 (Stand: 3. Dezember 2026)
+## Laufende Top-10 (Stand: 4. Dezember 2026)
 
 Sortiert nach erwartetem Gewinn pro Zeit, für A&T mit eigenem Geld, ohne Hebel.
 
 | Platz | Möglichkeit | Bereich | Seit | Automatisierung | Braucht vom Nutzer |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Kaufzeit korrigieren: keine neuen Momentum-Käufe in der letzten Stunde, dafür „Tagesend-Umkehr“ testen | Börse | 2.12.2026 | voll | nichts (nur Übungs-Depot) |
+| 1 | Kaufzeit korrigieren: keine neuen Momentum-Käufe in der letzten Stunde (**seit A&T 5.30 umgesetzt**), dazu „Tagesend-Umkehr“ testen (noch offen) | Börse | 2.12.2026 | voll | nichts (nur Übungs-Depot) |
 | 2 | Kurzfrist-Umkehr: liquide Verlierer der Woche kaufen, 5 Tage halten | Börse | 2.12.2026 | voll | nichts |
-| 3 | Quartalszahlen und **Erhöhungen der Gewinn-Schätzungen** durch Analysten als Kauf-Signal und Bremse | Börse | 2.12. / 3.12.2026 | voll (neue Datenquelle) | nichts |
-| 4 | **Monatsende mit Blick auf die Pensionskassen** plus Markt-Ampel (200-Tage-Linie, 52-Wochen-Hoch) | Börse | 2.12. / 3.12.2026 | voll | nichts |
-| 5 | **Branchen-Momentum über Monate** statt über einen Tag; **Momentum-Topf nach Schwankung steuern** | Börse | 3.12.2026 | voll | nichts |
-| 6 | Ausbruch aus dem „Rauschband“ bei Halal-ETFs (SPUS, HLAL), nur Kauf, ohne Hebel | Börse | 2.12.2026 | voll | nichts |
-| 7 | **Halal-Momentum über Monate in Malaysia und am Golf** | Börse | 3.12.2026 | voll (Kurse), Echthandel nur mit Broker | später ein Broker-Konto mit Zugang zu diesen Börsen |
-| 8 | Kleine Online-Firma kaufen (Website, Newsletter, kleine Software) | ausserhalb | 2.12.2026 | hoch nach dem Kauf | Kapital (CHF 5'000–100'000), Prüfung, Vertrag |
-| 9 | Gebrauchtes mit **festem Ankaufspreis als Untergrenze**: Handys, **Kamera-Objektive** | ausserhalb | 2.12. / 3.12.2026 | Suche und Rechnung voll, Rest Handarbeit | Kapital CHF 2'000–10'000, Prüfen, Versand |
-| 10 | Print-on-Demand (Druck auf Bestellung) mit Gelato (druckt in der Schweiz) | ausserhalb | 2.12.2026 | fast voll | eigene Designs, Etsy- oder Shopify-Konto |
+| 3 | **Lotterie-Aktien meiden (MAX-Filter):** keine Käufe von Aktien mit einem extremen Tagessprung im letzten Monat | Börse | 4.12.2026 | voll | nichts |
+| 4 | Quartalszahlen und Erhöhungen der Gewinn-Schätzungen durch Analysten als Kauf-Signal und Bremse | Börse | 2.12. / 3.12.2026 | voll (neue Datenquelle) | nichts |
+| 5 | Monatsende mit Blick auf die Pensionskassen plus Markt-Ampel (200-Tage-Linie, 52-Wochen-Hoch) | Börse | 2.12. / 3.12.2026 | voll | nichts |
+| 6 | Branchen-Momentum über Monate statt über einen Tag; Momentum-Topf nach Schwankung steuern | Börse | 3.12.2026 | voll | nichts |
+| 7 | Ausbruch aus dem „Rauschband“ bei Halal-ETFs (SPUS, HLAL), nur Kauf, ohne Hebel | Börse | 2.12.2026 | voll | nichts |
+| 8 | Halal-Momentum über Monate in Malaysia und am Golf (**neu: Saudi-Börse seit Februar 2026 für alle Ausländer offen**) | Börse | 3.12.2026 | voll (Kurse), Echthandel nur mit Broker | später ein Broker-Konto mit Zugang zu diesen Börsen |
+| 9 | Kleine Online-Firma kaufen (Website, Newsletter, kleine Software) | ausserhalb | 2.12.2026 | hoch nach dem Kauf | Kapital (CHF 5'000–100'000), Prüfung, Vertrag |
+| 10 | Gebrauchtes mit festem Ankaufspreis als Untergrenze: Handys (**Revendo, Swisscom-Rückkauf**), Kamera-Objektive (**MPB über die EU-Seite**) | ausserhalb | 2.12. / 3.12. / 4.12.2026 | Suche und Rechnung voll, Rest Handarbeit | Kapital CHF 2'000–10'000, Prüfen, Versand |
 
-Aus der Top-10 gefallen (bleiben gültig, siehe 2. Dezember): eigene digitale Produkte, Schallplatten und LEGO-Sets. Neu knapp ausserhalb: LEGO-Teile einzeln verkaufen (BrickLink), Insider-Käufe als Zusatz-Signal.
+Aus der Top-10 gefallen (bleiben gültig): Print-on-Demand mit Gelato, eigene digitale Produkte, Schallplatten und LEGO-Sets. Neu knapp ausserhalb: **Bruttogewinn-Filter** (Qualität), **Dividenden-Monat**, **Gitarren-Effektgeräte über Reverb**, LEGO-Teile einzeln (BrickLink), Insider-Käufe.
 
-**Nicht empfohlen oder nicht erlaubt** (Details unten): Tickets mit Aufpreis, Geschenkkarten mit Rabatt, Booster-Packungen bei Sammelkarten, Restposten-Paletten und Retourenware ohne Inhaltsliste, klassisches Dropshipping ohne Offenlegung, Kauf-Bots auf eBay, Amazon-Arbitrage (Amazon steht auf der BDS-Liste der Druckziele), Gold- oder Silber-„Arbitrage“, Turnschuhe, Uhren, Auto-Import aus Deutschland, E-Bike-Handel, KI-Aktien-Noten von Anbietern wie Danelfin als alleiniges Signal.
+**Nicht empfohlen oder nicht erlaubt** (Details in den Nächten unten): Tickets mit Aufpreis, Geschenkkarten mit Rabatt, Booster-Packungen bei Sammelkarten, Restposten-Paletten und Retourenware ohne Inhaltsliste, klassisches Dropshipping ohne Offenlegung, Kauf-Bots auf eBay und Ricardo, Amazon-Arbitrage (Amazon steht auf der BDS-Liste der Druckziele), Gold- oder Silber-„Arbitrage“, Swissmint-Münzen weiterverkaufen, Turnschuhe, Uhren, Auto-Import aus Deutschland, E-Bike-Handel, KI-Aktien-Noten von Anbietern wie Danelfin als alleiniges Signal, Copy-Trading (Kopieren anderer Händler), Eröffnungs-Ausbruch („Opening Range Breakout“) im Tageshandel.
+
+---
+
+## Nacht vom 4. Dezember 2026 (dritte Suche)
+
+Rund 80 Suchen in zwei getrennten Durchgängen: Studien (Journal of Financial Economics, NBER, SSRN), Quantpedia, Anbieter-Dokumentationen (BrickLink, Galaxus-Partner-Wiki, Reverb, eBay, Ricardo, Revendo, Swisscom, MPB, Swissmint), Fachpresse (Beobachter, cash.ch, Netzwoche) sowie Foren und Abschlussarbeiten. **Nicht erreichbar** waren diese Nacht: cxoadvisory.com, quantconnect.com, alphaarchitect.com, alexandria.unisg.ch, msci.com, bricklink.com, help.ricardo.ch, pricecharting.com und das Galaxus-Partner-Wiki. Was von dort stammt, beruht auf Suchergebnissen und ist entsprechend vorsichtig formuliert.
+
+**Neu im App-Code (A&T 5.29 und 5.30):** Die Verlust-Bremse zählt Aufräum-Verkäufe und Cent-Verluste nicht mehr. Und der Autopilot kauft in der letzten Stunde vor Börsenschluss in New York nichts mehr. Damit ist der erste Teil von Platz 1 umgesetzt. Offen bleibt der zweite Teil: die „Tagesend-Umkehr“ im Labor testen.
+
+### Wichtigste Erkenntnis zuerst
+
+Der Autopilot kauft Aktien, die **heute** stark steigen (bis +12 %) und nahe am Tageshoch stehen (`kandidaten()` in `js/depot.js`). Er schaut aber nicht, ob die Aktie im **letzten Monat** schon einmal einen extremen Tagessprung hatte. Genau solche Aktien („Lotterie-Aktien“) bringen danach im Schnitt deutlich weniger Rendite, in vielen Ländern belegt (Nummer 1 unten). Ein einfacher Filter darauf ist billig: Die nötigen Tageskurse lädt `trendDaten()` schon heute.
+
+Zweite wichtige Erkenntnis: Die Konkurrenz (Robinhood, eToro, Alpaca) lässt seit 2026 **KI-Agenten** selbstständig handeln, jeweils in einem eigenen Unterkonto mit festen Grenzen. A&T macht das im Übungs-Depot schon. Der Abstand liegt beim **Echthandel**, nicht bei der KI.
+
+---
+
+### 1. Lotterie-Aktien meiden (MAX-Filter)
+
+- **Was:** A&T kauft keine Aktie, die in den letzten 21 Handelstagen (etwa ein Monat) einen sehr grossen Tagesgewinn hatte. „MAX“ heisst in der Forschung: der grösste Tagesgewinn im letzten Monat. Hat eine Aktie einen sehr hohen MAX-Wert, verhält sie sich wie ein Lotterie-Los: Viele kaufen sie in der Hoffnung auf einen neuen Sprung, und danach bringt sie im Schnitt weniger.
+- **Warum halal:** Nur ein Filter, der Käufe **verhindert**. Er passt sogar besonders gut zu den Halal-Regeln, weil er spekulative Käufe mit Glücksspiel-Charakter meidet (Maysir, Glücksspiel).
+- **Belege:**
+  - Die 10 % Aktien mit dem höchsten MAX-Wert brachten im Folgemonat über 1 % **weniger** Rendite als die 10 % mit dem tiefsten. Das Ergebnis hielt auch in Korea, Europa und Australien ([Bali, Cakici & Whitelaw, Journal of Financial Economics 2011](https://econpapers.repec.org/RePEc:eee:jfinec:v:99:y:2011:i:2:p:427-446)).
+  - Eine neue Arbeit findet den Effekt auch **ohne Kleinstfirmen** (Microcaps, sehr kleine Firmen), ausser im Januar ([Kim & Min 2025](https://www.econometricsociety.org/regional-activities/conference-papers/view/282/731)).
+  - **Gegenstimmen:** Laut Hou, Xue und Zhang wird der Effekt ohne Kleinstfirmen viel schwächer (nur aus zweiter Hand zitiert). Eine andere Arbeit erklärt ihn mit Überreaktion statt mit Lotterie-Lust ([Critical Finance Review](https://cfr.ivo-welch.info/published/papers/gorman2021could.pdf)). Für A&T ist das egal, weil beides zum selben Filter führt.
+  - Die Zahlen sind ohne Kosten. Weil der Filter aber nur Käufe **weglässt**, entstehen keine zusätzlichen Kosten.
+- **Gewinn und Risiko:** Kein eigener Gewinn, aber weniger schlechte Käufe. Wenn A&T heute oft „heisse“ Aktien kauft, kann das spürbar helfen. Schätzung: vielleicht 1 bis 3 % pro Jahr auf dem Momentum-Topf, **nicht belegt für A&T**. Risiko: Der Filter lässt ab und zu einen echten Gewinner aus.
+- **Automatisierung:** voll. Die Tagesschlusskurse holt `trendDaten()` schon. Gilt für alle Börsen.
+- **Bauplan für A&T:**
+  - `js/labor.js`, `trendDaten(symbol)`: zusätzlich `max21` berechnen, also den grössten Tagesgewinn in Prozent der letzten 21 Tage: `Math.max` über `(c[i] / c[i-1] − 1) × 100`.
+  - `js/labor.js`, `trendText()`: den Wert für die KI nennen, zum Beispiel „Grösster Tagessprung im letzten Monat: +14,2 % (Lotterie-Aktie, meiden)“.
+  - `js/depot.js`, `kandidaten()`: Kandidaten mit `max21` über einer Schwelle aussortieren. **Startwert 10 %** für grosse Firmen. Die Schwelle ist nicht aus der Studie übernommen, sie muss im Labor bestimmt werden. Weil `trendDaten` pro Aktie eine Abfrage braucht, nur für die 10 besten Kandidaten prüfen und das Ergebnis einen Tag lang im Speicher halten.
+  - `js/labor.js`, `SETUP_GRUPPEN`: neue Gruppe „Grösster Sprung im Monat“ (unter 5 %, 5 bis 10 %, über 10 %). In `setupErfassen` den Wert `max21` speichern. So zeigt das Labor nach einigen Wochen, ob der Filter in A&T wirkt.
+
+### 2. Bruttogewinn-Filter: profitable Firmen bevorzugen
+
+- **Was:** Unter den Halal-Aktien bekommen Firmen mit hohem **Bruttogewinn im Verhältnis zum Firmenvermögen** (Gross Profitability, Umsatz minus Herstellkosten, geteilt durch die Bilanzsumme) Zusatzpunkte. Das wird mit dem Momentum kombiniert: stark steigend **und** profitabel.
+- **Warum halal:** Nur eine Auswahl-Regel. Die Halal-Prüfung bevorzugt schon Firmen mit wenig Schulden. Der Filter verstärkt diese Richtung.
+- **Belege:**
+  - Profitable Firmen brachten in den USA etwa 4,4 % pro Jahr mehr, in Europa etwa 3,6 % (1990 bis 2009). In vielen von 33 Ländern gefunden, aber abhängig davon, wie man den Gewinn misst ([Novy-Marx 2013, internationale Prüfung PolyU](https://ira.lib.polyu.edu.hk/bitstream/10397/90102/1/a0801-n16_EFM_Intl%20GP_PolyU.pdf)).
+  - Scharia-konforme Firmen sind im Schnitt profitabler ([HBKU-Studie](https://ibir-api.hbku.edu.qa/sites/default/files/2019-10/Bhatt-et-al-perfomance-of-values-driven-and-profit-seeking-investment-strategies.pdf)). Der Ausschluss stark verschuldeter Firmen bringt eine eingebaute „Qualitäts-Neigung“ ([MSCI](https://www.msci.com/research-and-insights/blog-post/a-factor-and-sector-lens-for-islamic-investing)).
+  - **Einschränkung:** Weil die Halal-Liste schon profitabler ist, ist der **Zusatz-Nutzen** wohl kleiner als in den Studien. Eine direkte Prüfung nur mit Halal-Aktien und neuen Daten fand ich nicht. Solche Vorteile werden nach der Veröffentlichung kleiner ([Linnainmaa & Roberts, NBER](https://www.nber.org/papers/w22894.pdf)).
+- **Gewinn und Risiko:** Klein, vielleicht 0,5 bis 2 % pro Jahr. Der Vorteil wirkt über Monate, nicht über Tage. Er passt daher eher zu Nummer 3 vom 3. Dezember (Branchen-Momentum über Monate) und zu den Halal-Momentum-Töpfen.
+- **Automatisierung:** voll, Bilanzdaten ändern sich nur einmal im Quartal.
+- **Bauplan für A&T:**
+  - KI-Gehirn: neue Route `/abo/kennzahlen?symbol=…`. Sie liest bei Yahoo den Bruttogewinn und die Bilanzsumme des letzten Jahres und gibt `bruttoRendite` (Bruttogewinn ÷ Bilanzsumme) zurück. Welche Yahoo-Schnittstelle diese Zahlen heute noch liefert (z. B. die Zeitreihen der Finanzberichte), muss beim Bau geprüft werden. Ergebnis eine Woche lang speichern.
+  - `js/depot.js`, `kandidaten()`: `punkte` + 1, wenn die Firma zum besseren Drittel ihrer Branche gehört. Für Banken und Versicherungen gibt es keinen Bruttogewinn. Diese sind aber wegen Zins meist ohnehin nicht auf der Halal-Liste.
+
+### 3. Dividenden-Monat: Zahler im Monat ihrer Ausschüttung bevorzugen
+
+- **Was:** Viele Firmen zahlen ihre Dividende (Gewinnanteil an die Aktionäre) jedes Jahr im gleichen Monat. In diesem Monat steigen ihre Aktien im Schnitt etwas stärker. A&T gibt einer Halal-Aktie Zusatzpunkte, wenn sie vor 12 Monaten im gleichen Monat eine Dividende bezahlt hat.
+- **Warum halal:** Normale Käufe. Eine Dividende ist ein Gewinnanteil, kein Zins. Den unreinen Anteil reinigt der Nutzer wie gewohnt durch Spende (Purification, Reinigung).
+- **Belege:**
+  - Aktien im erwarteten Dividenden-Monat brachten etwa 0,53 % pro Monat mehr als andere Aktien. Der Teil, der nur aus Käufen besteht, lag bei etwa 0,41 %. Ohne Kosten ([Hartzmark & Solomon, Journal of Financial Economics 2013](https://econpapers.repec.org/RePEc:eee:jfinec:v:109:y:2013:i:3:p:640-660)).
+  - Der Effekt hielt in Deutschland auch **nach** der Veröffentlichung (2003 bis 2017): etwa 1,8 % Mehrertrag in den 45 Tagen vor dem Dividenden-Termin ([Journal of Asset Management 2021](https://link.springer.com/article/10.1057/s41260-021-00215-3)).
+  - **Was nicht funktioniert:** Kurz vor dem Dividenden-Termin kaufen und gleich danach verkaufen (Dividend Capture, Dividenden mitnehmen). Nach Spanne und Steuer bleibt nichts ([Wharton, Journal of Finance 2003](https://finance.wharton.upenn.edu/~mrrobert/resources/Publications/ExDayStockReturnsJF2003.pdf)). In der Schweiz wird die Dividende ausserdem als Einkommen besteuert, der Kursgewinn nicht.
+- **Gewinn und Risiko:** Klein, etwa 0,4 % im betroffenen Monat vor Kosten. Als Zusatzpunkt nützlich, nicht als eigene Strategie.
+- **Automatisierung:** voll. Die Yahoo-Kursabfrage liefert mit dem Zusatz `events=div` auch die Dividenden der Vergangenheit.
+- **Bauplan für A&T:**
+  - KI-Gehirn: Die Route `/abo/verlauf` gibt zusätzlich eine Liste `div` mit Datum und Betrag der Dividenden der letzten 2 Jahre zurück.
+  - `js/labor.js`: neue Funktion `dividendenMonat(symbol)`. Sie gibt `true` zurück, wenn vor 12 Monaten (± 15 Tage) eine Dividende bezahlt wurde und der Termin in den nächsten 45 Tagen wiederkommt.
+  - `js/depot.js`, `kandidaten()`: `punkte` + 0,5 bei `dividendenMonat`. Dazu im Labor eine Gruppe „Dividenden-Monat ja/nein“.
+
+### 4. Stark leerverkaufte US-Aktien meiden
+
+- **Was:** Wenn viele Profis auf fallende Kurse einer Aktie wetten (hoher Leerverkaufs-Anteil, Short Interest), kauft A&T diese Aktie nicht. A&T macht selbst **keine** Leerverkäufe. Es liest nur die öffentliche Zahl als Warnzeichen.
+- **Warum halal:** Nur das Lesen einer öffentlichen Zahl, um einen Kauf zu vermeiden.
+- **Belege:**
+  - Stark leerverkaufte Aktien mit wenig Fonds-Besitz brachten etwa 2,15 % pro Monat weniger (1988 bis 2002) ([Asquith, Pathak & Ritter 2005](https://site.warrington.ufl.edu/ritter/files/2015/04/Short-interest-institutional-ownership-and-stock-returns-2005-08.pdf)).
+  - Aktien mit **wenig** Leerverkäufen brachten Mehrertrag ([Boehmer, Huszar & Jordan, Journal of Financial Economics 2010](https://ideas.repec.org/a/eee/jfinec/v96y2010i1p80-97.html)).
+  - **Gegenbeispiel:** 2021 stiegen stark leerverkaufte Aktien stark (Short Squeeze, erzwungenes Eindecken der Leerverkäufer) ([Nasdaq](https://www.nasdaq.com/articles/the-predictiveness-of-short-interest-2021-06-01)). Ein Filter verpasst solche Sprünge. Das ist aber Spekulation, die A&T ohnehin meiden soll.
+- **Gewinn und Risiko:** Als Bremse sinnvoll, Zusatz-Gewinn klein. Die Zahlen sind alt.
+- **Automatisierung:** voll, aber **nur für US-Aktien**. Yahoo liefert `shortPercentOfFloat` (Anteil der leerverkauften Aktien an den frei handelbaren). Die Zahl kommt zweimal pro Monat und ist etwa 7 Arbeitstage alt ([QuoteMedia zu FINRA](https://support.quotemedia.com/support/solutions/articles/13000053834-short-interest-data)). Für andere Börsen fehlt sie meist.
+- **Bauplan für A&T:**
+  - KI-Gehirn: Die geplante Route `/abo/termine?symbol=…` liest zusätzlich das Yahoo-Modul `defaultKeyStatistics` und gibt `leerverkauft` (in %) zurück.
+  - `js/depot.js`, `kandidaten()`: US-Aktien mit `leerverkauft > 20` aussortieren. Die Schwelle ist **nicht belegt**, sie ist ein vorsichtiger Startwert für das Labor.
+
+### Geprüft und für die Börse verworfen (diese Nacht)
+
+- **Tages-Momentum des Gesamtmarkts** (Market Intraday Momentum: steigt der Markt in der ersten halben Stunde, steigt er oft auch in der letzten): Belegt für 1993 bis 2013 ([Gao, Han, Li & Zhou, Journal of Financial Economics 2018](https://www.sciencedirect.com/science/article/abs/pii/S0304405X18301351)). Die Autoren sagen selbst, dass der Effekt schwächer wurde. Eine Nachprüfung findet ihn von 2013 bis 2019 nicht mehr ([Temperance Capital](https://temperancecapital.substack.com/p/market-intraday-momentum-replicates)). Ein Test von 2015 bis 2020 verlor Geld (Sharpe-Kennzahl −0,63, Verhältnis von Gewinn zu Schwankung) ([QuantConnect](https://www.quantconnect.com/learning/articles/investment-strategy-library/intraday-etf-momentum)). Für den dünn gehandelten SPUS fressen die Spannen den Rest. Ausserdem kauft A&T in der letzten Stunde bewusst nicht mehr.
+- **Eröffnungs-Ausbruch bei „Aktien im Spiel“** (Opening Range Breakout, Kauf, wenn der Kurs die Spanne der ersten 5 Minuten verlässt): Die Studie meldet 41,6 % pro Jahr ([Zarattini, Barbon & Aziz 2024](https://ideas.repec.org/p/chf/rpseri/rp2498.html)). Sie handelt aber **auch mit Leerverkäufen** und mit **bis zu 4-fachem Hebel** ([Studie als PDF](https://tradewithpat.com/wp-content/uploads/2025/09/ssrn-4729284.pdf)). Spannen und Schlupf (Slippage, Preisabweichung bei der Ausführung) sind nicht eingerechnet. Ein Nachbau auf Index-Kontrakte ergab nach Kosten etwa null ([MQL5](https://www.mql5.com/en/blogs/post/776235)). Dazu braucht es Minutenkurse und in den USA mindestens 25'000 Dollar Konto (Regel für Tageshändler). Nicht halal umsetzbar.
+- **Dividenden mitnehmen** (siehe Nummer 3): verworfen.
+- **Wochentags-Muster an den Golf-Börsen:** Die Saudi-Börse handelt weiter Sonntag bis Donnerstag ([Saudi Exchange](https://www.saudiexchange.sa/wps/portal/saudiexchange/rules-guidance/capital-market-overview?locale=en)), Dubai und Abu Dhabi seit Januar 2022 Montag bis Freitag ([Al Jazeera](https://www.aljazeera.com/amp/economy/2021/12/8/uae-stock-markets-to-shift-to-monday-friday-trading-week)). In den Emiraten verschwand der Wochentags-Effekt, wenn man den dünnen Handel berücksichtigt ([Al-Khazali 2008](https://www.doi.org/10.1108/14757700810898258)). Nach 2022 fand ich keine Studie. **Geprüft in A&T:** `BOERSEN_ZEIT` in `js/welt.js` stimmt: Riad Sonntag bis Donnerstag, Dubai Montag bis Freitag, je 10 bis 15 Uhr Ortszeit.
+- **Saudi-Neuemissionen** (IPO, erster Börsengang einer Firma): Am ersten Tag stiegen sie im Schnitt stark, 2025 waren aber am Jahresende nur 4 Neuemissionen im Plus ([Argaam](https://www.argaam.com/en/article/articledetail/id/1869491)). Zeichnen dürfen nur Einwohner Saudi-Arabiens und Bürger der Golfstaaten. Für A&T nicht möglich.
+
+### Konkurrenz: was neu ist
+
+1. **KI-Agenten handeln echtes Geld, mit Grenzen.** Robinhood erlaubt seit Mai 2026, dass KI-Agenten das Konto führen ([CoinDesk](https://www.coindesk.com/markets/2026/05/27/robinhood-is-letting-ai-trade-for-you-so-you-don-t-have-to-keep-checking-the-markets)), seit September 2026 in einem eigenen Agenten-Konto mit Handelsgrenzen ([Fortune](https://fortune.com/2026/09/29/robinhood-trading-agents-hood-openai-anthropic/)). eToro bietet „Agent Portfolios“, ein Unterkonto mit eigenem, eingeschränktem Schlüssel, und lässt Nutzer KI-Agenten bauen oder kopieren ([eToro](https://www.etoro.com/news-and-analysis/press-releases/etoro-launches-new-app-ai-first-smart-and-social/)). **Für A&T:** Das Prinzip „eigenes Unterkonto mit festen Grenzen“ ist richtig. Beim geplanten Echthandel über IBKR (Nacht vom 3. Dezember) sollte A&T ein **eigenes Kassa-Konto nur für den Autopiloten** verlangen, mit einer Obergrenze in CHF, die der Nutzer selbst setzt. Weder Robinhood noch eToro haben eine Halal-Prüfung. Das bleibt der Vorteil von A&T.
+2. **Copy-Trading** (Kopieren anderer Händler, z. B. eToro CopyTrader): Studien finden **keinen** dauerhaften Vorteil gegenüber dem S&P 500. Kopierer gehen mehr Risiko ein, Ranglisten verleiten zu riskanten Händlern ([Apesteguia et al., BSE](https://bse.eu/node/9553), [CHI 2024](https://www.andrew.cmu.edu/user/nicolasc/publications/Kawai-CHI24.pdf)). A&T sollte das nicht nachbauen.
+3. **Alpaca** hat eine KI-Schnittstelle (MCP-Server V2, Model Context Protocol, Standard für KI-Werkzeuge) und eine Rückblick-Test-Funktion für KI-Agenten ([Alpaca](https://alpaca.markets/blog/alpaca-launches-mcp-server-v2/)). Für die Schweiz bleibt ungeklärt, ob Alpaca Konten eröffnet (siehe 3. Dezember).
+4. **Composer** macht aus einem Satz in normaler Sprache in etwa 60 Sekunden eine getestete Strategie, mit über 3'000 Strategien aus der Gemeinschaft ([Business Wire](https://www.businesswire.com/news/home/20251021050436/en)). Composer bietet inzwischen auch Options-Verkauf an, das ist für A&T verboten. **Für A&T:** Der Rückblick-Test (`js/rueckblick.js`, Nacht vom 2. Dezember) bleibt die wichtigste fehlende Funktion.
+5. **Wahed** hat im Januar 2026 Scharia-ETFs nach europäischem Recht (UCITS, EU-Fondsregeln) gestartet: S&P 500 Shariah und Dow Jones Islamic World ([ETF Express](https://etfexpress.com/2026/01/19/wahed-launches-shariah-ucits-etfs/)). **Für A&T:** Prüfen, ob diese ETFs an einer europäischen Börse oder an der SIX gehandelt werden. Dann gehören sie in `HALAL_ETF_UNIVERSUM` in `js/labor.js`, als Ersatz für die abgemeldete ISWD-Linie (Nacht vom 2. Dezember). Börsenkürzel habe ich nicht gefunden.
+6. **Musaffa** handelt seit Februar 2026 über Alpaca und plant Handel an 5 Tagen rund um die Uhr ([Alpaca](https://alpaca.markets/blog/musaffa-expands-faith-aligned-investing-with-their-global-halal-investment-platform-for-us-markets/)). **Zoya** hat Aktien-Körbe (Baskets) und eine Entwickler-Schnittstelle ([Zoya](https://blog.zoya.finance/introducing-stock-baskets)). Die Zoya-Schnittstelle könnte die Halal-Prüfung von A&T ergänzen. Kosten und Bedingungen habe ich nicht geprüft.
+7. **Saudi-Börse für alle Ausländer offen:** Seit dem 1. Februar 2026 braucht es den Status „qualifizierter ausländischer Investor“ (QFI) nicht mehr. Alle Ausländer können über Saudi-Broker am Hauptmarkt handeln, mit Obergrenzen für den Besitz ([Greenberg Traurig](https://www.gtlaw.com/en/insights/2026/1/saudi-arabia-abolishes-qfi-status-and-opens-the-market-to-all-foreign-investors)). Das macht Platz 8 (Halal-Momentum am Golf) für echten Handel realistischer. Ob IBKR Tadawul für Kunden in der Schweiz anbietet, bleibt offen.
+
+---
+
+### Ausserhalb der Börse
+
+#### Antwort auf die offenen Fragen von gestern
+
+- **Ankaufspreis als Untergrenze in der Schweiz:**
+  - Für **Handys, Tablets und Macs** gibt es feste Sofort-Preise online: **Revendo** (Modell und Zustand eingeben, Gratis-Versand, Geld 2 bis 5 Arbeitstage nach der Prüfung) ([Revendo](https://revendo.ch/en/pages/sell)) und den **Swisscom-Rückkauf**, offen für alle in der Schweiz, Angebot 30 Tage gültig, abgewickelt von Recommerce in Freiburg ([Swisscom](https://www.swisscom.ch/en/residential/mobile-subscription/sell-mobile-phone.html)). Sunrise und Salt haben ähnliche Angebote. Damit ist Platz 10 für Handys in der Schweiz machbar.
+  - Für **Kameras und Objektive** gibt es keinen Schweizer Händler mit festen Sofort-Preisen. **MPB** bedient die Schweiz über die EU-Seite mit Sofort-Angebot. Schweizer Verkäufer brauchen aber eine Zollrechnung mit Inhalt und Wert. Ob es Gratis-Abholung und Zahlung in Franken gibt, ist **nicht geklärt** ([MPB](https://www.mpb.com/en-eu/selling-to-mpb)). Der Leica Store Schweiz nimmt nur in Zahlung gegen einen Neukauf ([Leica](https://leica-camera.com/de-CH/ankauf-von-secondhand-produkten)).
+  - Keiner dieser Händler hat eine öffentliche Schnittstelle für Preise. Den Ankaufspreis trägt der Nutzer weiter **von Hand** ein. Automatisches Auslesen ihrer Seiten kann gegen ihre Regeln verstossen.
+- **BrickLink-Gebühren:** 3 % auf die ersten 500 Dollar einer Bestellmenge, 2 % von 500 bis 1'000 Dollar, 1 % darüber, nur auf den Warenwert ([BrickLink-Hilfe](https://www.bricklink.com/help.asp?helpID=38)). BrickLink hat seinen Marktplatz Ende Januar 2026 in 35 Ländern geschlossen ([Brick Fanatics](https://www.brickfanatics.com/lego-bricklink-marketplace-35-countries)). Die Schweiz wird in keiner Quelle genannt. Bitte trotzdem im eigenen Konto prüfen.
+- **Galaxus-Anschluss:** Es gibt keine offene Web-Schnittstelle. Produkte, Preise und Bestand gehen als CSV-Dateien, Bestellungen als XML-Dateien (Format openTRANS) über einen gesicherten Datei-Server (SFTP). Die Einrichtung macht Galaxus zusammen mit dem Händler. Fertige Verbindungen gibt es z. B. über ChannelEngine oder Odoo ([ChannelEngine](https://support.channelengine.com/hc/en-us/articles/10405248654237), [Odoo-Modul](https://apps.odoo.com/apps/modules/19.0/merchant_galaxus)). Das ist für A&T machbar, aber erst mit eigener Firma.
+
+#### 5. Gitarren-Effektgeräte und Musik-Ausrüstung über Reverb
+
+- **Was:** Gebrauchte Effektgeräte (Pedale), Verstärker und kleine Studio-Geräte in der Schweiz günstig kaufen (Ricardo, Tutti, Musik-Läden mit Ausverkauf) und auf **Reverb**, dem grössten Marktplatz für Musik-Ausrüstung, an Käufer in Europa verkaufen.
+- **Warum halal:** Kauf und Verkauf eigener Ware mit ehrlicher Beschreibung. Musikinstrumente sind unter Gelehrten umstritten. **Der Nutzer muss das selbst mit einem Gelehrten klären**, bevor er damit anfängt.
+- **Belege:**
+  - Reverb hat eine vollständige, offizielle Schnittstelle für Inserate, Preise und Bestellungen, mit Test-Umgebung ([Reverb API](https://reverb.com/page/api), [Dokumentation](https://reverb.readme.io/docs/create-listings)). Das ist die am besten automatisierbare Nische dieser Nacht.
+  - Gebühren: 5 % Verkaufsgebühr (höchstens 500), plus 3,19 % + 0,49 für die Zahlung, plus 1 % bei Verkauf ins Ausland ([Reverb-Hilfe](https://help.reverb.com/hc/en/articles/40917652290843)). Zusammen etwa 8 bis 9 %, deutlich weniger als bei eBay (etwa 14 %).
+  - Reverb meldete selbst, dass 20 % der gebrauchten Pedale weiterverkauft werden ([Reverb, 2016](https://reverb.com/page/reverb-dot-com-reports-20-percent-of-used-pedal-sales-are-flips)). Händler in Foren berichten von **dünnen Margen**. Belastbare Margen-Zahlen fand ich nicht.
+  - Ob Reverb Schweizer Verkäufer voll unterstützt und wie der Zoll beim Versand in die EU läuft, ist **nicht geprüft**.
+- **Gewinn und Risiko:** Pro Gerät eher CHF 20 bis 80. Kapital klein (CHF 500 bis 3'000). Geld kommt in Tagen bis Wochen. Risiko: defekte Geräte, Fälschungen bei teuren Pedalen, Zoll und Versand in die EU.
+- **Automatisierung:** Inserieren, Preise anpassen und Bestellungen abrufen voll über die API. Einkauf, Prüfen und Versand Handarbeit.
+- **Bauplan für A&T:** In der geplanten Datei `js/occasion.js` eine Funktion `reverbPreis(modell)` (Preise verkaufter Geräte über die Reverb-API) und `reverbInserat(artikel)`. Den Schlüssel speichert der Nutzer selbst, die Abfragen laufen über das KI-Gehirn. Der `ausstiegsRechner` aus der Nacht vom 3. Dezember rechnet die Reverb-Gebühren und den Versand ein.
+
+#### 6. Ricardo: zur Hauptzeit einkaufen, ohne Bots
+
+- **Was:** Auf Ricardo Auktionen bevorzugen, die zu Zeiten enden, an denen **sehr viele** Auktionen gleichzeitig enden (Sonntagabend). Dort ist die Konkurrenz der Verkäufer gross, und die Preise sind im Schnitt etwas tiefer. Gekauft wird von Hand oder mit einem eigenen Höchstgebot, **nicht** mit einem Bot.
+- **Warum halal:** Normale Gebote, keine Täuschung. Kein Bot, also kein Verstoss gegen Plattform-Regeln.
+- **Belege:**
+  - Auf eBay enden zu viele Auktionen am Abend. Diese verkaufen seltener und zu tieferen Preisen ([Simonsohn, „eBay's crowded evenings“](https://repository.upenn.edu/server/api/core/bitstreams/35d70b89-f6ed-487a-8b2c-7fc768a9e62b/content)). Der Vorteil liegt also beim Käufer zur Hauptzeit. Dass Auktionen mitten in der Nacht günstiger enden, wurde **nicht** gezeigt.
+  - Bei Ricardo verlängert jedes Gebot in den letzten Minuten die Auktion um 5 Minuten ([Beobachter](https://www.beobachter.ch/konsum/kauf-leasing/auktionen-3-2-1-deins-meins)). Last-Sekunden-Gebote (Sniping) bringen darum nichts ([Ockenfels & Roth](https://www.cs.princeton.edu/courses/archive/spr08/cos444/papers/ockenfels_roth06.pdf)).
+  - Ricardo-Verkaufsgebühr: 10 % des Preises, höchstens CHF 290 (seit September 2024). Seit 1. April 2026 ist jeder 5. Verkauf 10 % günstiger ([Swiss Marketplace Group](https://swissmarketplace.group/media-release/ricardo-strengthens-secondhand-trading-with-new-fee-discounts/), [Netzwoche](https://www.netzwoche.ch/news/2026-01-07/preisueberwacher-regelt-tarife-grosser-anzeigenplattformen)). Ob die Obergrenze 2026 noch gilt, ist **nicht geprüft**.
+  - Ricardo hat eine Schnittstelle nur für Geschäfts-Verkäufer (über die Kundenbetreuung). Eine Schnittstelle für Käufer fand ich nicht. Schwester-Plattformen derselben Firma werten automatische Abfragen als Missbrauch.
+- **Gewinn und Risiko:** Ein paar Prozent tieferer Einkaufspreis. Für sich allein kein Geschäft, aber es verbessert Platz 10 und Nummer 5.
+- **Automatisierung:** Nur Rechnen und Erinnern. Suchen und Bieten macht der Nutzer.
+- **Bauplan für A&T:** In `js/occasion.js` eine Funktion `bietPlan(kategorie)`. Sie erinnert den Nutzer Sonntagabend an seine gespeicherten Suchen und rechnet mit dem `ausstiegsRechner` das **Höchstgebot** aus: Ankaufspreis bzw. Wiederverkaufspreis minus Gebühren, Versand und gewünschter Gewinn. Der Nutzer gibt das Gebot selbst ein.
+
+#### 7. Rechtliches in der Schweiz: ab wann ist Weiterverkauf ein Gewerbe?
+
+Das ist keine Gewinn-Möglichkeit, aber es entscheidet, was am Ende übrig bleibt. Alles hier ist eine Zusammenfassung, keine Rechtsberatung.
+
+- **Einkommenssteuer:** Gewinne aus dem Verkauf von privatem Hausrat sind steuerfrei ([Art. 16 Abs. 3 DBG](https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_16); Basel-Stadt § 25 StG). Wer aber **planmässig kauft, um wieder zu verkaufen**, gilt als selbstständig erwerbend. Dann ist der Gewinn Einkommen, dafür sind Verluste und Kosten abziehbar. Merkmale sind: Häufigkeit, eigenes Risiko, Organisation, Gewinnabsicht ([law.ch](https://law.ch/lawinfo/besteuerung-selbstaendigerwerbende/abgrenzungen)). Ein automatisiertes An- und Verkaufs-System erfüllt das **fast sicher**. Basel-Stadt nennt keine eigene Schwelle. Auskunft gibt die Steuerverwaltung Basel-Stadt.
+- **AHV:** Bei selbstständigem Nebeneinkommen bis CHF 2'300 im Jahr werden Beiträge nur auf Wunsch erhoben. Ob jemand selbstständig ist, entscheidet die Ausgleichskasse ([AHV-IV Merkblatt 2.02](https://www.ahv-iv.ch/p/2.02.d)).
+- **Handelsregister:** Eintrag als Einzelfirma Pflicht ab CHF 100'000 Umsatz im Jahr ([KMU-Portal](https://www.kmu.admin.ch/de/rechtsform-einzelunternehmen)). Galaxus verlangt den Eintrag schon vorher (Nacht vom 3. Dezember).
+- **Mehrwertsteuer:** Pflicht ab CHF 100'000 Umsatz. Bei Gebrauchtwaren gibt es die Margenbesteuerung (Steuer nur auf die Differenz zwischen Ein- und Verkauf) ([ESTV](https://www.estv.admin.ch/de/fragen-und-antworten-mwst)). Wie sie genau auf die Schwelle angerechnet wird, ist **nicht geprüft**.
+- **Bauplan für A&T:** In `js/occasion.js` ein einfaches Journal `occasionJournal` (Kaufdatum, Preis, Verkaufsdatum, Erlös, Gebühren). Am Jahresende als Tabelle für die Steuererklärung exportieren (`js/export.js` hat schon Export-Funktionen). Ab CHF 80'000 Umsatz eine Warnung „Handelsregister und Mehrwertsteuer prüfen“.
+
+#### Geprüft und verworfen (ausserhalb der Börse, diese Nacht)
+
+| Möglichkeit | Warum nicht |
+| --- | --- |
+| Swissmint-Goldmünzen weiterverkaufen | Kleine Ausgaben waren in Minuten ausverkauft und wurden teuer weiterverkauft, z. B. das 100-Franken-Goldvreneli 2025 für bis zu CHF 14'000 statt 3'500 ([cash.ch](https://www.cash.ch/news/top-news/neues-goldvreneli-fur-fast-10000-franken-wiederverkauft-838842)). Aber: Wer eine Münze bekommt, ist Glückssache, Swissmint begrenzt auf 1 Stück pro Person und prüft eine Verlosung. Kauf-Bots verstossen sehr wahrscheinlich gegen die Shop-Regeln. Nicht planbar, nicht automatisierbar. |
+| Swissmint-Silbermünzen | Bleiben lange im Verkauf, kein Beleg für Preise über dem Ausgabepreis ([Swissmint-Shop](https://www.swissmintshop.admin.ch/en/product/000000000510000881/lake-lugano-proof)). |
+| Retro-Videospiele (Nintendo) | Viele Fälschungen, vor allem Pokémon-Spiele für GBA und DS ([GameSpot](https://www.gamespot.com/articles/meet-the-game-verifiers-guiding-retro-collectors-through-a-world-of-fakes/1100-6508301/)). Die Preis-Datenbank PriceCharting kostet ein Abo, die Daten müssen nach Abo-Ende gelöscht werden. Keine belegten Margen gefunden. Hohe Gefahr, ungewollt Fälschungen weiterzuverkaufen (Täuschung). |
+| Bücher an Momox oder Rebuy | Kein Beleg, dass sie aus der Schweiz ankaufen. |
+| Gebrauchte Firmen-Laptops | Grosse Firmen (ALSO, Bechtle, Ingram Micro) kontrollieren den Nachschub. Schweizer Firmen fragen kaum gebrauchte Geräte nach ([IT Reseller](https://www.itreseller.ch/Artikel/88688/Firmen_wollen_keine_gebrauchte_Hardware.html)). Einkauf in Deutschland ist schon verworfen. |
+| Brettspiele | Nur Einzelberichte, keine Schnittstelle zum Handeln. Versand frisst die Marge. |
+
+### Für die nächste Nacht offen
+
+- Netzwerk-Freigabe nötig für alexandria.unisg.ch, bdsmovement.net, fuqua.duke.edu, cxoadvisory.com, alphaarchitect.com, quantconnect.com, bricklink.com, help.ricardo.ch und pricecharting.com. Ohne Freigabe bleiben die Volltexte unlesbar.
+- Börsenkürzel der Wahed-UCITS-ETFs suchen und prüfen, ob sie in Europa oder an der SIX handelbar sind.
+- Prüfen, ob IBKR für Kunden in der Schweiz Tadawul und Bursa Malaysia anbietet (seit der Öffnung im Februar 2026).
+- Zoya-Entwickler-Schnittstelle: Kosten und Bedingungen.
+- Neue Börsen-Themen: Firmen mit sinkender Aktienzahl (Netto-Ausgabe von Aktien), Spannen und Kosten der Halal-ETFs im Tagesverlauf, Effekte rund um Index-Neugewichtungen der Scharia-Indizes (Aufnahme und Streichung bei S&P Shariah und Dow Jones Islamic).
+- Ausserhalb: Reverb für Schweizer Verkäufer (Zoll in die EU), Musik-Ausrüstung bei Gelehrten klären, Schweizer Ankäufer mit festen Preisen für Spielkonsolen.
 
 ---
 
