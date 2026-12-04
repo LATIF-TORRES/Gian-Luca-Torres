@@ -830,6 +830,12 @@ async function depotWerkzeug(name, input) {
           hinweis += "An das verbleibende Tageslimit angepasst: " + anzahlText(neuT) + " Stück (" + usd(neuT * kk.kurs) + " von " + usd(rest) + " übrig). ";
           anzahlAuto = neuT;
         }
+        // Strategie statt Impuls: feste 20-Punkte-Prüfung vor jedem selbstständigen Kauf
+        if (typeof kaufCheckliste === "function" && !window.A_UND_T_OHNE_CHECKLISTE) { // Tests älterer Regeln schalten die Prüfung ab
+          var ck = await kaufCheckliste(symA, kk, kk.kurs * anzahlAuto);
+          if (!ck.ok) return { fehler: true, text: ck.text };
+          hinweis += ck.text + " ";
+        }
       }
       var r = await orderAufgeben(input.symbol, input.seite, anzahlAuto, "auto", "[Auto, Zuversicht " + (zv || "?") + "/10] " + (input.begruendung || ""));
       if (!r.fehler) { AUTO.orders++; r.text = hinweis + r.text; }
@@ -887,7 +893,7 @@ function kandidaten(n) {
     var x = SCANNER.daten[s], ae = x.aenderung, lage = x.lage === undefined ? 0.5 : x.lage;
     var punkte = Math.min(ae, 8) * (0.4 + 0.6 * lage) - Math.max(0, ae - 12) * 0.5 - Math.max(0, x.spanne - 12) * 0.2;
     return { symbol: s, kurs: x.kurs, aenderung: ae, spanne: x.spanne, lage: lage, punkte: punkte };
-  }).filter(function (k) { return (typeof boerseOffenFuer !== "function" || boerseOffenFuer(k.symbol)) && !boykottGrund(k.symbol) && !edelmetallDigital(k.symbol) && k.aenderung > 0.3 && k.aenderung <= 12 && k.lage >= 0.5 && (AUTO.markt === undefined || k.aenderung >= AUTO.markt + 0.5); })
+  }).filter(function (k) { return (typeof boerseOffenFuer !== "function" || boerseOffenFuer(k.symbol)) && !boykottGrund(k.symbol) && !edelmetallDigital(k.symbol) && k.aenderung > 0.3 && k.aenderung <= 4 && k.lage >= 0.4 && k.lage <= 0.92 && (AUTO.markt === undefined || k.aenderung >= AUTO.markt + 0.5); })
     .sort(function (a, b) { return b.punkte - a.punkte; }).slice(0, n || 10);
 }
 // Marktbreite: Anteil der geprüften Aktien im Plus. Unter 35 % ist der Markt schwach.
@@ -1013,7 +1019,7 @@ function autoFrage() {
   var a = autoEinstellungen();
   return "Selbstständige Handelsrunde (" + new Date().toLocaleString("de-CH") + "). " +
     "Hol mit kandidaten_scannen die Kauf-Kandidaten (Aktien der Halal-Liste mit Kraft: im Plus, nahe am Tageshoch), prüfe Interessantes mit kurs_abfragen und schau mit depot_anzeigen ins Depot. Bevor du kaufst: Prüfe die 1 bis 2 besten Kandidaten mit trend_abfragen (nur kaufen, was auch über Wochen steigt) und nachrichten_abfragen (keine frischen schlechten Nachrichten). marktbild zeigt, welche Halal-Bereiche heute stark sind. " +
-    "Regeln für gute Trades: Kauf nur mit dem Trend (Aktie im Plus, Kurs im oberen Teil der Tagesspanne) und nur Aktien, die deutlich stärker sind als der Markt (Halal-ETF " + VERGLEICH_ETF + "). Keine Position unter 1 % des Depots. Kein Gold und kein Silber in digitaler Form (Gold- und Silberfonds sind gesperrt, Gold nur physisch). Keine Firmen auf der Boykott-Liste (BDS-Ziele, Konsum-Boykott, Firmen aus Israel; das Programm sperrt sie ohnehin). Kein Kauf von Aktien, die heute stark fallen, und keine Aktie, die heute schon mehr als 12 % gestiegen ist (überhitzt). Nicht nachkaufen, was im Depot im Minus liegt. Nicht zweimal dieselbe Aktie am selben Tag. In der letzten Stunde vor Börsenschluss in New York (ab 21:00 Schweizer Zeit) keine neuen Käufe. " +
+    "Regeln für gute Trades: Kauf nur mit dem Trend (Aktie im Plus, Kurs im oberen Teil der Tagesspanne) und nur Aktien, die deutlich stärker sind als der Markt (Halal-ETF " + VERGLEICH_ETF + "). Keine Position unter 1 % des Depots. Kein Gold und kein Silber in digitaler Form (Gold- und Silberfonds sind gesperrt, Gold nur physisch). Keine Firmen auf der Boykott-Liste (BDS-Ziele, Konsum-Boykott, Firmen aus Israel; das Programm sperrt sie ohnehin). Kein Kauf von Aktien, die heute fallen, und keine Aktie, die heute schon mehr als 4 % gestiegen ist (kein Hinterherlaufen, keine Impulskäufe). Kaufe strategisch: bevorzugt Aktien von deiner Merkliste, im Aufwärtstrend über Wochen (über dem 20- und 50-Tage-Schnitt), höchstens 20 % des Handelsgelds pro Branche. Jeder Kauf muss ausserdem die 20-Punkte-Prüfung des Programms bestehen; prüfe die Punkte vorher selbst mit trend_abfragen, sonst wird die Order abgelehnt. Lieber kein Trade als ein schlechter. Nicht nachkaufen, was im Depot im Minus liegt. Nicht zweimal dieselbe Aktie am selben Tag. In der letzten Stunde vor Börsenschluss in New York (ab 21:00 Schweizer Zeit) keine neuen Käufe. " +
     bilanzFuerKi() + " " + (typeof pilotKontextText === "function" ? pilotKontextText() + " " : "") +
     (typeof offeneBoersenText === "function" ? "Offene Börsen jetzt: " + offeneBoersenText() + ". Alle Kurse sind in US-Dollar umgerechnet; die Kandidaten kommen nur von offenen Börsen. Mit branchen_radar siehst du die stärksten Branchen und Börsen. " : "") +
     "Bruchteile sind erlaubt: Bei wenig Geld rechnest du anzahl = Betrag ÷ Kurs. " +

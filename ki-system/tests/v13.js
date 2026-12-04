@@ -17,10 +17,11 @@ const SHOTS = __dirname + '/shots';
     await p.route('http://127.0.0.1:11434/**', r => r.abort());
     await p.route('https://raw.githubusercontent.com/**', r => r.abort());
     await p.addInitScript(z => { if (!sessionStorage.getItem('x')) { sessionStorage.setItem('x', '1'); localStorage.setItem('torres-ki-v1', z); } }, JSON.stringify(zustand));
+    await p.addInitScript(() => { window.A_UND_T_OHNE_CHECKLISTE = true; });
     await p.goto('http://localhost:8765/index.html'); await p.waitForTimeout(1500);
     return { p, errs };
   }
-  const g = { eingerichtet: true, gesehenVersion: '5.30' };
+  const g = { eingerichtet: true, gesehenVersion: '5.31' };
 
   // 1. Besitzer mit alter Liste (Version 2, 3 Einträge, eine entfernt)
   let { p, errs } = await seite({ einstellungen: Object.assign({ besitzer: true }, g),

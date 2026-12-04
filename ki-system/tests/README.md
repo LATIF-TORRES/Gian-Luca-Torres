@@ -37,6 +37,7 @@ Voraussetzung: Node.js und Playwright (`npm i playwright`, danach `npx playwrigh
 | autopilot-test | Autopilot: fällige Prüfungen nach Uhrzeit, Morgen-/Abendprüfung (Merkliste, Lehre, Einstellungen in Grenzen, keine Orders), Testphase und Auswertung, Hintergrund-Fenster schliesst sich bei offener App, startet den Plan selbst |
 | labor-test | Trading-Labor (Lage beim Kauf, Statistik), nur stärker als der Markt, Mindestgrösse, Aufräumen, Cockpit (Laptop und Handy), Boykott-Sperre |
 | wissen-handel-test | Nachrichten, Trend über Tage und Marktbild für die KI, Halal-ETF-Universum. Braucht das echte KI-Gehirn (Endpunkte /abo/news und /abo/verlauf) |
+| strategie-test | Version 5.31: 20-Punkte-Prüfung vor jedem selbstständigen Kauf (kein Hinterherlaufen, Trend über Wochen, Branchen-Grenze, nicht in der ersten und letzten Stunde) und einmaliger Neustart mit 100'000 (Lehren bleiben) |
 | welt-test | Welt-Handel: Kurse aller Börsen in USD, Handelszeiten (Sonntag Riad, nachts Asien, morgens Europa), keine Orders an geschlossenen Auslandsbörsen, Scanner nur offene Börsen, Branchen-Radar. Braucht das echte KI-Gehirn |
 | bremse-test | Aufräumen (Kleinstpositionen, Boykott) löst die Verlust-Bremse nicht aus, echte Verluste schon |
 | abo-handel-test | Ende-zu-Ende ohne Finnhub und ohne KI-Schlüssel: Claude über das Abo, Kurse über das KI-Gehirn, Halal-Sperre, Stop-Loss, Zeitgrenze bei hängender KI |

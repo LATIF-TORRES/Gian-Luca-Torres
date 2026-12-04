@@ -105,8 +105,8 @@ function pruefungFrage(art) {
     "Merkliste: KÜRZEL, KÜRZEL (höchstens 5 Aktien von der Halal-Liste mit Kurs, oder „keine“)\n" +
     "Plan: (ein Satz, wie du heute bzw. morgen handelst)\n" +
     "Lehre: (eine konkrete Regel aus den bisherigen Trades, oder „keine neue“)\n" +
-    "Einstellungen: {\"zuversicht\": 4 bis 8, \"maxTrades\": 1 bis 6, \"intervall\": 15, 30 oder 60}\n" +
-    "Ziel: Gewinn nach Gebühren und besser als einfach den Halal-ETF " + VERGLEICH_ETF + " zu halten. Bei vielen Verlusten vorsichtiger werden (höhere Zuversicht, weniger Trades), bei guter Bilanz darfst du mutiger werden.";
+    "Einstellungen: {\"zuversicht\": 6 bis 9, \"maxTrades\": 1 bis 3, \"intervall\": 15, 30 oder 60}\n" +
+    "Ziel: Gewinn nach Gebühren und besser als einfach den Halal-ETF " + VERGLEICH_ETF + " zu halten. Strategisch statt impulsiv: Die Merkliste enthält nur Aktien im Aufwärtstrend über Wochen (über dem 20- und 50-Tage-Schnitt, 3 Monate im Plus), aus verschiedenen Branchen. Wiederhole keine Fehler aus den Lehren. Bei Verlusten vorsichtiger werden (höhere Zuversicht, weniger Trades).";
   if (art === "morgen") return "Morgenprüfung (" + new Date().toLocaleString("de-CH") + "), vor dem Börsentag in New York (offen etwa 15:30 bis 22:00 Schweizer Zeit). " +
     "Schau mit depot_anzeigen ins Depot. Hol mit kandidaten_scannen Kandidaten (die Kurse sind vom letzten Börsentag) und prüfe die interessantesten mit kurs_abfragen. " +
     "Such Halal-Aktien und Halal-ETFs, die gestern stark waren und einen klaren Trend haben: Prüfe die besten mit trend_abfragen und nachrichten_abfragen. Schau mit nachrichten_abfragen auch auf das grosse Bild (z. B. „stock market today“, „Fed“). " + gemeinsam;
@@ -136,8 +136,8 @@ function pruefungUebernehmen(text) {
     try {
       var e = JSON.parse(m[1]);
       var zv = Math.round(Number(e.zuversicht)), mx = Math.round(Number(e.maxTrades)), iv = Number(e.intervall);
-      if (zv >= 4 && zv <= 8 && zv !== a.zuversicht) { geaendert.push("Zuversicht " + a.zuversicht + " → " + zv); a.zuversicht = zv; }
-      if (mx >= 1 && mx <= 6 && mx !== a.maxTrades) { geaendert.push("Trades pro Tag " + a.maxTrades + " → " + mx); a.maxTrades = mx; }
+      if (zv >= 6 && zv <= 9 && zv !== a.zuversicht) { geaendert.push("Zuversicht " + a.zuversicht + " → " + zv); a.zuversicht = zv; }
+      if (mx >= 1 && mx <= 3 && mx !== a.maxTrades) { geaendert.push("Trades pro Tag " + a.maxTrades + " → " + mx); a.maxTrades = mx; }
       if ([15, 30, 60].indexOf(iv) >= 0 && iv !== a.intervall) { geaendert.push("Runde alle " + a.intervall + " → " + iv + " Minuten"); a.intervall = iv; }
     } catch (x) { /* Einstellungen bleiben */ }
   }
@@ -224,11 +224,12 @@ async function autopilotStarten() {
   // Freischaltung über das KI-Gehirn und Kurse brauchen ein paar Sekunden.
   for (var i = 0; i < 20 && !(istBesitzer() && depot().finnhubSchluessel); i++) await new Promise(function (r) { setTimeout(r, 500); });
   if (!istBesitzer()) { pilotSchliessen("Kein Besitzer-Modus."); return; }
+  if (typeof neustartPruefen === "function") { try { await neustartPruefen(); } catch (x) { autoNotiz("Neustart: " + (x && x.message ? x.message : x)); } }
   // Noch nie gestartet: Der Autopilot startet den Plan selbst (50 % Halal-ETFs, 50 % handelt die KI), damit die Testphase läuft.
   // Hat die Person den Handel selbst gestoppt, bleibt er aus.
   var a0 = autoEinstellungen();
   if (!a0.an && !depot().plan && !a0.ausGewollt && depot().finnhubSchluessel && hatSchluessel()) {
-    try { var t0 = await planStarten(50); autoNotiz("Autopilot hat den Plan selbst gestartet. " + t0); } catch (x) { autoNotiz("Plan-Start fehlgeschlagen: " + (x && x.message ? x.message : x)); }
+    try { var t0 = await planStarten(60); autoNotiz("Autopilot hat den Plan selbst gestartet. " + t0); } catch (x) { autoNotiz("Plan-Start fehlgeschlagen: " + (x && x.message ? x.message : x)); }
   }
   if (!autoEinstellungen().an) { pilotSchliessen("Selbstständiger Handel ist aus."); return; }
   if (typeof etfUniversumAufnehmen === "function") { try { await etfUniversumAufnehmen(); } catch (x) {} }

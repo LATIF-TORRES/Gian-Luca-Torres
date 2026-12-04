@@ -5,7 +5,7 @@ const { chromium } = require('playwright');
   await ctx.route('http://localhost:8765/abo/**', r => { const u = new URL(r.request().url()), json = o => r.fulfill({ status: 200, headers: { 'access-control-allow-origin': '*' }, contentType: 'application/json', body: JSON.stringify(o) });
     if (u.pathname === '/abo/kurs') return json({ c: 100, d: 0, dp: 0.5, h: 101, l: 99, o: 100, pc: 99.5, t: Math.floor(Date.now() / 1000) }); if (u.pathname === '/abo/firma') return json({ name: 'T', finnhubIndustry: 'Technology' }); return json({ ok: true }); });
   await ctx.route('http://127.0.0.1:11434/**', r => r.abort()); await ctx.route('https://raw.githubusercontent.com/**', r => r.abort());
-  await ctx.addInitScript(() => { if (!localStorage.getItem('torres-ki-v1')) localStorage.setItem('torres-ki-v1', JSON.stringify({ einstellungen: { eingerichtet: true, gesehenVersion: '5.30', besitzer: true }, depot: { hinweisGesehen: true, finnhubSchluessel: 'KI-GEHIRN' } })); });
+  await ctx.addInitScript(() => { if (!localStorage.getItem('torres-ki-v1')) localStorage.setItem('torres-ki-v1', JSON.stringify({ einstellungen: { eingerichtet: true, gesehenVersion: '5.31', besitzer: true }, depot: { hinweisGesehen: true, finnhubSchluessel: 'KI-GEHIRN' } })); });
   const p = await ctx.newPage(); const err = []; p.on('pageerror', e => err.push(String(e)));
   await p.goto('http://localhost:8765/index.html'); await p.waitForTimeout(2000);
   const r = await p.evaluate(async () => {

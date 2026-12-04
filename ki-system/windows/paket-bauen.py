@@ -16,7 +16,7 @@ SCHRIFT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 # Diese Dateien der Web-App kommen ins Paket (Ordner app/).
 APP_DATEIEN = ["index.html", "manifest.webmanifest", "css/style.css",
                "js/lib/marked.min.js", "js/lib/purify.min.js",
-               "js/daten.js", "js/speicher.js", "js/halal-welt.js", "js/depot.js", "js/autopilot.js", "js/labor.js", "js/branchen.js", "js/welt.js", "js/yuh.js", "js/ki.js", "js/gemini.js", "js/lokal.js", "js/abo.js",
+               "js/daten.js", "js/speicher.js", "js/halal-welt.js", "js/depot.js", "js/autopilot.js", "js/labor.js", "js/branchen.js", "js/welt.js", "js/strategie.js", "js/yuh.js", "js/ki.js", "js/gemini.js", "js/lokal.js", "js/abo.js",
                "js/stimme.js", "js/einrichtung.js", "js/wissen.js", "js/export.js", "js/import.js", "js/rat.js", "js/lernen.js", "js/akhi.js", "js/neuigkeiten.js", "js/app.js",
                "a-und-t-192.png", "a-und-t-512.png"]
 

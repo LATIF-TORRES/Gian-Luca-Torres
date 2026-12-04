@@ -1006,6 +1006,7 @@
   zeigeTab(start);
   if (typeof autopilotStarten === "function") autopilotStarten();
   if (istBesitzer() && typeof etfUniversumAufnehmen === "function") setTimeout(function () { etfUniversumAufnehmen().catch(function () {}); }, 8000);
+  if (typeof neustartPruefen === "function") setTimeout(function () { if (istBesitzer()) neustartPruefen().then(function (n) { if (n && typeof Depot !== "undefined" && document.querySelector("#tab-depot.aktiv")) Depot.zeigen(); }).catch(function () {}); }, 9000);
   // Auf dem PC mit KI-Gehirn: Handelsbereich ohne Code freischalten (das KI-Gehirn läuft nur beim Besitzer).
   if (!istBesitzer() && !Z.einstellungen.besitzerAusGewollt) (async function () {
     var st = new AbortController(), uhr = setTimeout(function () { st.abort(); }, 2500);
