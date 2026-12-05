@@ -78,3 +78,11 @@ $edge = @(
   (Join-Path $env:ProgramFiles 'Microsoft\Edge\Application\msedge.exe')
 ) | Where-Object { Test-Path $_ } | Select-Object -First 1
 if ($edge) { Start-Process -FilePath $edge -ArgumentList ('--app="' + $url + '"') } else { Start-Process -FilePath $app }
+
+# Eigene App in der Taskleiste: A&T-Fenster und Verknuepfungen bekommen die A&T-Kennung mit Logo (statt Edge).
+$symbol = Join-Path $ordner 'fenster-symbol.ps1'
+if (Test-Path $symbol) {
+  try { & powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File $symbol -Verknuepfungen | Out-Null } catch {}
+  try { & powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File $symbol -Sekunden 25 | Out-Null } catch {}
+}
+

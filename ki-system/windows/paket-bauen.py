@@ -58,6 +58,7 @@ def main():
         zf.write(os.path.join(HIER, "lokale-ki.ps1"), wurzel + "app/lokale-ki.ps1")
         zf.write(os.path.join(HIER, "starten.ps1"), wurzel + "app/starten.ps1")
         zf.write(os.path.join(HIER, "autopilot.ps1"), wurzel + "app/autopilot.ps1")
+        zf.write(os.path.join(HIER, "fenster-symbol.ps1"), wurzel + "app/fenster-symbol.ps1")
         zf.write(os.path.join(KI, "version.json"), wurzel + "app/version.json")
     print("Gebaut:", ZIEL, os.path.getsize(ZIEL), "Bytes")
 

@@ -25,6 +25,9 @@ try {
     $lnk.Description = 'A&T - Amanah & Tijara, dein halal KI-System'
     $lnk.Save()
   }
+  # Eigene App-Kennung mit Logo, damit A&T in der Taskleiste nicht unter Edge landet und angeheftet werden kann
+  $symbolSkript = Join-Path $ziel 'fenster-symbol.ps1'
+  if (Test-Path $symbolSkript) { try { & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $symbolSkript -Verknuepfungen | Out-Null } catch {} }
   # Im Startmenue auch die lokale KI (falls der heruntergeladene Ordner geloescht wird).
   $lnk = $shell.CreateShortcut((Join-Path ([Environment]::GetFolderPath('Programs')) 'A&T - Lokale KI einrichten.lnk'))
   $lnk.TargetPath = $ps

@@ -62,3 +62,10 @@ for ($i = 0; $i -lt 40; $i++) {
   $f = [AundT.Fenster]::Suchen('A&T Autopilot')
   if ($f.Count -gt 0) { foreach ($h in $f) { [AundT.Fenster]::ShowWindow($h, 7) | Out-Null }; break }
 }
+
+# Eigene App in der Taskleiste: A&T-Fenster und Verknuepfungen bekommen die A&T-Kennung mit Logo (statt Edge).
+$symbol = Join-Path $ordner 'fenster-symbol.ps1'
+if (Test-Path $symbol) {
+  try { & powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File $symbol -Sekunden 25 | Out-Null } catch {}
+}
+
