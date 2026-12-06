@@ -7,6 +7,22 @@
 
 var STRATEGIE = { version: "5.31", maxPositionen: 8, brancheMax: 0.2, sektorMax: 0.4 };
 
+// Wunsch-Aktien des Besitzers (6.12.2026, Thema Wasser). Geprüft: halal (in Scharia-Fonds SPUS bzw. iShares MSCI Islamic),
+// nicht auf der Boykott-Liste. Die KI schaut sie bei jeder Prüfung an und kauft sie nur, wenn die 20-Punkte-Prüfung besteht.
+// Abgelehnt (nicht halal oder zweifelhaft, darum nicht auf der Halal-Liste): IQQQ und LYM8 (Wasser-ETFs ohne Scharia-Prüfung,
+// IQQQ verleiht Wertpapiere gegen Gebühr), Veolia (nicht halal), Essential Utilities WTRG (Schulden 74 % des Börsenwerts),
+// Energy Recovery ERII (11 % verbotene Zinserträge), Consolidated Water CWCO (zweifelhaft, auf keiner Scharia-Liste).
+var BESITZER_FAVORITEN = [
+  { symbol: "XYL", name: "Xylem", grund: "Wasser-Technik: Pumpen, Aufbereitung, Messgeräte" },
+  { symbol: "ECL", name: "Ecolab", grund: "Wasser-Aufbereitung und Hygiene" }
+];
+function favoritenText() {
+  var f = BESITZER_FAVORITEN.filter(function (x) { return aufHalalListe(x.symbol) && !boykottGrund(x.symbol); });
+  if (!f.length) return "";
+  return "Wunsch-Aktien des Besitzers (Thema Wasser, halal geprüft): " + f.map(function (x) { return x.symbol + " (" + x.name + ", " + x.grund + ")"; }).join(", ") +
+    ". Prüfe sie bei jeder Prüfung mit trend_abfragen und nachrichten_abfragen. Steht eine im Aufwärtstrend, nimm sie auf die Merkliste und kauf sie, sobald sie die 20-Punkte-Prüfung besteht. Kein Kauf um jeden Preis: Die Regeln gelten auch hier.";
+}
+
 function handelsKapital() {
   var d = depot(), summe = d.bargeld;
   Object.keys(d.positionen).forEach(function (s) {
