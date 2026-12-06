@@ -6,26 +6,241 @@ Jede Nacht sucht die KI neue Wege, mit vollautomatischem An- und Verkauf halal G
 
 ---
 
-## Laufende Top-10 (Stand: 5. Dezember 2026)
+## Laufende Top-10 (Stand: 6. Dezember 2026)
 
-Sortiert nach erwartetem Gewinn pro Zeit, für A&T mit eigenem Geld, ohne Hebel.
+Sortiert nach erwartetem Gewinn pro Zeit, für A&T mit eigenem Geld, ohne Hebel. **Neu diese Nacht:** Die Steuer kann im Echthandel den halben Gewinn kosten. Darum steht der Steuer-Schutz jetzt auf Platz 1.
 
 | Platz | Möglichkeit | Bereich | Seit | Automatisierung | Braucht vom Nutzer |
 | --- | --- | --- | --- | --- | --- |
-| 1 | **Kosten senken: günstiger Broker, Dollar auf Vorrat, weniger Umschlag** (pro Kauf und Verkauf etwa 0,1 % statt 1,5 %) | Börse | 5.12.2026 | voll (nach der Konto-Eröffnung) | ein Konto bei einem günstigen Auslands-Broker (z. B. IBKR) |
-| 2 | Kaufzeit korrigieren: keine Käufe in der ersten und letzten Stunde (**seit A&T 5.30 und 5.31 umgesetzt**), dazu „Tagesend-Umkehr“ testen (noch offen) | Börse | 2.12.2026 | voll | nichts (nur Übungs-Depot) |
-| 3 | Kurzfrist-Umkehr: liquide Verlierer der Woche kaufen, 5 Tage halten | Börse | 2.12.2026 | voll | nichts |
-| 4 | **Kurzfrist-Momentum nur bei viel gehandelten Aktien** (Gewinner des Monats mit hohem Handelsumsatz) | Börse | 5.12.2026 | voll | nichts |
-| 5 | Lotterie-Aktien meiden (MAX-Filter): keine Käufe von Aktien mit einem extremen Tagessprung im letzten Monat | Börse | 4.12.2026 | voll | nichts |
-| 6 | Quartalszahlen und Erhöhungen der Gewinn-Schätzungen durch Analysten als Kauf-Signal und Bremse | Börse | 2.12. / 3.12.2026 | voll (neue Datenquelle) | nichts |
-| 7 | **Glattes Momentum** („Frosch im Topf“): Aktien bevorzugen, die in vielen kleinen Schritten steigen statt in wenigen Sprüngen | Börse | 5.12.2026 | voll | nichts |
-| 8 | Monatsende mit Blick auf die Pensionskassen plus Markt-Ampel (200-Tage-Linie, 52-Wochen-Hoch) | Börse | 2.12. / 3.12.2026 | voll | nichts |
-| 9 | Kleine Online-Firma kaufen (Website, Newsletter, kleine Software) | ausserhalb | 2.12.2026 | hoch nach dem Kauf | Kapital (CHF 5'000–100'000), Prüfung, Vertrag |
-| 10 | Gebrauchtes mit festem Ankaufspreis als Untergrenze: Handys (Revendo, Swisscom-Rückkauf), Kamera-Objektive (MPB über die EU-Seite) | ausserhalb | 2.12. / 3.12. / 4.12.2026 | Suche und Rechnung voll, Rest Handarbeit | Kapital CHF 2'000–10'000, Prüfen, Versand |
+| 1 | **Steuer-Schutz im Echthandel: Umschlag und Haltedauer messen und begrenzen** (sonst drohen Einkommenssteuer und AHV auf alle Gewinne) | Börse | 6.12.2026 | voll (Messen und Bremsen) | Entscheid zum Steuer-Modus, Steuervorbescheid bei der Steuerverwaltung Basel-Stadt |
+| 2 | Kosten senken: günstiger Broker, Dollar auf Vorrat, weniger Umschlag, **dazu Limit-Aufträge und keine Käufe in der ersten halben Stunde an allen Börsen** | Börse | 5.12. / 6.12.2026 | voll (nach der Konto-Eröffnung) | Konto bei einem günstigen Auslands-Broker (z. B. IBKR) |
+| 3 | Kaufzeit korrigieren: keine Käufe in der ersten und letzten Stunde (seit A&T 5.30 und 5.31 für die USA umgesetzt), dazu „Tagesend-Umkehr“ testen (noch offen) | Börse | 2.12.2026 | voll | nichts (nur Übungs-Depot) |
+| 4 | Kurzfrist-Umkehr: liquide Verlierer der Woche kaufen, 5 Tage halten | Börse | 2.12.2026 | voll | nichts |
+| 5 | Kurzfrist-Momentum nur bei viel gehandelten Aktien | Börse | 5.12.2026 | voll | nichts |
+| 6 | **Kurssprung mit Grund: nach einem grossen Sprung mit Nachricht kaufen, ohne Nachricht nie** | Börse | 6.12.2026 | voll (neue Datenquelle) | nichts |
+| 7 | Lotterie- und **Rummel-Aktien** meiden: kein Kauf nach extremem Tagessprung (MAX-Filter) oder nach Ansturm der Kleinanleger | Börse | 4.12. / 6.12.2026 | voll | nichts |
+| 8 | Quartalszahlen und Analysten-Schätzungen als Signal und Bremse, **dazu Gewinn-Saisonalität** | Börse | 2.12. / 3.12. / 6.12.2026 | voll (neue Datenquelle) | nichts |
+| 9 | Glattes Momentum („Frosch im Topf“) | Börse | 5.12.2026 | voll | nichts |
+| 10 | Gebrauchtes mit festem Ankaufspreis als Untergrenze (Handys, Objektive), **neu dazu: defekte Jura-Kaffeemaschinen instand stellen** | ausserhalb | 2.12. / 6.12.2026 | Suche und Rechnung voll, Rest Handarbeit | Kapital CHF 500–10'000, Werkzeug, Zeit |
 
-Aus der Top-10 gefallen (bleiben gültig): Branchen-Momentum über Monate und Steuerung nach Schwankung, Rauschband-Ausbruch bei Halal-ETFs, Halal-Momentum in Malaysia und am Golf (der Zugang über IBKR ist inzwischen wahrscheinlicher, siehe 5. Dezember), Print-on-Demand mit Gelato, eigene digitale Produkte, Schallplatten und LEGO-Sets. Knapp ausserhalb: **Arbeitsspeicher (RAM) und PC-Teile in der Speicher-Knappheit**, **Reverb jetzt mit Auszahlung in die Schweiz**, Bruttogewinn-Filter, Dividenden-Monat, Rest-Momentum (Residual Momentum), LEGO-Teile einzeln, Insider-Käufe.
+Aus der Top-10 gefallen (bleiben gültig): Monatsende und Markt-Ampel, kleine Online-Firma kaufen, Branchen-Momentum über Monate und Steuerung nach Schwankung, Rauschband-Ausbruch bei Halal-ETFs, Halal-Momentum in Malaysia und am Golf, Print-on-Demand mit Gelato, eigene digitale Produkte, Schallplatten und LEGO-Sets. Knapp ausserhalb: **alte Schweizer Qualitätsware (Revox, Bernina) für Käufer im Ausland**, **Konkurs-Auktionen für kleine Markenware**, Arbeitsspeicher (RAM) und PC-Teile, Reverb, Bruttogewinn-Filter, Dividenden-Monat, Rest-Momentum, LEGO-Teile, Insider-Käufe.
 
-**Nicht empfohlen oder nicht erlaubt** (Details in den Nächten unten): Tickets mit Aufpreis, Geschenkkarten mit Rabatt, Booster-Packungen bei Sammelkarten, Restposten-Paletten und Retourenware ohne Inhaltsliste, klassisches Dropshipping ohne Offenlegung, Kauf-Bots auf eBay und Ricardo, Amazon-Arbitrage (Amazon steht auf der BDS-Liste der Druckziele), Gold- oder Silber-„Arbitrage“, Swissmint-Münzen weiterverkaufen, Turnschuhe, Uhren, Auto-Import aus Deutschland, E-Bike-Handel, KI-Aktien-Noten von Anbietern wie Danelfin als alleiniges Signal, Copy-Trading (Kopieren anderer Händler), Eröffnungs-Ausbruch („Opening Range Breakout“) im Tageshandel, **Saison-Arbitrage mit Ski und Velos, Sammelkarten zum Bewerten einschicken (Grading), gebrauchte Kindersitze, Kalendermonat-Saisonalität bei Aktien**.
+**Nicht empfohlen oder nicht erlaubt** (Details in den Nächten unten): Tickets mit Aufpreis, Geschenkkarten mit Rabatt, Booster-Packungen bei Sammelkarten, Restposten-Paletten ohne Inhaltsliste, klassisches Dropshipping ohne Offenlegung, Kauf-Bots auf eBay und Ricardo, Amazon-Arbitrage, Gold- oder Silber-„Arbitrage“, Swissmint-Münzen, Turnschuhe, Uhren, Auto-Import, E-Bike-Handel, KI-Aktien-Noten als alleiniges Signal, Copy-Trading, Eröffnungs-Ausbruch, Saison-Arbitrage mit Ski und Velos, Grading von Sammelkarten, gebrauchte Kindersitze, Kalendermonat-Saisonalität, **KI-Stimmung aus Schlagzeilen als Haupt-Signal, Aufnahme in den S&P 500, Abspaltungen (Spin-offs), gebrauchte Software-Lizenzen, Laptop-Posten aus Leasing-Rückläufern, Bücher-Arbitrage, Werbe-Arbitrage (AdSense), Preisfehler ausnützen**.
+
+---
+
+## Nacht vom 6. Dezember 2026 (fünfte Suche)
+
+Rund 155 Suchen in drei getrennten Durchgängen: neue Kurzfrist-Strategien (Journal of Finance, Journal of Financial Economics, Review of Financial Studies, JFQA, arXiv, SSRN), Steuern, Kosten und Konkurrenz (ESTV, Bundesgericht, IBKR-Dokumentation, FINRA, iShares, HSBC, eToro, Robinhood) und neue Nischen ausserhalb der Börse (Ricardo, Tutti, Troostwijk, Surplex, Foxway, Revendo, PriceCharting, Catawiki, Google AdSense, BAZG, armasuisse). Nach etwa 155 Suchen war das Such-Kontingent dieser Nacht aufgebraucht.
+
+**Wichtig zu den Quellen:** Auch diese Nacht liess das Netzwerk **keine Seite** zum Öffnen zu (unter anderem estv.admin.ch, bger.ch, interactivebrokers.com, arxiv.org, nber.org, justetf.com, six-group.com, beobachter.ch). Alle Zahlen stammen aus den Zusammenfassungen in den Suchergebnissen. Die Links führen zu den richtigen Seiten, die Zahlen sind **vor dem Bauen im Original nachzuprüfen**.
+
+**App-Code:** Seit gestern unverändert (A&T 5.31).
+
+### Wichtigste Erkenntnis zuerst
+
+**Im Echthandel entscheidet die Steuer mehr über den Gewinn als jedes Signal.** In der Schweiz sind Kursgewinne für Privatpersonen steuerfrei. Wer aber sehr oft und kurz handelt, kann als **„gewerbsmässiger Wertschriftenhändler“** gelten. Dann sind alle Gewinne Einkommen, und dazu kommen rund 10 % AHV-Beiträge. Ein Autopilot, der täglich kauft und nach wenigen Tagen verkauft, verletzt fast sicher zwei der fünf Regeln, die die Steuerverwaltung als „sicheren Hafen“ nennt. Das Bundesgericht sagt klar: Es spielt keine Rolle, ob man selbst handelt oder jemand anderes für einen. Für einen Bot gilt das sehr wahrscheinlich genauso. Grob gerechnet bleiben von CHF 10'000 Gewinn dann nur etwa CHF 5'500 bis 6'500 (eigene grobe Schätzung). Dafür wären Verluste abziehbar.
+
+Zweite Erkenntnis: Beim geplanten IBKR-Kassa-Konto gilt die **US-Regel gegen „Free Riding“** (Verkauf vor der Bezahlung). Ein einziger Fehler sperrt das Konto 90 Tage lang für schnelle Käufe. Das muss das Übungs-Depot schon jetzt nachbilden.
+
+Dritte Erkenntnis: Die stärkste **neue** Kauf-Regel ist „Kurssprung mit Grund“: Grosse Sprünge **mit** Nachricht laufen weiter, Sprünge **ohne** Nachricht drehen um.
+
+---
+
+### 1. Steuer-Schutz: Umschlag und Haltedauer messen und begrenzen
+
+- **Was:** A&T misst für das Echtgeld-Depot laufend die fünf Merkmale der Steuerverwaltung und bremst den Autopiloten, bevor er die Grenzen reisst. Der Nutzer wählt einen von zwei Modi:
+  - **„Steuer-sicher“:** Der Autopilot bleibt im sicheren Hafen. Das heisst: wenig Umschlag, Verkäufe meist erst nach 6 Monaten. Damit passen vor allem die Monats-Strategien (Branchen-Momentum, Kern-ETFs), kaum noch der Tageshandel.
+  - **„Gewerbe bewusst“:** Der Nutzer akzeptiert, dass Gewinne als Einkommen versteuert werden, und A&T führt dafür ein sauberes Journal (Verluste und Kosten werden abziehbar).
+- **Warum halal:** Ehrlich gegenüber dem Staat, nur Messen und Bremsen. Zwei der fünf Merkmale (kein Kredit, keine Derivate) erfüllt A&T durch die Halal-Regeln schon.
+- **Belege:**
+  - Die fünf Merkmale des sicheren Hafens nach dem **Kreisschreiben Nr. 36 der ESTV vom 27. Juli 2012** ([ESTV-PDF](https://www.estv2.admin.ch/dvs/kreisschreiben/dbst-ks-2012-1-036-d-de.pdf), [PwC-Interview NZZ](https://www.pwc.ch/de/press-room/interviews/pwc_press_20190826_nzz_wick.pdf), [moneyland](https://www.moneyland.ch/de/boersengewinne-steuern)):
+    1. Haltedauer der verkauften Wertpapiere mindestens **6 Monate**.
+    2. Umsatz (alle Käufe und Verkäufe) im Jahr höchstens **5-mal** so gross wie Depot und Bargeld am 1. Januar.
+    3. Kursgewinne unter **50 % des Reineinkommens**.
+    4. Kein Kauf mit geliehenem Geld (oder Erträge grösser als die Schuldzinsen).
+    5. Derivate nur zur Absicherung.
+  - Wer ein Merkmal verfehlt, ist nicht automatisch Gewerbe. Die Behörde schaut dann auf das Gesamtbild. Laut einem Fachmann führt das Verfehlen von zwei der ersten drei meist zur Umstufung ([Hectelion](https://www.hectelion.com/en-us/glossary/professional-securities-dealer-requalification-tax-circular-36)).
+  - **Widerspruch:** Die Steuerpraxis des Kantons Thurgau (Stand 2026) nennt eine Haltedauer von **einem Jahr** ([Thurgau](https://steuerpraxis.tg.ch/steuerpraxis/2026-09/stp-20-nr-2-gewerbsmassiger-handel-mit-wertschriften-gold-devisen-oder-kryptowahrungen)). Das ist der Wert aus dem älteren Kreisschreiben von 2005. Für Basel-Stadt beim Amt nachfragen.
+  - **Basel-Stadt** hat kein eigenes Merkblatt zu Wertschriften gefunden. Das Merkblatt zu Krypto (Januar 2026) wendet das Kreisschreiben 36 „sinngemäss“ an ([bs.ch](https://media.bs.ch/original_file/8c06838fade72c9930ac1c73967eca9ad0e70707/18023-mb-np-kryptowaehrungen-cd-bf.pdf)). Basel-Stadt gibt **verbindliche Vorab-Auskünfte** (Steuervorbescheid) ([Merkblatt](https://steuerverwaltung.bs.ch/dam/jcr:2da15997-e159-409e-bcff-d3305c0cd699/10002_mb_allg_steuervorbescheide_v2020_cd_bf.pdf)).
+  - **Bundesgericht 2C_868/2008:** Es zählt nicht, ob man selbst handelt oder eine beauftragte Person ([Urteil](https://www.servat.unibe.ch/dfr/bger/2009/091023_2C_868-2008.html)). Ein Urteil speziell zu Bots fand ich nicht. Ratgeber nennen „organisiertes Vorgehen, z. B. Trading-Bots“ als Merkmal ([Blockpit](https://www.blockpit.io/de-ch/steuer-guides/gewerbliches-krypto-trading-vermeiden)).
+  - AHV für Selbstständige 2026: **10,0 %** (AHV 8,1 % + IV 1,4 % + EO 0,5 %) plus Verwaltungskosten ([PwC Sozialversicherungen 2026](https://www.pwc.ch/de/publications/2026/Sozialversicherungen_DE_2026.pdf)). Kantonssteuer Basel-Stadt bis 21 % bzw. 27,25 % in höheren Stufen, dazu die Bundessteuer ([Tarife BS](https://media.bs.ch/original_file/d8cf2817b481307cd7943afa4f80b99a8878297a/einkommenssteuertarife-2019-2026.pdf)).
+- **Gewinn und Risiko:** Kein neuer Gewinn, aber der grösste mögliche Verlust im Echthandel wird vermieden oder bewusst eingerechnet. In der Praxis werden laut Vermögenszentrum wenige Privatpersonen umgestuft. Bei einem täglich handelnden Bot ist das Risiko aber hoch. **Das gilt nur für Echtgeld, nicht für das Übungs-Depot.** Eine Fachperson (Treuhand oder Steuerverwaltung) muss das bestätigen.
+- **Automatisierung:** voll. Alle Zahlen stehen schon in `d.orders`.
+- **Braucht vom Nutzer:** Entscheid für einen Modus, vor dem Echthandel einen Steuervorbescheid bei der Steuerverwaltung Basel-Stadt.
+- **Bauplan für A&T:**
+  - `js/depot.js`, neue Funktion `steuerAmpel()`: rechnet aus `d.orders` des laufenden Jahres (a) Umsatz ÷ Depotwert am 1. Januar (neues Feld `d.wertJahresanfang`, gesetzt in `heuteAutomatisch()` beim ersten Lauf im Januar), (b) Anteil der Verkäufe mit Haltedauer unter 6 Monaten, (c) realisierte Gewinne im Jahr. Ergebnis: grün / gelb (ab 3-fachem Umsatz) / rot (ab 5-fachem Umsatz oder mehr als der Hälfte kurzer Verkäufe).
+  - `js/depot.js`, `autoEinstellungen()`: neue Einstellung `steuerModus: "uebung" | "sicher" | "gewerbe"`. In `orderRegeln()`: bei `"sicher"` einen Kauf ablehnen, wenn der Umsatz danach über dem 4,5-Fachen läge (Puffer), und einen Verkauf vor 6 Monaten nur bei Stop-Loss erlauben.
+  - `js/autopilot.js`, `pilotPruefung()`: Die Morgen- und Abendprüfung nennt die Steuer-Ampel.
+  - `js/export.js`: Jahres-Journal (Kaufdatum, Verkaufsdatum, Haltedauer, Gewinn in CHF, Gebühren) für die Steuererklärung.
+
+### 2. Kassa-Konto richtig nachbilden: keine Verkäufe vor der Bezahlung („Free Riding“)
+
+- **Was:** Wenn A&T später über IBKR echt handelt, darf es eine Aktie nicht verkaufen, die mit noch **nicht gutgeschriebenem** Geld aus einem anderen Verkauf gekauft wurde. Das Übungs-Depot soll diese Regel schon jetzt einhalten, damit die Testphase ehrlich ist.
+- **Warum halal:** Kassa-Konto ohne Kredit ist genau das, was der Nutzer will. Die Regel verhindert, dass der Broker im Hintergrund kurz Kredit gibt.
+- **Belege:**
+  - IBKR: Kassa-Konten bei Interactive Brokers U.K. unterliegen der US-Regel gegen Free Riding, weil die Konten von IB LLC in den USA geführt werden ([IBKR FAQ](https://www.interactivebrokers.com/support/faq/content/126537352)). Ein Verstoss führt zu **90 Tagen „Cash Up Front“** (nur noch Käufe mit gutgeschriebenem Geld). Jeder neue Verstoss startet die 90 Tage neu ([IBKR](https://www.interactivebrokers.com/support/faq/content/free-riding-violation-cash-account-699745149)).
+  - Erlaubt ist: A verkaufen und mit dem Erlös am selben Tag B kaufen, **solange B gehalten wird, bis der Verkauf von A abgerechnet ist**.
+  - Abrechnung (Settlement, Geld und Aktie wechseln wirklich den Besitzer): USA **1 Arbeitstag** (T+1) seit Mai 2024. Europa, Grossbritannien und SIX erst ab **11. Oktober 2027** T+1, bis dahin 2 Tage ([PwC](https://www.pwc.ch/en/insights/fs/T1-settlement-in-switzerland-and-liechtenstein.html)).
+  - Nebenbei: Die US-Regel für Tageshändler mit 25'000 Dollar wird ab Juni 2026 schrittweise ersetzt, betrifft aber nur Margin-Konten ([FINRA 26-10](https://www.finra.org/rules-guidance/notices/26-10)). Für A&T ohne Bedeutung.
+- **Gewinn und Risiko:** Kein Gewinn, aber ohne diese Regel könnte der Autopilot im Echthandel nach wenigen Tagen für 90 Tage halb gelähmt sein. Der Stop-Loss-Verkauf am Tag nach dem Kauf (heute möglich) wäre teilweise betroffen.
+- **Automatisierung:** voll.
+- **Bauplan für A&T:**
+  - `js/depot.js`, `orderBuchen()`: Jeder Verkauf legt einen Eintrag in `d.unterwegs = [{ betrag, frei: datum }]` an (US: nächster Börsentag, andere Börsen: übernächster). `d.bargeld` bleibt wie heute, aber neu gibt es `freiesGeld()` = Bargeld minus Beträge, die noch unterwegs sind.
+  - Jeder Kauf merkt sich `d.positionen[s].mitUnterwegs = true`, wenn er nicht ganz aus freiem Geld bezahlt wurde, und das Datum, an dem das Geld frei wird.
+  - `orderRegeln()`: Verkauf ablehnen, wenn `mitUnterwegs` und das Datum noch nicht erreicht ist, mit dem Text „Kassa-Konto: erst ab … verkaufbar (Free-Riding-Regel)“. **Wichtig für den Stop-Loss:** `regelnPruefen()` muss solche Positionen am Kauftag mit einem engeren Abstand zum Stop behandeln oder nur mit freiem Geld kaufen. Einfachste Lösung: Der Autopilot kauft **nur mit freiem Geld**.
+  - Echte Börsen-Feiertage für die Abrechnung: `js/welt.js` hat Öffnungszeiten, aber keine Feiertage. Für den Anfang reicht „nächster Wochentag“.
+
+### 3. Kurssprung mit Grund: Sprünge mit Nachricht kaufen, Sprünge ohne Nachricht meiden
+
+- **Was:** Eine Aktie springt an einem Tag um mehr als 5 bis 10 % mit viel Volumen. Gibt es dafür einen klaren Grund (Quartalszahlen, Erhöhung der Analysten-Empfehlung oder des Kursziels), steigt sie im Schnitt weiter. Gibt es **keinen** Grund, fällt sie im Schnitt zurück. A&T kauft am **nächsten** Tag nur die Sprünge mit Grund und hält 5 bis 20 Tage mit Stop-Loss.
+- **Warum halal:** Normaler Kauf von Aktien der Halal-Liste.
+- **Belege:**
+  - Savor, Journal of Financial Economics 2012: Kurs-Schocks über ±10 % mit Analysten-Bericht laufen weiter, ohne Bericht kehren sie um. Gewinner minus Verlierer etwa 35 % pro Jahr ([Penn](https://repository.upenn.edu/fnce_papers/387), [CFA-Zusammenfassung](https://rpc.cfainstitute.org/research/cfa-digest/2013/02/stock-returns-after-major-price-shocks-the-impact-of-information-digest-summary)).
+  - Govindaraj, Livnat, Savor & Zhao (1982 bis 2011): grosser Kursanstieg **plus** Erhöhung der Gewinn-Schätzung oder des Kursziels gegen das Spiegelbild: 1,31 % pro Monat ([Alpha Architect](https://alphaarchitect.com/2013/03/follow-the-trend-and-the-sell-side/)).
+  - Jiang, Li & Wang, Journal of Financial Economics 2021 („Pervasive underreaction“, durchgehend zu schwache Reaktion): Nach Nachrichten läuft der Kurs noch mehrere Tage weiter, ohne Umkehr, und es lohnt sich nach Kosten ([SSRN](https://papers.ssrn.com/abstract=2679614)).
+  - Chan, Journal of Financial Economics 2003: Drift nach Nachrichten, Umkehr nach Bewegungen ohne Nachricht, vor allem bei kleinen Aktien.
+  - **Einschränkungen:** Alle Zahlen sind Gewinner **minus** Verlierer. Eine Zahl nur für die Kauf-Seite fand ich **nicht**. Der Effekt ist bei kleinen, wenig gehandelten Aktien am stärksten. Analysten-Erhöhungen **allein** bringen nach Kosten etwa nichts (Barber, Lehavy, McNichols & Trueman, Journal of Finance 2001), und der Kurs-Effekt einer Erhöhung hält nur etwa einen Monat ([Soucek & Wasserek](https://www.europa-uni.de/site-wiwi/de/forschung/publikationen-projekte/dp/_dokumente/358_Soucek_Wasserek.pdf)). Bei Kurszielen kehrt der Kurs nach der ersten Reaktion eher um ([Han, Kang & Kim](https://scholars.duke.edu/publication/762064)).
+- **Gewinn und Risiko:** Mittel, **für A&T nicht belegt**. Risiko: Nach Quartalszahlen sind die Sprünge gross und schwankend. Darum kleine Positionsgrösse und Stop unter dem Tief des Sprung-Tages.
+- **Wichtig:** Diese Regel widerspricht der heutigen 20-Punkte-Prüfung („heute 0 bis +4 %“, „5 Tage höchstens +10 %“). Sie ist darum ein **eigener Einstieg** mit eigener, kleiner Prüfliste, nicht ein Punkt der bestehenden.
+- **Automatisierung:** voll. Yahoo liefert über das Python-Paket yfinance `earnings_dates` (Termine der Quartalszahlen) und `upgrades_downgrades` (Empfehlungs-Änderungen mit Datum, vor allem USA) ([yfinance](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.html)).
+- **Bauplan für A&T:**
+  - KI-Gehirn: neue Route `/abo/ereignisse?symbol=` gibt die letzten Quartalszahlen-Termine und die Empfehlungs-Änderungen der letzten 5 Tage zurück.
+  - `js/labor.js`, neue Funktion `sprungMitGrund(symbol)`: prüft im Verlauf (`/abo/verlauf`, mit Volumen `v`), ob gestern oder vorgestern ein Tagesgewinn über 5 % mit mehr als dem 2-fachen 20-Tage-Volumen war, und ob es am selben oder am Vortag ein Ereignis gab. Antwort `"mit Grund" | "ohne Grund" | null`.
+  - `js/depot.js`, `kandidaten()`: zweite Quelle „Sprung mit Grund“ neben den heutigen Kandidaten. Kauf nur, wenn der Kurs heute **nicht unter die Mitte** des Sprung-Tages gefallen ist.
+  - `js/strategie.js`: neue Funktion `sprungCheckliste()` mit den gleichen Halal-, Boykott-, Branchen- und Zeit-Punkten wie `kaufCheckliste()`, aber ohne „0 bis +4 %“.
+  - `js/labor.js`, `SETUP_GRUPPEN`: Gruppe „Sprung mit Grund / ohne Grund / kein Sprung“. Erst nach 30 bis 50 Trades im Übungs-Depot entscheiden.
+
+### 4. Rummel-Aktien meiden: kein Kauf nach einem Ansturm der Kleinanleger
+
+- **Was:** Wenn eine kleinere Aktie auf den Listen der „Top-Gewinner“ steht und plötzlich ein Vielfaches des üblichen Volumens hat, kaufen viele Kleinanleger gleichzeitig. Danach fällt sie im Schnitt. A&T kauft solche Aktien in den folgenden 20 Tagen nicht, ausser es gab einen echten Grund (Nummer 3).
+- **Warum halal:** Nur ein Filter. Er schützt ausserdem vor dem Herdentrieb, der dem Glücksspiel nahekommt.
+- **Belege:**
+  - Barber, Huang, Odean & Schwarz, Journal of Finance 2022 (Daten von Robinhood 2018 bis 2020): Die meistgekauften Aktien des Tages brachten in den 20 Tagen danach **−4,7 %** gegenüber dem Markt, bei extremem Ansturm etwa −9 %. Der Ansturm lässt sich aus grossen Kursbewegungen und hohem Volumen des Vortags vorhersagen ([RePEc](https://ideas.repec.org/a/bla/jfinan/v77y2022i6p3141-3190.html)).
+  - Mehr Google-Suchen nach einer Aktie bringen 2 Wochen höhere Kurse, dann eine Umkehr, vor allem bei kleinen Aktien ([Da, Engelberg & Gao, Journal of Finance 2011](https://www3.nd.edu/~zda/)). Neuere Nachprüfungen sind gemischt.
+  - Käufe nach Hinweisen in sozialen Medien brachten 1,6 bis 2,8 % weniger als andere Käufe am gleichen Tag ([PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC9210333)).
+- **Gewinn und Risiko:** Vermiedene Verluste. Passt zum MAX-Filter (Platz 7) und lässt sich mit ihm zu **einem** Prüfpunkt zusammenlegen.
+- **Automatisierung:** voll, nur Kurs und Volumen.
+- **Bauplan für A&T:** `js/strategie.js`, `kaufCheckliste()`: den geplanten MAX-Punkt (4. Dezember) erweitern zu „Kein Lotterie- oder Rummel-Sprung in den letzten 20 Tagen (Tag über +15 % mit mehr als 5-fachem Volumen, ohne Nachricht)“. Daten aus `trendDaten()` in `js/labor.js` mit der Volumen-Liste `v` (siehe 5. Dezember, Nummer 2).
+
+### 5. Kosten im Detail: Limit-Aufträge, erste halbe Stunde an **allen** Börsen meiden
+
+- **Was:** Zwei kleine Ergänzungen zu Platz 2. Erstens: Aufträge als Limit oder als „Mitte zwischen Kauf- und Verkaufspreis“ statt als Markt-Auftrag. Zweitens: Die Regel „nicht in der ersten Stunde“ gilt im Code heute **nur für US-Aktien** (`!us || …` in `kaufCheckliste()`). An Börsen wie London, Tokio oder Riad kann A&T direkt nach Börsenbeginn kaufen, wenn die Spannen am grössten sind.
+- **Warum halal:** Nur Kosten sparen.
+- **Belege:**
+  - Die Spanne (Spread, Abstand zwischen Kauf- und Verkaufspreis) ist direkt nach Börsenbeginn am grössten und beruhigt sich nach etwa 30 Minuten. Bei europäischen ETFs hat sie eine „L-Form“ ([Dimensional](https://www.dimensional.com/ch-en/insights/overview-of-the-european-etf-market)), bei 744 US-ETFs ebenso ([Alpha Architect](https://alphaarchitect.com/best-times-etf-investors-trade/)).
+  - Limit-Aufträge von Kleinanlegern kosteten gut 0,1 % weniger als Markt-Aufträge, auch wenn man die nicht ausgeführten mitrechnet. Etwa 60 bis 65 % wurden ausgeführt ([SSRN 4964266](https://papers.ssrn.com/ab_id=4964266)).
+  - HLAL hat laut ETFRC eine mittlere Spanne von etwa **0,12 %** ([ETFRC](https://www.etfrc.com/HLAL)), SPUS deutlich weniger (Momentaufnahme etwa 0,02 %).
+  - IBKR bietet die Auftragsarten **MIDPRICE** (Mitte der Spanne) und **Adaptive** (beginnt innerhalb der Spanne, „Patient“ = geduldig) über die Web-Schnittstelle ([IBKR Midprice](https://www.interactivebrokers.com/docs/web-api/order-types/algos/ib/midprice)). Die eigenen Zahlen von IBKR (0,021 % Kosten im August 2026) sind nicht unabhängig geprüft ([IBKR](https://www.interactivebrokers.com/en/trading/smart-routing.php)).
+- **Gewinn und Risiko:** Bei 2 Käufen pro Tag zu 2'000 Dollar etwa 2 bis 4 Dollar pro Tag gespart. Klein, aber sicher.
+- **Bauplan für A&T:**
+  - `js/strategie.js`, `kaufCheckliste()`: den Punkt „Nicht in der ersten Stunde“ für alle Börsen gelten lassen. Neue Hilfsfunktion `minutenSeitBeginn(code)` in `js/welt.js` aus `BOERSEN_ZEIT` und `ortsZeit()` (Ortszeit minus `z[1]`). Für Nicht-US-Börsen reichen 30 Minuten.
+  - `js/depot.js`, `orderBuchen()`: Im Übungs-Depot die halbe Spanne als Kosten abziehen, wenn Yahoo Geld- und Briefkurs (`bid`, `ask`) liefert. So misst das Labor ehrlicher.
+  - Später, Route `/broker/order` im KI-Gehirn: `orderType: "MIDPRICE"` oder `strategy: "Adaptive"` mit `adaptivePriority: "Patient"`, nie Markt-Auftrag. Nur Tages-Aufträge.
+
+### 6. Halal-ETFs nach europäischem Recht, die an der SIX handeln
+
+- **Was:** Ergänzung zur offenen Frage vom 5. Dezember. Neben den Wahed-ETFs in London gibt es Scharia-ETFs **direkt an der Schweizer Börse SIX**:
+
+  | ETF | ISIN | Kosten pro Jahr | Kürzel | Hinweis |
+  | --- | --- | --- | --- | --- |
+  | iShares MSCI World Islamic | IE00B27YCN58 | 0,30 % | SIX: ISWD (USD), wohl `ISWD.SW` | BlackRock streicht am **15. Dezember 2026** eine Handelslinie, welche ist offen |
+  | HSBC MSCI World Islamic Screened | IE000X9FTI22 | 0,30 % | SIX: HIWO | HSBC hat seine Islamic-Reihe an der SIX gelistet |
+  | iShares MSCI USA Islamic | IE00B296QM64 | 0,30 % | London: ISDU (USD) | |
+  | Invesco Dow Jones Islamic Global Developed | IE000UOXRAM8 | 0,40 % | London: IGDA | |
+
+  Quellen: [iShares](https://www.ishares.com/ch/individual/en/products/251394/), [ETF Strategy](https://www.etfstrategy.com/hsbc-rolls-out-islamic-esg-etfs-on-six), [justETF](https://www.justetf.com/en-ch/how-to/invest-islamic.html). Die Yahoo-Kürzel sind **nicht geprüft**.
+- **Neu zu US-ETFs:** Die Schweiz gehört nicht zum EWR. Berichte bis 2024 sagen, dass IBKR Kunden aus der Schweiz US-ETFs wie SPUS wieder kaufen lässt ([The Poor Swiss](https://thepoorswiss.com/swiss-investors-lose-access-us-domiciled-etfs/), [Mustachian-Post-Forum](https://forum.mustachianpost.com/t/i-can-not-invest-in-us-domiciled-etf-anymore-with-ib-please-help/10208/134)). Eine Bestätigung für 2026 fand ich nicht. Der Nutzer kann das im IBKR-Übungskonto mit einem Testkauf von SPUS prüfen.
+- **Warum wichtig:** Ein ETF an der SIX wird in Franken oder Dollar ohne Auslandsbörse gehandelt. Bei IBKR U.K. fällt keine Stempelsteuer an. Ein Vergleich der Indizes: MSCI World Islamic 2025 +17,9 % gegen MSCI World +21,1 %, im Krisenjahr 2022 aber −13,7 % gegen −19,5 % (Faktenblätter von MSCI). Halal kostet in Tech-Jahren also Rendite, schützt in Krisen.
+- **Bauplan für A&T:** `js/labor.js`, `HALAL_ETF_UNIVERSUM`: `{ symbol: "ISWD.SW", name: "iShares MSCI World Islamic (SIX)", bereich: "Welt (UCITS, SIX)" }` und `{ symbol: "HIWO.SW", name: "HSBC MSCI World Islamic Screened (SIX)", bereich: "Welt (UCITS, SIX)" }`. Nach dem 15. Dezember prüfen, ob die Linie noch Kurse liefert. `etfUniversumAufnehmen()` meldet fehlende Kurse schon heute. Wichtig: Die Boykott-Prüfung von A&T gilt für Einzelaktien. Ein Welt-ETF enthält auch Firmen, die auf der Boykott-Liste stehen können. Nur die Wahed-ETFs prüfen zusätzlich Menschenrechte. Das muss der Nutzer selbst abwägen.
+
+### 7. Gewinn-Saisonalität bei Quartalszahlen (nur im Labor)
+
+- **Was:** Manche Firmen haben jedes Jahr im gleichen Quartal ihre besten Zahlen (z. B. Spielwaren im vierten Quartal). Vor den Zahlen ihres „starken“ Quartals steigen diese Aktien im Schnitt mehr. Ähnlich: Aktien, die an früheren Zahlen-Tagen stark stiegen, tun das oft wieder.
+- **Belege:** Oberstes Fünftel der Saisonalität 0,65 % pro Monat Mehrertrag, auch die Kauf-Seite allein ist positiv. Der Effekt liegt vor allem um den Tag der Zahlen ([Chang, Hartzmark, Solomon & Soltes, Review of Financial Studies 2017](https://corpgov.law.harvard.edu/2016/09/22/being-surprised-by-the-unsurprising-earnings-seasonality-and-stock-returns), [Chicago Booth](https://www.chicagobooth.edu/review/cbr-briefing-41)). Frühere Zahlen-Tage: 0,40 % im untersten bis 0,79 % im obersten Fünftel ([Wharton-Entwurf](https://faculty.wharton.upenn.edu/wp-content/uploads/2012/04/Draft20111215p_edited.pdf)). Keine Prüfung nach Kosten und ausserhalb der USA gefunden.
+- **Automatisierung:** voll. Yahoo liefert aber nur 4 bis 8 Quartale. Für 20 Quartale braucht es die kostenlose SEC-Schnittstelle (`https://data.sec.gov/api/xbrl/companyfacts/CIK##########.json`, nur US-Firmen).
+- **Bauplan für A&T:** Ergänzt Platz 8. `js/labor.js`, neue Funktion `zahlenTagRendite(symbol)`: aus Tageskursen und `earnings_dates` (Route `/abo/ereignisse`, Nummer 3) die mittlere Rendite der letzten 4 bis 8 Zahlen-Tage. Bei mehreren Kandidaten mit Zahlen in der nächsten Woche den mit der höheren Rendite vorziehen. Labor-Gruppe „Zahlen-Tag-Geschichte hoch / tief“.
+
+### Geprüft und für die Börse verworfen (diese Nacht)
+
+- **KI-Stimmung aus Schlagzeilen** (ChatGPT liest Nachrichten und sagt den nächsten Tag voraus): Gewinner minus Verlierer etwa 0,34 bis 0,38 % pro Tag vor Kosten, aber die **Kauf-Seite allein nur etwa 0,09 % pro Tag**. Drei Viertel des Gewinns kommen aus Leerverkäufen. Bei 0,25 % Kosten pro Trade bleibt wenig, und der Effekt sinkt, je mehr Anleger KI nutzen ([Lopez-Lira & Tang, arXiv](https://arxiv.org/html/2304.07619v6), [Kirtac & Germano 2024](https://arxiv.org/html/2412.19245v1)). Yahoo liefert keine alten Schlagzeilen für einen Rückblick-Test. **Höchstens als Bremse:** kein Kauf bei klar schlechter Nachricht über Nacht. Das tut die KI über `nachrichtenText()` schon.
+- **SEC-Meldungen (8-K) und „Lazy Prices“** (Firmen, die ihren Jahresbericht kaum ändern): Gewinn vor allem auf der Leerverkaufs-Seite oder über Monate, Daten nicht bei Yahoo ([Cohen, Malloy & Nguyen 2020](https://www.nber.org/papers/w25084)).
+- **Technologie- und Analysten-Verbindungen zwischen Firmen:** stark in Studien, aber Daten (Patente, Analysten-Abdeckung) nicht verfügbar ([Ali & Hirshleifer 2020](https://www.nber.org/papers/w25201)).
+- **Aufnahme in den S&P 500:** Der Effekt sank von 7,4 % in den 1990er-Jahren auf 0,8 % (2010 bis 2020, nicht signifikant) ([Greenwood & Sammon, Journal of Finance 2025](https://www.nber.org/papers/w30748)). Neu aufgenommene Russell-Aktien drehen nach der Umstellung im Juni um etwa 2 % zurück ([Dimensional](https://www.dimensional.com/us-en/insights/even-migrating-stocks-face-index-reconstitution-costs)). Höchstens: keine frischen Russell-Aufnahmen Ende Juni und im Juli kaufen.
+- **Abspaltungen (Spin-offs):** wirken über 1 bis 3 Jahre und waren in späteren Tests „wackelig“ ([McConnell et al. 2001](https://business.purdue.edu/faculty/mcconnell/publications/spinoffs-ex-ante-2001-vol74.pdf)).
+- **Kurslücken (Gaps) als eigene Strategie:** überschneidet sich mit dem Über-Nacht-Effekt und der Tages-Umkehr. Übrig bleibt nur: nach einer grossen Lücke nach oben nicht zur Eröffnung kaufen.
+- **Gleiche Halbstunde wie an den Vortagen** (Heston, Korajczyk & Sadka 2010): zu klein für Kleinanleger, höchstens für den Zeitpunkt von Aufträgen.
+- **Zum Labor notiert, aber nicht priorisiert:** IBS-Regel bei ETFs (Kauf, wenn der Schluss im untersten Fünftel der Tagesspanne liegt; seit 2015 deutlich schwächer, [Kinlay](https://jonathankinlay.com/?p=2199)), Woche des Options-Verfalls (Kalender-Effekt, keine Optionen nötig, [Stivers & Sun 2013](https://ideas.repec.org/a/eee/jbfina/v37y2013i11p4226-4240.html)), Tage mit wichtigen US-Wirtschaftsdaten ([Savor & Wilson 2013](https://ideas.repec.org/a/cup/jfinqa/v48y2013i02p343-375_00.html)).
+
+### Konkurrenz und Belege zu Bots: was neu ist
+
+1. **Rückblick-Tests sagen fast nichts über die Zukunft.** Bei 888 Algorithmen auf Quantopian erklärte die Sharpe-Kennzahl (Gewinn im Verhältnis zur Schwankung) im Rückblick nur **1 bis 2 %** der späteren echten Ergebnisse. Je mehr getestet wurde, desto grösser die Lücke. Gut vorhersagbar waren dagegen Schwankung und grösster Einbruch ([Quantpedia](https://quantpedia.com/quantopians-academic-paper-about-in-vs-out-of-sample-performance-of-trading-alg/)). **Für A&T:** Der geplante Rückblick-Test soll vor allem **Risiko** (Einbruch, Schwankung) zeigen, nicht ein Gewinn-Versprechen. Wenige Regeln, wenig Herumprobieren.
+2. **KI-Händler im Wettbewerb:** Im „Alpha Arena“-Turnier mit US-Aktien gewann ein Modell +12 %, laut einem nicht geprüften Bericht lagen aber nur 6 von 32 Teilnehmern im Plus ([Forklog](https://forklog.com/en/ai-model-grok-4-2-triumphs-in-trading-tournament/)). Fachleute sagen, kein KI-Bot habe bisher einen dauerhaften Vorteil gezeigt ([ThinkAdvisor, Mai 2026](https://www.thinkadvisor.com/2026/05/06/why-ai-bots-arent-ready-to-replace-your-fund-manager/)).
+3. **Tageshändler verlieren fast immer:** In Taiwan erzielten weniger als 1 % verlässlich Gewinn nach Kosten (Barber, Lee, Liu & Odean 2014), in Brasilien verloren 97 % derer, die über 300 Tage handelten (Chague et al.). Die aktivsten Haushalte in den USA verdienten 11,4 % pro Jahr gegen 17,9 % des Marktes (Barber & Odean 2000). Das spricht zusammen mit der Steuer (Nummer 1) für **weniger** Handel.
+4. **eToro, drittes Quartal 2026:** Nutzer können eigene KI-Agenten (Claude, ChatGPT, Grok) anschliessen. Die Zahl der Schnittstellen-Nutzer stieg um 250 % in einem Quartal. **Zahlen zum Ergebnis der Agent Portfolios gibt es keine** ([Finviz](https://finviz.com/news/419848/etoro-reports-third-quarter-2026-results)).
+5. **Musaffa** bietet inzwischen auch Optionen an, **Pionex** handelt 280 „tokenisierte“ Aktien über Krypto-Stablecoins ohne Aktionärsrechte. Beides ist für A&T ausgeschlossen. **Trade Republic** ist weiterhin nicht in der Schweiz. Bei True Wealth, finpension, VIAC und Selma gibt es keine Scharia-Produkte, nur Nachhaltigkeit. PostFinance hat seinen Anteil an Yuh an Swissquote verkauft.
+6. **IBKR für Einzelpersonen:** OAuth 2.0 (automatische Anmeldung) ist ausdrücklich **nicht** für Einzelkonten ([IBKR](https://www.interactivebrokers.com/docs/web-api/authentication/oauth-2/register)). Laut der Gemeinschaft hinter dem Python-Paket ibind haben sich aber viele Einzelpersonen für **OAuth 1.0a** registriert ([ibind-Wiki](https://github.com/Voyz/ibind/wiki/OAuth-1.0a)). Das könnte die tägliche Handanmeldung ersparen. Nicht offiziell, beim IBKR-Support nachfragen. Eine eigene Schweizer IBKR-Firma für Kundenkonten gibt es weiterhin nicht, Konten laufen über IBKR U.K.
+
+---
+
+### Ausserhalb der Börse
+
+#### 8. Defekte Jura-Kaffeemaschinen kaufen, instand stellen, verkaufen
+
+- **Was:** Defekte Kaffeevollautomaten von Jura (Schweizer Marke, sehr gefragt) auf Ricardo und Tutti günstig kaufen, mit Dichtungen und Brüheinheit instand stellen, entkalken und mit eigener Garantie verkaufen.
+- **Warum halal:** Zuerst kaufen und besitzen, echte Arbeit, die den Wert schafft. Im Inserat offen schreiben: „Defekt gekauft, von mir revidiert, 6 Monate Garantie von mir“. Jura und De'Longhi fand ich auf keiner Boykott-Liste ([BDS](https://www.bdsmovement.net/whattoboycott)).
+- **Belege (Angebotspreise, keine Verkaufspreise):**
+  - Einkauf auf Ricardo: defekte Impressa Z8 bei CHF 27, Z5 und E75 je CHF 30 ([Ricardo Jura](https://www.ricardo.ch/de/b/jura/)).
+  - Teile: Dichtungs-Set mit Ablassventil etwa 12 Euro, revidierte Brüheinheit etwa 50 Euro ([eBay](https://www.ebay.de/itm/176921535580), [eBay](https://www.ebay.de/itm/154938507274)). Anleitungen gibt es bei iFixit.
+  - Verkauf: revidierte S8 mit 6 Monaten Garantie CHF 550 auf Tutti ([tutti](https://www.tutti.ch/de/vi/jura-s808-ab-service-6-monate-garantie/80887876)), ENA 7 CHF 200, E600 CHF 340. Fust verkauft offizielle Occasionen der W-Reihe ab CHF 1'130 ([Fust](https://www.fust.ch/kuechengeraete/jura-kaffeewelt/jura-kaffeevollautomaten-professional/jura-occasion-w4-dark-inox-sa-/p/IP551124OCC)).
+- **Gewinn und Risiko:** Grobe eigene Schätzung CHF 150 bis 350 brutto pro Maschine bei 3 bis 6 Stunden Arbeit. 4 bis 8 Maschinen im Monat ergäben etwa CHF 600 bis 2'000. Risiko: Elektronik-Schäden, die sich nicht lohnen (Platine), Garantiefälle. Kapital CHF 500 bis 1'500. Geld kommt in 1 bis 4 Wochen. Wer gewerblich verkauft, haftet mindestens 1 Jahr für Mängel (siehe 2. Dezember).
+- **Automatisierung:** Suche mit gespeicherten Ricardo- und Tutti-Suchen (E-Mail-Alarm), Rechnen voll. Reparatur, Fotos und Versand sind Handarbeit. **Das ist kein passives Geschäft.**
+- **Bauplan für A&T:** In `js/occasion.js` eine Tabelle `JURA_MODELLE` (Modell, typischer Verkaufspreis revidiert, typische Teile und Kosten), die der Nutzer aus eigenen Verkäufen nachführt. Funktion `reparaturRechner(modell, angebot, teile)`: Höchstgebot = Verkaufspreis − Ricardo-Provision (Haushalt, aus `RICARDO_PROVISION`, 5. Dezember) − Teile − Versand − gewünschter Stundenlohn × Stunden. Dazu die Prüfliste „Vor dem Kauf fragen: Fehlermeldung? Pumpe läuft? Mahlwerk dreht?“.
+
+#### 9. Alte Schweizer Qualitätsware für Käufer im Ausland
+
+- **Was:** Gebrauchte Schweizer Qualitätsgeräte, die im Ausland gesucht sind, in der Schweiz günstig kaufen (Brockenhaus, Ricardo, Haushaltsauflösungen), prüfen oder warten und auf eBay oder Reverb international verkaufen. Beispiele: Revox-Tonbandgeräte, Bernina-Nähmaschinen, ausgemusterte Schweizer Armee-Rucksäcke, alte SBB- und Tourismus-Plakate.
+- **Warum halal:** Kaufen, besitzen, ehrlich beschreiben. Revox-Geräte sind Tonbandgeräte, keine Musikinstrumente. Ob Bernina und Revox auf einer Boykott-Liste stehen, ist **nicht geprüft** (vor dem Start prüfen).
+- **Belege (verkaufte Stücke 2025):** gewartete Revox B77 MKII 1'049 Euro, A77 355 bis 475 Euro ([eBay](https://www.ebay.de/itm/127420567926), [Reverb](https://reverb.com/item/98857801-revox-b77-tape-deck-2-track-vari-speed-3-75-7-5-ips-pro-tested-100-functional)). Bernina 930 Record 202 Euro bis etwa 830 Dollar ([eBay](https://www.ebay.de/itm/205736692531)). „Salz-und-Pfeffer“-Rucksäcke 88 bis 116 Dollar ([eBay](https://www.ebay.com/itm/226449274470)). Schweizer Einkaufspreise und Margen fand ich **nicht**.
+- **Wichtige Warnung:** „Swiss Army“ ist eine geschützte Marke der armasuisse. Ein Laden in Thun musste die Bezeichnung entfernen, eine Strafe von CHF 5'000 drohte ([Blick](https://www.blick.ch/wirtschaft/wirbel-um-thuner-armee-shop-diese-produkte-duerfen-nicht-swiss-army-heissen-id15220184.html), [armasuisse](https://www.ar.admin.ch/en/brand-protection)). Neutral schreiben, z. B. „ehemaliges Material der Schweizer Armee“, und rechtlich prüfen lassen. Der Armee-Shop von RUAG (ArmyLiqShop) wollte laut RUAG Ende 2025 schliessen ([RUAG](https://ruag.ch/en/news/16-07-24/army-liq-shop-will-no-longer-be-operated)), ob er 2026 noch läuft, ist offen.
+- **Gewinn und Risiko:** grob CHF 50 bis 500 pro Stück (eigene Schätzung). Käufer in der EU zahlen Einfuhr-Mehrwertsteuer und seit Juli 2026 3 Euro Zoll pro Warenart (5. Dezember). Schwere Geräte (Revox, Nähmaschinen) sind teuer im Versand und gehen leicht kaputt.
+- **Automatisierung:** Suche über gespeicherte Suchen, Preis-Vergleich über die eBay Browse API (5'000 Abfragen pro Tag, [eBay](https://developer.ebay.com/develop/get-started/api-call-limits)), Inserate auf Reverb über die API. Kaufen, Prüfen, Verpacken ist Handarbeit.
+- **Bauplan für A&T:** In `js/occasion.js` eine Funktion `auslandPreis(suchwort)`: holt über das KI-Gehirn laufende eBay-Angebote in Deutschland, Frankreich und den USA und rechnet mit dem `ausstiegsRechner` Versand, Gebühren und den EU-Zoll ein. Eine Liste `SCHWEIZER_KLASSIKER` mit Suchwörtern (Revox B77, Revox A77, Bernina 930, SBB-Plakat), die der Nutzer erweitert.
+
+#### 10. Konkurs- und Firmen-Auktionen, nur für kleine Markenware
+
+- **Was:** Bei Online-Versteigerungen von Konkursen und Firmen-Auflösungen kleine, gut versendbare Markenware kaufen (Gastro-Geräte, Messwerkzeug, Büro-Technik) und einzeln auf Ricardo verkaufen.
+- **Warum halal:** Kauf mit klarer Beschreibung und Besichtigung. Keine gemischten Posten ohne Inhaltsliste (Gharar, siehe 2. Dezember).
+- **Belege:** Beispiel Accell Suisse AG (Alpnach), 317 Lose, Zuschlag am 16. November 2026: Käufer zahlen **8 % Aufgeld plus 8,1 % Mehrwertsteuer**, Abholung vor Ort ([Bericht](https://pedelec-elektro-fahrrad.de/?p=671603)). Troostwijk verkauft „wie besehen“, wer nicht abholt, zahlt 25 % Strafe ([Troostwijk](https://service.troostwijkauctions.com/hc/en-us/articles/12095181500316-What-happens-if-I-do-not-pay-and-or-collect-my-lot-s-in-an-auction)). Bei Surplex (jetzt mit Karner & Dechow) ist das Aufgeld je Los verschieden ([Surplex](https://help.surplex.com/hc/en-gb/articles/32290390771857-What-costs-do-I-need-to-take-into-account)). Typisch sind laut BAZG 10 bis 20 % Aufgeld ([BAZG](https://www.bazg.admin.ch/dam/de/sd-web/V-gKIrkqkyXH/52_04_einfuhr_einesimauslandersteigertenoderzumverkaufaneinerauk.pdf)). Bei Losen aus der EU kommen Einfuhr-Mehrwertsteuer und Transport dazu.
+- **Gewinn und Risiko:** Faustregel (eigene Rechnung): Zuschlag höchstens 50 % des realistischen Ricardo-Verkaufspreises. Bewertungen auf Trustpilot berichten von fehlenden Teilen und unbrauchbaren Maschinen. Nur Schweizer Auktionen in Abholdistanz.
+- **Automatisierung:** Stichwort-Alarme der Auktions-Seiten, Bieten von Hand.
+- **Bauplan für A&T:** `js/occasion.js`, `ausstiegsRechner()` um die Felder `aufgeld` (Prozent) und `mwstAufAufgeld` erweitern, damit das Höchstgebot das Aufgeld richtig abzieht: Höchstgebot = (Ziel-Einkaufspreis) ÷ (1 + Aufgeld) ÷ 1,081.
+
+#### Kleine Ergänzung: Retro-Spiele und alte Computer nur als Preis-Prüfung
+
+PriceCharting bietet eine bezahlte Schnittstelle mit Preisen verkaufter Stücke (laut Suchergebnis etwa 6 bis 99 Dollar pro Monat, [PriceCharting](https://www.pricecharting.com/price-guide)). Die Preise für häufige NES- und PS1-Spiele sinken inflationsbereinigt seit Ende 2021 ([wackoid](https://wackoid.com/game/the-retro-gaming-bubble-has-popped-heres-the-data/)), nur seltene Titel steigen. Verkaufte Amiga 1200 brachten etwa 900 Dollar. Für A&T höchstens als Preis-Prüfung bei Brockenhaus-Funden, kein eigenes Geschäft. Xbox- und Microsoft-Titel meiden (BDS nennt Microsoft und Xbox als vorrangiges Ziel, [BDS](https://bdsmovement.net/news/boycott-microsofts-xbox)).
+
+#### Geprüft und verworfen (ausserhalb der Börse, diese Nacht)
+
+| Möglichkeit | Warum nicht |
+| --- | --- |
+| Gebrauchte Software-Lizenzen | In der Schweiz erlaubt für gekaufte Dauer-Lizenzen (Art. 12 Abs. 2 URG), aber Abos wie Microsoft 365 nicht, Microsoft verlangt Zustimmung bei Volumen-Lizenzen. Der Markt ist fast nur Microsoft, und BDS nennt Microsoft als vorrangiges Ziel ([itreseller](https://www.itreseller.ch/Artikel/103081/Gebrauchtlizenzen_Vielversprechend_aber_endlich.html), [BDS](https://bdsmovement.net/news/boycott-microsofts-xbox)). |
+| Laptop-Posten aus Leasing-Rückläufern | Mindestmengen ab etwa 2'000 Euro oder 50 gleiche Geräte (Foxway), Revendo B2B ab 10 Geräten ([Foxway](https://resellers.foxway.com/used-computers-and-laptops), [Revendo](https://revendo.ch/en/pages/corporate-clients)). Die Grosshändler verkaufen selbst auf Galaxus. HP ist Boykott-Ziel, Windows ist Microsoft. Marge klein. |
+| Bücher-Arbitrage | Kein Schweizer Online-Ankauf gefunden. AbeBooks und ZVAB gehören Amazon (Boykott). Versand und Zoll nach Deutschland fressen die kleine Marge. |
+| Werbe-Arbitrage (AdSense, Besucher einkaufen und Werbung zeigen) | Google bestraft gekaufte Besucher aus unzulässigen Quellen ([Google](https://support.google.com/adsense/answer/16262554)). Kein Besitz einer Ware, Werbung für Zinsprodukte, Glücksspiel oder Alkohol nicht ausschliessbar. |
+| Preisfehler ausnützen | Digitec und Galaxus stornieren offensichtliche Preisfehler, auch nach der Lieferung, und lehnen „nicht haushaltsübliche Mengen“ ab ([preispirat](https://www.preispirat.ch/preisfehler-belkin-soundform-immerse-in-ear-kopfhoerer-bei-digitec-und-galaxus/), [Galaxus-AGB](https://www.galaxus.at/wiki/6031)). Rechtlich ist ein Irrtum anfechtbar (Art. 24 OR). Einen erkannten Fehler des Verkäufers auszunützen, ist ethisch zweifelhaft. |
+| Eigene Marke aus China (Private Label) | Möglich, aber ein Firmenaufbau, kein automatischer Handel: Produktsicherheit als Importeur (PrSG), für die EU ein Importeur mit EU-Adresse (GPSR), CHF 3'000 bis 10'000 Kapital, erste Verkäufe nach 3 bis 6 Monaten ([SECO](https://www.seco.admin.ch/de/online-handel)). |
+| Modelleisenbahnen und Victorinox-Sondermodelle | Nische mit viel Fachwissen. Händler zahlen oft nur einen Bruchteil, viele Sets gehen auf Ricardo für wenige Franken weg. Die neuen Sondermodelle haben zu hohe Auflagen (15'000 Stück 2026, [Victorinox](https://www.victorinox.com/de-CH/Winter-Magic-Limited-Edition-2026/press/press-sak-winter-magic-2026/)). Höchstens Damast-Modelle älterer Jahre. |
+
+**Automatisierung allgemein (bestätigt):** eBay verbietet seit 20. Februar 2026 Kauf-Agenten und KI-Bots, die ohne menschliche Prüfung bestellen ([The Register](https://www.theregister.com/2026/01/22/ebay_updates_legalese_to_ban/)). Für Tutti gibt es keine offizielle Schnittstelle, nur gespeicherte Suchen. Fremde Scraper sind nicht erlaubt. Die sichere Form bleibt: Alarme und Preis-Rechnung automatisch, **Kaufen immer durch den Menschen**.
+
+### Für die nächste Nacht offen
+
+- Netzwerk-Freigabe nötig für estv.admin.ch, bger.ch, interactivebrokers.com, arxiv.org, nber.org, justetf.com und six-group.com. Ohne Freigabe bleiben alle Zahlen aus zweiter Hand.
+- Kreisschreiben 36 im Original lesen: 6 Monate oder 1 Jahr Haltedauer? Wie rechnet man den Umsatz bei einem Depot, das im Jahr aufgebaut wird? Gibt es Urteile zu automatischem Handel?
+- Prüfen, welche Handelslinie von ISWD am 15. Dezember gestrichen wird, und die Yahoo-Kürzel `ISWD.SW` und `HIWO.SW`.
+- Eine Zahl nur für die Kauf-Seite bei „Kurssprung mit Grund“ suchen (Nachprüfungen von Savor 2012 und Jiang, Li & Wang 2021).
+- Ausserhalb: Schweizer Preise für Jura-Service, Boykott-Prüfung von Bernina und Revox, ob ArmyLiqShop 2026 noch verkauft, Galaxus-Bedingungen für Verkäufer.
 
 ---
 
