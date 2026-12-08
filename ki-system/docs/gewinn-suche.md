@@ -6,26 +6,226 @@ Jede Nacht sucht die KI neue Wege, mit vollautomatischem An- und Verkauf halal G
 
 ---
 
-## Laufende Top-10 (Stand: 7. Dezember 2026)
+## Laufende Top-10 (Stand: 8. Dezember 2026)
 
-Sortiert nach erwartetem Gewinn pro Zeit, für A&T mit eigenem Geld, ohne Hebel. **Neu diese Nacht:** Bargeld, das im Depot nur herumliegt, kann in einem Sukuk-ETF (Fonds mit islamischen Zertifikaten statt verzinsten Anleihen) etwa 3 bis 4 % im Jahr bringen. Das ist der sicherste neue Baustein und steht darum auf Platz 3. Dafür fällt das „Glatte Momentum“ aus der Liste.
+Sortiert nach erwartetem Gewinn pro Zeit, für A&T mit eigenem Geld, ohne Hebel. **Neu diese Nacht:** Die Quartalszahlen-Regel (Platz 9) bekommt einen besser belegten Zusatz: den **Ton des Telefongesprächs zu den Quartalszahlen**, von der KI bewertet. Auf Platz 10 kommen **Siebträger-Espressomaschinen** dazu. Wichtig für alles ausserhalb der Börse: In Basel braucht gewerbsmässiger Handel mit Gebrauchtem eine **Anmeldung als Trödelgewerbe** (siehe Nacht vom 8. Dezember).
 
 | Platz | Möglichkeit | Bereich | Seit | Automatisierung | Braucht vom Nutzer |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Steuer-Schutz im Echthandel: Umschlag und Haltedauer messen und begrenzen (sonst drohen Einkommenssteuer und AHV auf alle Gewinne) | Börse | 6.12.2026 | voll (Messen und Bremsen) | Entscheid zum Steuer-Modus, Steuervorbescheid bei der Steuerverwaltung Basel-Stadt |
-| 2 | Kosten senken: günstiger Broker, Dollar auf Vorrat, weniger Umschlag, Limit-Aufträge und keine Käufe in der ersten halben Stunde an allen Börsen | Börse | 5.12. / 6.12.2026 | voll (nach der Konto-Eröffnung) | Konto bei einem günstigen Auslands-Broker (z. B. IBKR) |
-| 3 | **Sukuk-Parkplatz: ungenutztes Bargeld ab 30 Tagen in einen Sukuk-ETF legen** | Börse | 7.12.2026 | voll | Scharia-Entscheid zu Sukuk (Gelehrter), im Echthandel ein Broker, der den ETF handelt |
+| 2 | Kosten senken: günstiger Broker (IBKR statt Saxo, **neu belegt**), Dollar auf Vorrat, weniger Umschlag, Limit-Aufträge, keine Käufe in der ersten halben Stunde, **neu: keine Käufe kleiner Halal-ETFs bei grosser Spanne** | Börse | 5.12. / 6.12. / 8.12.2026 | voll (nach der Konto-Eröffnung) | Konto bei einem günstigen Auslands-Broker (z. B. IBKR) |
+| 3 | Sukuk-Parkplatz: ungenutztes Bargeld ab 30 Tagen in einen Sukuk-ETF legen (**neu: HSBC-ETF mit benannter Scharia-Prüfung bevorzugen**) | Börse | 7.12.2026 | voll | Scharia-Entscheid zu Sukuk (Gelehrter), im Echthandel ein Broker, der den ETF handelt |
 | 4 | Kaufzeit korrigieren: keine Käufe in der ersten und letzten Stunde (seit A&T 5.30 und 5.31 für die USA umgesetzt), dazu „Tagesend-Umkehr“ testen (noch offen) | Börse | 2.12.2026 | voll | nichts (nur Übungs-Depot) |
 | 5 | Kurzfrist-Umkehr: liquide Verlierer der Woche kaufen, 5 Tage halten | Börse | 2.12.2026 | voll | nichts |
 | 6 | Kurzfrist-Momentum nur bei viel gehandelten Aktien | Börse | 5.12.2026 | voll | nichts |
 | 7 | Kurssprung mit Grund: nach einem grossen Sprung mit Nachricht kaufen, ohne Nachricht nie | Börse | 6.12.2026 | voll (neue Datenquelle) | nichts |
-| 8 | Lotterie- und Rummel-Aktien meiden: kein Kauf nach extremem Tagessprung (MAX-Filter) oder nach Ansturm der Kleinanleger | Börse | 4.12. / 6.12.2026 | voll | nichts |
-| 9 | Quartalszahlen und Analysten-Schätzungen als Signal und Bremse, dazu Gewinn-Saisonalität | Börse | 2.12. / 3.12. / 6.12.2026 | voll (neue Datenquelle) | nichts |
-| 10 | Gebrauchtes mit festem Ankaufspreis als Untergrenze (Handys, Objektive), defekte Jura-Kaffeemaschinen instand stellen, **neu: gebrauchte Thermomix (TM5, TM6) vor der Preiserhöhung im Januar 2027** | ausserhalb | 2.12. / 6.12. / 7.12.2026 | Suche und Rechnung voll, Rest Handarbeit | Kapital CHF 1'000–10'000, Zeit |
+| 8 | Lotterie- und Rummel-Aktien meiden: kein Kauf nach extremem Tagessprung (MAX-Filter) oder nach Ansturm der Kleinanleger, **neu: auch nicht kurz vor dem Ende der Sperrfrist nach einem Börsengang** | Börse | 4.12. / 6.12. / 8.12.2026 | voll | nichts |
+| 9 | Quartalszahlen und Analysten-Schätzungen als Signal und Bremse, dazu Gewinn-Saisonalität, **neu: Ton des Gesprächs zu den Quartalszahlen (PEAD.txt) mit der KI bewerten** | Börse | 2.12. / 3.12. / 6.12. / 8.12.2026 | voll (neue Datenquelle) | nichts (eventuell ein Abo für Gesprächs-Abschriften) |
+| 10 | Gebrauchtes mit festem Ankaufspreis als Untergrenze (Handys, Objektive), defekte Jura-Kaffeemaschinen instand stellen, gebrauchte Thermomix, **neu: Siebträger-Espressomaschinen und Mühlen** | ausserhalb | 2.12. / 6.12. / 7.12. / 8.12.2026 | Suche und Rechnung voll, Rest Handarbeit | Kapital CHF 1'000–10'000, Zeit, Anmeldung als Trödelgewerbe |
 
-Aus der Top-10 gefallen (bleiben gültig): Glattes Momentum („Frosch im Topf“), Monatsende und Markt-Ampel, kleine Online-Firma kaufen, Branchen-Momentum über Monate und Steuerung nach Schwankung, Rauschband-Ausbruch bei Halal-ETFs, Halal-Momentum in Malaysia und am Golf, Print-on-Demand mit Gelato, eigene digitale Produkte, Schallplatten und LEGO-Sets. Knapp ausserhalb: **13F-Konsens der langfristigen Hedgefonds (nur Labor)**, **Rennvelo-Gruppen und Laufräder**, **HiFi-Kopfhörer**, alte Schweizer Qualitätsware für Käufer im Ausland, Konkurs-Auktionen für kleine Markenware, Arbeitsspeicher (RAM) und PC-Teile, Reverb, Bruttogewinn-Filter, Dividenden-Monat, Rest-Momentum, LEGO-Teile, Insider-Käufe.
+Aus der Top-10 gefallen (bleiben gültig): Glattes Momentum („Frosch im Topf“), Monatsende und Markt-Ampel, kleine Online-Firma kaufen, Branchen-Momentum über Monate und Steuerung nach Schwankung, Rauschband-Ausbruch bei Halal-ETFs, Halal-Momentum in Malaysia und am Golf, Print-on-Demand mit Gelato, eigene digitale Produkte, Schallplatten und LEGO-Sets. Knapp ausserhalb: **Neuaufnahmen in die Scharia-Liste von Malaysia (nur Labor)**, **Ölpreis-Verzögerung (nur Labor)**, **Labor-Messgeräte**, **Thule-Velo-Anhänger**, 13F-Konsens der langfristigen Hedgefonds (nur Labor), Rennvelo-Gruppen und Laufräder, HiFi-Kopfhörer, alte Schweizer Qualitätsware für Käufer im Ausland, Konkurs-Auktionen für kleine Markenware, Arbeitsspeicher (RAM) und PC-Teile, Reverb, Bruttogewinn-Filter, Dividenden-Monat, Rest-Momentum, LEGO-Teile, Insider-Käufe.
 
-**Nicht empfohlen oder nicht erlaubt** (Details in den Nächten unten): Tickets mit Aufpreis, Geschenkkarten mit Rabatt, Booster-Packungen bei Sammelkarten, Restposten-Paletten ohne Inhaltsliste, klassisches Dropshipping ohne Offenlegung, Kauf-Bots auf eBay und Ricardo, Amazon-Arbitrage, Gold- oder Silber-„Arbitrage“, Swissmint-Münzen, Turnschuhe, Uhren, Auto-Import, E-Bike-Handel, KI-Aktien-Noten als alleiniges Signal, Copy-Trading, Eröffnungs-Ausbruch, Saison-Arbitrage mit Ski und Velos, Grading von Sammelkarten, gebrauchte Kindersitze, Kalendermonat-Saisonalität, KI-Stimmung aus Schlagzeilen als Haupt-Signal, Aufnahme in den S&P 500, Abspaltungen (Spin-offs), gebrauchte Software-Lizenzen, Laptop-Posten aus Leasing-Rückläufern, Bücher-Arbitrage, Werbe-Arbitrage (AdSense), Preisfehler ausnützen, **Politiker-Käufe kopieren, „Sell in May“ mit Wechsel in Sukuk, ADR gegen Heimatbörse, Montags-Effekt, Briefmarken und Münz-Sammlungen, Druckerpatronen, 3D-Drucker als Handelsware, Stock-Fotos, Plugin-Lizenzen, DJI-Drohnen, Verkaufsautomaten, Scraper für Tutti und Ricardo**.
+**Nicht empfohlen oder nicht erlaubt** (Details in den Nächten unten): Tickets mit Aufpreis, Geschenkkarten mit Rabatt, Booster-Packungen bei Sammelkarten, Restposten-Paletten ohne Inhaltsliste, klassisches Dropshipping ohne Offenlegung, Kauf-Bots auf eBay und Ricardo, Amazon-Arbitrage, Gold- oder Silber-„Arbitrage“, Swissmint-Münzen, Turnschuhe, Uhren, Auto-Import, E-Bike-Handel, KI-Aktien-Noten als alleiniges Signal, Copy-Trading, Eröffnungs-Ausbruch, Saison-Arbitrage mit Ski und Velos, Grading von Sammelkarten, gebrauchte Kindersitze, Kalendermonat-Saisonalität, KI-Stimmung aus Schlagzeilen als Haupt-Signal, Aufnahme in den S&P 500, Abspaltungen (Spin-offs), gebrauchte Software-Lizenzen, Laptop-Posten aus Leasing-Rückläufern, Bücher-Arbitrage, Werbe-Arbitrage (AdSense), Preisfehler ausnützen, Politiker-Käufe kopieren, „Sell in May“ mit Wechsel in Sukuk, ADR gegen Heimatbörse, Montags-Effekt, Briefmarken und Münz-Sammlungen, Druckerpatronen, 3D-Drucker als Handelsware, Stock-Fotos, Plugin-Lizenzen, DJI-Drohnen, Verkaufsautomaten, Scraper für Tutti und Ricardo, **Analysten-Hochstufungen als Kauf-Signal, Freitags-Quartalszahlen, Nordwärts-Geldflüsse nach China, 52-Wochen-Tief, ETF-Preis gegen Inhaltswert als Strategie, Aktienrückkäufe in den USA, Industrie-Steuerungen (SPS), woom-Kindervelos, Stokke-Stühle, Garmin-Uhren, Nintendo Switch 2, Tonies, Ramadan-Waren als Geschäft**.
+
+---
+
+## Nacht vom 8. Dezember 2026 (siebte Suche)
+
+Rund 145 Suchen in drei getrennten Durchgängen. Der erste Durchgang galt neuen Börsen-Strategien (Journal of Finance, JFE, JFQA, Financial Analysts Journal, Journal of Business Ethics, arXiv, SSRN, Fed, CXO, Quantpedia). Der zweite galt der Konkurrenz und den offenen Fragen von gestern (Sarwa, Hejaz, Kestrl, eToro, Musaffa, Composer, Public, Robinhood, QuantConnect, Alpaca, IBKR, Saxo, ESTV, AAOIFI). Der dritte galt neuen Nischen ausserhalb der Börse (Ricardo, Tutti, Digitec, eBay, Velocorner, BLV, BAZG, Basel-Stadt).
+
+**Wichtig zu den Quellen:** Auch diese Nacht liess das Netzwerk **keine Seite** zum Öffnen zu (unter anderem finance.yahoo.com, sec.gov, arxiv.org, interactivebrokers.com, home.saxo). Alle Zahlen stammen aus den Zusammenfassungen der Suchergebnisse. Vor dem Bauen sind sie im Original nachzuprüfen. Bei Ricardo, Tutti und eBay steht bei jedem Preis, ob es ein **Angebot** ist oder ein **verkauftes** Stück.
+
+**App-Code:** Seit dem 6. Dezember unverändert (A&T 5.31). Diese Nacht wurde kein App-Code geändert.
+
+### Wichtigste Erkenntnis zuerst
+
+**Ausserhalb der Börse gibt es eine Pflicht, die in den bisherigen Nächten fehlte.** Wer in Basel-Stadt gewerbsmässig mit gebrauchten Waren handelt, muss sich beim Einwohneramt als **Trödelgewerbe** (Handel mit Gebrauchtwaren) anmelden. Die Anmeldung kostet CHF 50. Dazu kommen drei Pflichten:
+- Jeden Kauf und Verkauf 5 Jahre lang schriftlich belegen.
+- Bei Käufen über CHF 100 den Ausweis der verkaufenden Person prüfen.
+- Ware, die gestohlen aussieht, der Polizei melden.
+
+Quelle: [Basel-Stadt, Trödelgewerbe](https://www.bs.ch/jsd/bdm/bevoelkerungsamt/einwohneramt/troedelgewerbe). Das gilt für **alle** Wiederverkaufs-Ideen aus den bisherigen Nächten (Thermomix, Jura, Objektive, Velo-Teile usw.). Das geplante `occasionJournal` (4. Dezember) muss darum von Anfang an Ausweis-Prüfung und Herkunft speichern.
+
+**Zweite Erkenntnis:** Die beste **neue** Börsen-Idee ist eine Verbesserung einer bestehenden. Die klassische Kurs-Drift nach Quartalszahlen ist in den USA fast verschwunden. Bewertet man aber den **Text** des Telefongesprächs zu den Quartalszahlen (gute oder schlechte Nachricht), bleibt die Drift auch in neueren Jahren deutlich ([Meursault et al., JFQA 2023](https://cambridge.org/core/journals/journal-of-financial-and-quantitative-analysis/article/peadtxt-postearningsannouncement-drift-using-text/5EB217BB68B5FB054FE38541BAAC4679)). Genau das kann eine KI wie Claude gut.
+
+**Dritte Erkenntnis:** Es gibt jetzt einen echten Vergleichs-Massstab für A&T. Das Halal-KI-Portfolio „Sharia-AIGrowth“ von eToro hat eine öffentliche Monats-Bilanz seit Februar 2024. Laut eToro brachte es 2025 +18,9 % und 2026 bis etwa August +12 bis +14 %. Der grösste Rückgang über ein Jahr war −8,9 % ([eToro](https://www.etoro.com/smartportfolios/sharia-aigrowth/stats)). Die Zahl für 2024 ist teilweise zurückgerechnet und darum weniger verlässlich. Der Autopilot von A&T sollte sich daran messen und nicht nur an SPUS.
+
+---
+
+### 1. Ton des Gesprächs zu den Quartalszahlen bewerten (PEAD.txt)
+
+- **Was:** Nach den Quartalszahlen hält die Firmenleitung ein Telefongespräch mit Analysten (Earnings Call). Die KI liest die Abschrift (Transcript) und bewertet: Klingen die Aussagen besser oder schlechter als erwartet? Nur Aktien mit **klar guter** Bewertung und gleichzeitig positiver Zahlen-Überraschung kommen auf die Merkliste. Gehalten wird einige Wochen. Aktien mit klar schlechtem Ton werden nicht gekauft.
+- **Warum halal:** Nur Kauf von Aktien der Halal-Liste mit eigenem Geld. Das Lesen öffentlicher Firmen-Gespräche ist erlaubte Information.
+- **Belege:**
+  - Meursault, Liang, Routledge & Scanlon (JFQA 2023), Daten ab 2010: Die „Text-Überraschung“ sagt die Kurs-Drift über ein ganzes Jahr besser voraus als die klassische Zahlen-Überraschung. Sie bleibt auch in den letzten Jahren deutlich, in denen die klassische Drift fast null ist ([JFQA](https://cambridge.org/core/journals/journal-of-financial-and-quantitative-analysis/article/peadtxt-postearningsannouncement-drift-using-text/5EB217BB68B5FB054FE38541BAAC4679), [Arbeitspapier Fed Philadelphia](https://www.philadelphiafed.org/-/media/FRBP/Assets/working-papers/2021/wp21-07.pdf)). **Einschränkung:** Der Gewinn ist als Kauf **und** Leerverkauf gerechnet. Wie viel auf die reine Kauf-Seite fällt, war nicht nachprüfbar.
+  - Eine Arbeit von 2026 bewertet die Aussagen je nach Sprecher (Chef, Finanzchef) und findet eine klare Vorhersagekraft beim S&P 500, vor Kosten ([arXiv 2604.13260](https://arxiv.org/pdf/2604.13260), nicht begutachtet). Eine Masterarbeit der HEC Montréal (2025) findet, dass die Stimmung im Gespräch **gerade bei reinen Käufen** gut funktioniert ([HEC](https://biblos.hec.ca/biblio/memoires/seguin_benjamin_m2025.pdf)).
+- **Gewinn und Risiko:** Kein fester Wert belegt. Als Verbesserung der bestehenden Quartalszahlen-Regel (Platz 9) vielleicht 1 bis 3 % pro Jahr auf diesen Teil des Depots, sehr unsicher. **Gefahr beim Testen:** Eine KI kennt vergangene Kurse aus ihrem Training. Ein Rückblick-Test mit alten Gesprächen wäre darum zu schön („Vorwissen“, look-ahead bias). Nur ab heute vorwärts testen.
+- **Automatisierung:** voll, wenn es eine Quelle für Abschriften gibt. Yahoo liefert keine. Möglich sind die Seiten der Firmen (Investor Relations, oft als PDF), kostenlose Zusammenfassungen in den Nachrichten oder ein bezahlter Datendienst. Kosten und Bedingungen vorher prüfen.
+- **Bauplan für A&T:**
+  - KI-Gehirn: neue Route `/abo/gespraech?symbol=` liefert den Text der letzten Abschrift (Quelle offen, siehe oben).
+  - `js/labor.js`, neue Funktion `gespraechsTon(symbol)`: schickt den Text an die gewählte KI (lokal, wegen des Limits) mit der festen Frage „Bewerte von −2 bis +2: Waren die Aussagen besser oder schlechter als die Erwartungen? Antworte nur mit der Zahl und einem Satz Begründung.“ Ergebnis mit Datum speichern.
+  - In `pilotPruefung()` (`js/autopilot.js`): Aktien mit Quartalszahlen in den letzten 3 Tagen und Ton ≥ +1 kommen in den Kontext der Morgenprüfung. Ton ≤ −1 ist eine Bremse.
+  - `js/labor.js`, `SETUP_GRUPPEN`: neue Gruppe „Gesprächs-Ton“ (gut / neutral / schlecht / unbekannt). 6 Monate nur mitschreiben, dann entscheiden.
+
+### 2. Sperrfrist nach dem Börsengang: kurz vorher nicht kaufen (Bremse)
+
+- **Was:** Nach einem Börsengang (IPO) dürfen die alten Besitzer ihre Aktien meist 180 Tage lang nicht verkaufen (Sperrfrist, englisch Lock-up). Läuft die Frist ab, verkaufen viele, und der Kurs fällt oft. A&T kauft eine Aktie darum nicht in der Zeit von etwa 7 Handelstagen vor bis 2 Tage nach dem Ende der Sperrfrist.
+- **Warum halal:** Eine Bremse, kein eigenes Geschäft.
+- **Belege:** Field & Hanka (Journal of Finance 2001): −1,5 % in 3 Tagen und dauerhaft 40 % mehr Handel ([IDEAS](https://ideas.repec.org/a/bla/jfinan/v56y2001i2p471-500.html)). Eine Masterarbeit der Aalto-Universität mit 2'428 US-Börsengängen von 2003 bis 2022 findet den Effekt weiterhin, stärker bei Firmen mit Wagniskapital-Gebern ([Aalto](https://aaltodoc.aalto.fi/items/05aae052-991d-4947-8363-6b2a5df9fb89/full)). Erasmus-Arbeit (2000 bis 2020): −0,94 % in den 5 Tagen vorher ([Erasmus](https://thesis.eur.nl/pub/60187/Bachelor-Thesis-Final-Version-498076ll.pdf)).
+- **Gewinn und Risiko:** Ein vermiedener Verlust von etwa 1 bis 1,5 % pro betroffenem Kauf. Betrifft nur junge Firmen, also wenige Käufe. Klein, aber fast gratis.
+- **Automatisierung:** voll. Die Frist ist nicht immer genau 180 Tage; der erste Handelstag aus dem Kursverlauf ist eine Annäherung.
+- **Bauplan für A&T:** `js/strategie.js`, `kaufCheckliste()`: neuer Punkt „Nicht kurz vor Ende der Sperrfrist“. Erster Handelstag = ältester Tag in `/abo/verlauf` (dazu die Route um `range=max` und Rückgabe `ersterTag` ergänzen). Gesperrt, wenn heute zwischen Tag 170 und Tag 185 nach dem ersten Handelstag liegt. Aus „20 Punkte“ werden 21; den Text „20-Punkte-Prüfung“ dann anpassen.
+
+### 3. Neu auf der Scharia-Liste von Malaysia (nur Labor)
+
+- **Was:** Die Börsenaufsicht von Malaysia (Securities Commission, SC) veröffentlicht zweimal im Jahr (Ende Mai und Ende November) die Liste der schariakonformen Aktien. Aktien, die **neu** auf die Liste kommen, können danach von islamischen Fonds gekauft werden. A&T kauft nur **viel gehandelte** Neuaufnahmen kurz nach der Veröffentlichung.
+- **Warum halal:** Kauf von Aktien, die gerade als schariakonform bestätigt wurden.
+- **Belege:**
+  - Qadi, Sharma & Medda („The Price of Permission“, 2026, 25 Listen von November 2013 bis November 2025): In Malaysia hat die Aufnahme einen Preis, aber **nur bei genügend gehandelten Aktien**. In den USA gibt es keinen solchen Effekt, auch nicht nach der Regeländerung von S&P und Dow Jones im September 2023 ([arXiv 2608.12634](https://arxiv.org/pdf/2608.12634), nicht begutachtet).
+  - Mazouz, Mohamed & Saadouni (Journal of Business Ethics 2019, 8'250 Aktien, 1999 bis 2012): Aufnahmen in den Dow Jones Islamic Market Index bringen Mehrertrag, Streichungen Minderertrag, stärker in Schwellenländern ([IDEAS](https://ideas.repec.org/a/kap/jbuset/v154y2019i3d10.1007_s10551-016-3389-y.html)). Die genauen Zahlen waren nicht lesbar.
+  - Indonesien (ISSI-Index): kein Effekt ([Wahyono 2023](https://doi.org/10.1007/s40821-023-00249-0)).
+  - Die S&P-Scharia-Indizes werden monatlich, die Dow-Jones-Islamic-Indizes vierteljährlich überprüft ([S&P DJI](https://www.spglobal.com/spdji/en/documents/additional-material/faq-shariah-indices-methodology.pdf)). **Diese US-Änderungen nicht handeln.**
+- **Gewinn und Risiko:** unbekannt. Wenige Ereignisse (zweimal im Jahr), Malaysia-Aktien sind im Übungs-Depot über Yahoo handelbar (`.KL`), kosten aber mehr. Gestrichene Aktien verkauft A&T ohnehin (Halal-Liste).
+- **Bauplan für A&T:** `js/halal-welt.js` wird erzeugt (nicht von Hand ändern). Beim nächsten Erzeugen pro malaysischer Aktie das Datum der ersten Aufnahme mitschreiben (`seit`). `js/labor.js`, `SETUP_GRUPPEN`: Gruppe „Neu auf der SC-Liste (unter 60 Tage) / schon länger“. Nur mitschreiben, frühestens nach der Liste von Mai 2027 auswerten. Mindest-Tagesumsatz z. B. USD 2 Mio.
+
+### 4. Ölpreis als verzögertes Signal für Branchen (nur Labor)
+
+- **Was:** Die Börse reagiert auf Ölpreis-Änderungen langsam. Fällt der Ölpreis zwei Wochen lang deutlich, steigen Branchen, die viel Öl verbrauchen (Detailhandel, Autos, Fluggesellschaften, Restaurants), oft erst in den Wochen danach. A&T **liest** den Ölpreis nur und handelt **kein** Öl und keine Futures.
+- **Warum halal:** Der Ölpreis ist eine Information. Gekauft werden nur Halal-Aktien.
+- **Belege:** Driesprong, Jacobsen & Maat (JFE 2008): Ölpreis-Änderungen sagen die Rendite in 12 von 18 Ländern voraus, mit einigen Tagen Verzögerung; steigt Öl, fallen später die Aktien ([RePEc](https://econpapers.repec.org/RePEc:eee:jfinec:v:89:y:2008:i:2:p:307-327)). Fan & Jahan-Parvar (2012): Etwa ein Fünftel der US-Branchen folgt dem Ölpreis nach 6 bis 10 Handelstagen, nach etwa einem Monat ist der Effekt weg ([CXO](https://www.cxoadvisory.com/fundamental-valuation/prediction-of-industry-level-returns-based-on-oil-price-changes/)). **Gegenbelege:** Seit dem Schiefer-Öl-Boom in den USA schadeten Öl-Schocks den US-Branchen nicht mehr gleich ([RIETI](https://www.rieti.go.jp/jp/publications/dp/19e003.pdf)). Eine Studie mit Daten bis 2015 findet keine Vorhersage mehr für die G7-Länder (nicht nachgeprüft). Für die Golf-Börsen fehlt eine Studie.
+- **Gewinn und Risiko:** unsicher, vermutlich klein. Eine langsame Neigung (Gewichtung von Branchen), keine schnelle Strategie.
+- **Ein günstiger eigener Test:** Die Golf-Börsen sind am Freitag zu, der Ölpreis bewegt sich aber. Sagt die Freitags-Bewegung den Sonntag in Saudi-Arabien voraus? Das ist mit Yahoo-Kursen schnell zu prüfen (`CL=F` nur lesen, Index `^TASI.SR`).
+- **Bauplan für A&T:** KI-Gehirn: `/abo/verlauf?symbol=CL=F` muss funktionieren (Sonderzeichen `=` prüfen). `js/labor.js`, neue Funktion `oelSignal()`: Änderung der letzten 10 Handelstage. `SETUP_GRUPPEN`: Gruppe „Öl 10 Tage gefallen / gestiegen / ruhig“ mit der Branche aus `brancheGenau()`. Wichtig: Der Autopilot darf `CL=F` nie kaufen; `edelmetallDigital()` bzw. die Halal-Liste verhindern das schon, trotzdem in `kaufCheckliste()` keinen Sonderweg bauen.
+
+### 5. Aufnahme in den MSCI-Schwellenländer-Index am Golf und in Asien (nur Labor)
+
+- **Was:** MSCI kündigt Aufnahmen in den Schwellenländer-Index (Emerging Markets) etwa 2 Wochen vor dem Stichtag an. Viele Indexfonds müssen am Stichtag kaufen. A&T kauft angekündigte Halal-Aufnahmen aus Saudi-Arabien, den Emiraten, Malaysia oder Indonesien nach der Ankündigung und verkauft am Stichtag.
+- **Belege:** Eine Studie mit 22 entwickelten und 16 Schwellenländern findet Mehrertrag von der Ankündigung bis zum Stichtag, der noch etwa 60 Tage anhält ([EFMA 2017](https://efmaefm.org/0EFMAMEETINGS/EFMA%20ANNUAL%20MEETINGS/2017-Athens/papers/EFMA2017_0077_fullpaper.pdf)). Einzelfälle: Bei Saudi-Arabien 2019 lief der Kurs vorher schon stark, bei Kuwait 2020 nicht. Keine saubere Studie für den Golf gefunden. Beim S&P 500 ist ein solcher Effekt seit 2010 fast weg (7. Dezember).
+- **Gewinn und Risiko:** unbekannt. Kurze Haltedauer (2 Wochen) passt schlecht zum Steuer-Schutz (Platz 1). Darum nur im Übungs-Depot.
+- **Bauplan für A&T:** MSCI veröffentlicht die Überprüfungen im Februar, Mai, August und November. Für den Anfang reicht eine von Hand gepflegte Liste `INDEX_EREIGNISSE = [{ symbol, angekuendigt, stichtag }]` in `js/labor.js`, Auswertung über `SETUP_GRUPPEN`.
+
+### 6. Kleine Halal-ETFs nur bei kleiner Spanne kaufen (Kosten-Bremse)
+
+- **Was:** Kleine ETFs wie SPWO, UMMA, SPSK oder MNZL werden wenig gehandelt. Die Spanne zwischen Kauf- und Verkaufspreis (Spread) und die Abweichung vom Inhaltswert (NAV) können dort grösser sein. A&T kauft sie nur mit Limit und nur, wenn die Spanne klein ist.
+- **Belege:** Petajisto (Financial Analysts Journal 2017): Abweichungen vom Inhaltswert liegen meist innerhalb von 1 bis 2 %, am grössten bei internationalen und wenig gehandelten ETFs ([CFA Institute](https://rpc.cfainstitute.org/research/financial-analysts-journal/2017/inefficiencies-in-the-pricing-of-exchange-traded-funds)). Die Abweichung halbiert sich aber in weniger als einem halben Tag ([Fed 2020](https://www.federalreserve.gov/econres/feds/files/2020097pap.pdf)). **Darum keine eigene Strategie**, nur eine Bremse. SPUS und HLAL weichen meist nur etwa ±0,05 % ab; bei HLAL wurde einmal eine Spanne von etwa 0,34 % gesehen ([ETF Central](https://www.etfcentral.com/compare-etfs/SPUS-vs-HLAL), einzelne Momentaufnahme).
+- **Gewinn und Risiko:** Gespart werden je Kauf etwa 0,1 bis 0,3 %. Bei Kern-Käufen und beim Sukuk-Parkplatz lohnt sich das.
+- **Bauplan für A&T:** KI-Gehirn: `/abo/kurs` um Geld- und Briefkurs (`bid`, `ask`) ergänzen, falls Yahoo sie liefert. `js/depot.js`, `orderRegeln()`: Bei Symbolen aus `HALAL_ETF_UNIVERSUM` Kauf nur, wenn `(ask − bid) / kurs ≤ 0,2 %`; sonst Limit-Auftrag beim Mittelkurs vormerken und in der nächsten Runde erneut prüfen.
+
+### Geprüft und für die Börse verworfen (diese Nacht)
+
+- **Analysten-Hochstufungen und -Herabstufungen:** Die Kurs-Drift danach war von 2003 bis 2010 nicht mehr von null verschieden ([Altınkılıç, Hansen & Ye, JFE 2016](https://econpapers.repec.org/RePEc:eee:jfinec:v:119:y:2016:i:2:p:371-398)). Die Reaktion kommt innerhalb von etwa 30 Minuten ([Bradley et al., JF 2014](https://ideas.repec.org/a/bla/jfinan/v69y2014i2p645-673.html)), zu schnell für A&T.
+- **Quartalszahlen am Freitag** (Anleger sind abgelenkt): Der Effekt kommt vor allem davon, welche Firmen am Freitag berichten ([Michaely, Rubin & Vedrashko 2016](https://ideas.repec.org/a/eee/jaecon/v62y2016i1p24-45.html)). In Europa und Japan nach 2023 kein Wochentags-Effekt.
+- **Aktienrückkäufe in den USA:** Die langsame Kurs-Drift nach der Ankündigung ist in neueren Daten weitgehend verschwunden ([Fu & Huang, JFQA](https://cambridge.org/core/services/aop-cambridge-core/content/view/3A0AA39EF30BB41483794352CDB40BAC/S0022109017000084a.pdf/timing_and_source_of_longrun_returns_following_repurchases.pdf)). In Japan und Asien ist er noch messbar (Masterarbeit Uni Zürich, [Merlin](https://www.merlin.uzh.ch/publication/show/23577)), die Daten (TDnet) liefert Yahoo aber nicht. Später prüfen.
+- **Nordwärts-Geldflüsse nach China:** Die Börse Hongkong veröffentlicht die Flüsse seit dem 13. Mai 2024 nicht mehr laufend ([HKEX](https://www.hkex.com.hk/News/Market-Communications/2024/2404122news)).
+- **52-Wochen-Tief:** Der Gewinn lag bei den kleinsten Firmen, die A&T nicht handeln kann; andere Studien finden das Gegenteil ([CXO](https://www.cxoadvisory.com/technical-trading/trading-after-52-week-highs-and-lows/)).
+- **Reform der Börse Tokio** (Firmen mit tiefem Kurs-Buchwert-Verhältnis): Die Neubewertung kam 2023/24 und ist wohl vorbei ([ECGI](https://www.ecgi.global/publications/working-papers/investor-repricing-of-chronic-undervaluation-evidence-from-the-tokyo)).
+- **Handelsunterbrüche und Investoren-Konferenzen:** danach eher fallende Kurse, nur als Bremse denkbar.
+
+### Konkurrenz und offene Fragen: was neu ist
+
+1. **eToro „Sharia-AIGrowth“** (KI von Arabesque, 34 Aktien, seit Februar 2024): der einzige Halal-KI-Topf mit öffentlicher Monats-Bilanz (Zahlen oben). **Für A&T:** in `js/autopilot.js`, `testAuswertung()`, einen zweiten Vergleich neben `VERGLEICH_ETF` anzeigen (Monatswerte von Hand eintragen, da eToro keine freie Schnittstelle hat).
+2. **Robinhood „Agentic Trading“** (seit 27. Mai 2026): Fremde KI-Assistenten handeln über MCP, aber nur in einem **eigenen, getrennten Konto**, mit einer Meldung bei jedem Trade und einem Pause-Knopf ([Robinhood](https://robinhood.com/us/en/newsroom/robinhood-is-now-open-to-agents/)). Keine Gewinnzahlen. **Für A&T im Echthandel übernehmen:** ein eigenes „KI-Budget“, Meldung pro Trade, Pause-Knopf.
+3. **Musaffa** hat seit Februar 2026 einen eigenen Broker (über Alpaca) für US-Aktien: Prüfung und Handel an einem Ort ([Business Wire](https://www.businesswire.com/news/home/20260226409179/en)). Für die Schweiz nicht bestätigt.
+4. **Composer:** Eigene Strategie-Seiten widersprechen der Werbung. „Holy KMLM 2026“ steht 2026 bei −67,5 %, eine Strategie mit angeblich 189 % pro Jahr „ausserhalb der Testdaten“ steht 2026 bei −10 % ([Composer](https://www.composer.trade/trading-strategies/holy-kmlm-2026-edition-1Jp1y6yJyMox6MXtuzUs)). Ein klares Beispiel für **Überanpassung** (eine Regel passt perfekt auf die Vergangenheit und versagt danach). Lehre für das Labor: Regeln mit wenigen Stellschrauben, nur vorwärts bewerten.
+5. **Copy-Trading:** Eine Studie (2025) zeigt, dass Leute nach Beliebtheit kopieren, und Beliebtheit hängt kaum mit Leistung zusammen ([arXiv 2507.01817](https://www.arxiv.org/pdf/2507.01817)). Bestätigt den Verzicht. Im Labor Regeln immer nach Gewinn **im Verhältnis zum Risiko** ordnen, nie nach Trefferquote allein.
+6. **Public „Generated Assets“** (KI baut aus einem Satz einen eigenen Index, 0,49 % Gebühr pro Jahr): keine unabhängigen Echtgeld-Zahlen ([Public](https://public.com/get/generated-assets)).
+7. **Sarwa** (Emirate): Halal-Portfolios aus iShares-Islamic-ETFs, 0,5 bis 0,85 % Gebühr pro Jahr; die angegebenen 9,8 % pro Jahr ohne Zeitraum. **Wahed UK** „Very Aggressive“: 10 % pro Jahr über 5 Jahre (Februar 2021 bis Januar 2026) ([Wahed](https://www.wahed.com/uk/investing/portfolio/very-aggressive)). **Hejaz** (Australien), **Kestrl** (UK): nichts Neues mit Belegen. **Islamicly** bietet „digitales Gold“ an, das verletzt die Regeln des Nutzers. **Pionex** handelt Aktien-Token (keine echten Aktien) und bietet Hebel an: nicht halal. **Trade Republic** ist in der Schweiz weiterhin nicht verfügbar. **Alpaca** für Nicht-US-Kunden weiter nur auf Einladung; die EU-Zulassung gilt nicht für die Schweiz.
+8. **Offene Frage Sukuk-ETFs (Platz 3):**
+   - Für **SPSK** nennt eine Drittseite Raqaba als Scharia-Berater mit jährlicher Prüfung nach AAOIFI ([HalalWallet](https://www.halalwallet.us/providers/spfunds/sp-funds-dow-jones-global-sukuk-etf)), nicht im Prospekt bestätigt.
+   - Für **iShares SKUK** (SIX) nennt keine gefundene BlackRock-Seite ein Scharia-Gremium. Im Prospekt nachlesen ([Prospekt](https://blackrock.com/uk/literature/prospectus/ishares-ii-plc-prospectus-supplement-en.pdf)).
+   - Der **HSBC Global Sukuk UCITS ETF** (London, `HBKU`, Kosten 0,37 bis 0,40 %) folgt dem FTSE IdealRatings Sukuk Index, die Prüfstelle ist also benannt ([justETF](https://www.justetf.com/uk/etf-profile.html?isin=IE000E8WZD37)). **Darum als erste Wahl für den Parkplatz vorschlagen**, sofern Yahoo Kurse liefert.
+   - Die neue AAOIFI-Norm 62 (echtes Eigentum an den Vermögenswerten) ist weiterhin nur ein **Entwurf**; die Einführung wurde im November 2025 verschoben ([Enterprise](https://enterpriseam.com/uae/2025/11/20/aaoifi-delays-standard-62-rollout-amid-growing-concerns-over-its-appeal-to-markets/)). Die Frage bleibt also Ansichtssache der Gelehrten.
+   - Yahoo-Kürzel: `SKUK.SW` sehr wahrscheinlich, `HBKU.L` gehört zum HSBC-Sukuk-ETF, `9403.SR` nicht bestätigt. Live in der App testen.
+9. **Offene Frage IBKR gegen Saxo Schweiz** (Platz 2):
+
+   | | IBKR | Saxo Schweiz |
+   | --- | --- | --- |
+   | Depotgebühr | keine | keine |
+   | Geldwechsel | etwa 0,002 % (mindestens USD 2) | 0,25 % |
+   | US-Aktien | ab USD 0,35 pro Auftrag (gestaffelt) | 0,08 %, mindestens USD 1 |
+   | SIX-Aktien | 0,05 %, mindestens CHF 1,50, plus etwa CHF 1,38 Börsengebühren | 0,08 %, mindestens CHF 3 |
+   | Umsatzabgabe (Schweizer Stempelsteuer) | keine (ausländischer Broker) | 0,075 % (Schweizer Titel) bzw. 0,15 % (ausländische) |
+   | Saudi-Arabien | über SNB Capital möglich, Gebühr nicht gefunden | nicht bestätigt |
+   | Indonesien | nicht bestätigt | keine neuen Kunden seit Juli 2024 |
+
+   Quellen: [The Poor Swiss](https://thepoorswiss.com/saxo-vs-interactive-brokers/), [moneyland](https://www.moneyland.ch/en/saxo-bank/online-trading/online-trading), [IBKR Tadawul](https://www.interactivebrokers.com/support/faq/content/trade-stocks-saudi-exchange-tadawul-670251309). **Ergebnis:** Für einen Autopiloten mit vielen Käufen an vielen Börsen ist IBKR klar günstiger, vor allem wegen Geldwechsel und Stempelsteuer.
+10. **Offene Frage Steuer (Platz 1):** Kreisschreiben Nr. 36 der ESTV (2012) gilt weiterhin. Kein gewerbsmässiger Handel liegt sicher vor, wenn **alle fünf** Punkte erfüllt sind: Haltedauer mindestens 6 Monate; Käufe und Verkäufe zusammen höchstens 5-mal das Vermögen am Jahresanfang; kein geliehenes Geld (oder Erträge höher als Schuldzinsen); Derivate nur zur Absicherung; Kursgewinne unter 50 % des Einkommens (der letzte Punkt diese Nacht nicht im Original bestätigt). Ein Bundesgerichts-Urteil vom 19. Mai 2026 (9C_325/2025, nur aus einem Beobachter-Bericht) lehnte den Antrag eines Ehepaars ab, als gewerbsmässig zu gelten, um Verluste abzuziehen ([Beobachter](https://www.beobachter.ch/geld/ehepaar-darf-millionen-borsenverluste-nicht-von-den-steuern-abziehen-955332)). Ein Urteil speziell zu Handels-Bots gibt es nicht. Der Kanton Thurgau führt seine Praxis seit September 2026 auch für Gold, Devisen und Krypto ([Steuerpraxis TG](https://steuerpraxis.tg.ch/steuerpraxis/2026-09/stp-20-nr-2-gewerbsmassiger-handel-mit-wertschriften-gold-devisen-oder-kryptowahrungen)).
+
+---
+
+### Ausserhalb der Börse
+
+**Zuerst:** Die Anmeldung als Trödelgewerbe (siehe oben) gilt für alles hier. Ausserdem neu als Einkaufsquelle: **eGant**, die laufenden Online-Versteigerungen des Betreibungs- und Konkursamts Basel-Stadt, auch Elektronik und Haushaltsgeräte, ohne Garantie ([bs.ch](https://www.bs.ch/gerichte-judikative/betreibungs-und-konkursamt/versteigerung-und-verkauf)). Bei Einkäufen im Ausland gilt seit 1. Januar 2025: Ab CHF 150 Warenwert ist die Mehrwertsteuer auf dem ganzen Betrag fällig ([BAZG](https://www.bazg.admin.ch/de/wertfreigrenze-mehrwertsteuer-einreise-150-franken)).
+
+**Boykott-Ergänzung:** Siemens steht auf der Liste der Konsum-Boykott-Prioritäten von BDS, zusammen mit HP, Dell, Intel, AXA, Carrefour, Chevron, Teva, SodaStream, Reebok, Disney+ und RE/MAX ([Outlook India](https://www.outlookindia.com/international/three-years-after-october-7-how-bds-and-israeli-product-boycott-reached-mainstream-consumers)). Gegen **Keysight** (Messgeräte) gibt es Aktionen wegen Lieferungen an die israelische Armee ([The Canary](https://www.thecanary.co/uk/news/2026/01/23/direct-action-targets-keysight-technologies-over-israeli-arms/)). Beide nicht handeln. Vor der nächsten Version mit der `BOYKOTT`-Liste in `js/depot.js` abgleichen (nur prüfen, diese Nacht kein App-Code).
+
+#### 7. Siebträger-Espressomaschinen und Mühlen instand stellen
+
+- **Was:** Hochwertige Siebträger-Maschinen (Rocket, ECM, Profitec, Lelit) und Mühlen (Eureka, Mahlkönig) kaufen, die verkalkt, defekt oder schlecht inseriert sind. Dichtung der Brühgruppe ersetzen, entkalken, reinigen, gut fotografieren, verkaufen. Ähnlich wie die Jura-Idee vom 6. Dezember, aber mit höheren Preisen und einfacherer Technik (weniger Elektronik).
+- **Warum halal:** Kaufen, reparieren, ehrlich beschreiben (inklusive der Reparaturen). Für Rocket, ECM, Profitec, Lelit und Eureka keine Boykott-Erwähnung gefunden. La Marzocco gehört zu 88 % De'Longhi ([Daily Coffee News](https://dailycoffeenews.com/2026/10/23/delonghi-boosts-ownership-of-la-marzocco-and-eversys-business-to-88/)), auch dort nichts gefunden. Vor dem Start mit der Boycat-App prüfen.
+- **Belege:**
+  - Rocket Appartamento mit Faustino-Mühle und Zubehör: **verkauft** für CHF 999 auf Ricardo ([Ricardo](https://www.ricardo.ch/de/a/rocket-appartamento-faustino-muehle-barista-set-1312338674/)).
+  - ECM Synchronika: Angebote CHF 1'950 (Tutti) und CHF 2'250 (Ricardo), neu CHF 3'290 ([Tutti](https://www.tutti.ch/de/vi/ecm-synchronika-with-flow-control/79375233), [Blaser](https://blasercafe.ch/en/espresso-machines/ecm-synchronika-espresso-machine)).
+  - Digitec verkauft selbst gebrauchte Mühlen: Eureka Specialita CHF 499 statt 549, Silenzio CHF 288 statt 449 ([Digitec](https://www.digitec.ch/en/s1/product/eureka-mignon-specialita-eu-plug-coffee-grinders-11066564)).
+  - **Gegenstimme:** Eine Fachperson im Forum Home-Barista hält das Instandstellen mit Gewinn für „ziemlich schwierig“ ([Home-Barista](https://www.home-barista.com/advice/how-much-should-i-pay-for-this-broken-rancilio-classe-8-one-group-t66443.html)). Die Ratgeber mit „40 bis 150 % Marge“ stammen von einem App-Anbieter ohne Daten.
+- **Gewinn und Risiko:** Grobe Schätzung: **CHF 150 bis 500 pro Maschine**, 3 bis 6 Stunden Arbeit, Kapital CHF 500 bis 2'000 pro Stück, Geld in 1 bis 3 Wochen. Risiken: Kessel unter Druck und Strom. Nach der Niederspannungs-Verordnung (NEV) dürfen nur sichere Geräte verkauft werden ([ESTI](https://www.esti.admin.ch/en/topics/electrical-products/market-surveillance)). Wer das nicht sicher prüfen kann, lässt Kessel- und Elektroarbeiten von einem Fachgeschäft machen. Versteckte Schäden.
+- **Automatisierung:** gespeicherte Suchen auf Modellnamen plus „defekt“ oder „entkalken“ (eBay offiziell mit E-Mail und Push; bei Ricardo und Tutti in der App prüfen). Rechnen voll. Rest Handarbeit.
+- **Bauplan für A&T:** In der geplanten Datei `js/occasion.js` Einträge in `EINKAUF_LIMITEN` (7. Dezember) für Rocket Appartamento, ECM Synchronika, Profitec Pro 700, Eureka Specialita. Prüfliste: Druck am Manometer, Dichtung der Brühgruppe, Kalk im Kessel, Pumpe, Erdung, Kaufbeleg.
+
+#### 8. Labor- und Messgeräte aus Auflösungen und Versteigerungen
+
+- **Was:** Oszilloskope (Rohde & Schwarz, Tektronix) und Analysenwaagen (Mettler-Toledo) aus Firmen-Auflösungen und Konkurs-Versteigerungen kaufen und an Werkstätten, Schulen und Bastler verkaufen.
+- **Warum halal:** Kaufen, besitzen, ehrlich beschreiben, besonders den Prüfzustand. **Keysight nicht handeln** (siehe Boykott-Ergänzung). Rohde & Schwarz hat eine Tochter in Israel, aber keine Kampagne gefunden; Mettler-Toledo hat nur ein Verkaufsbüro dort. Beide mit Boycat prüfen.
+- **Belege:** Rohde & Schwarz RTB2004 mit Optionen **verkauft** für 2'750 Euro (eBay.de, ein einzelner Verkauf, [eBay](https://www.ebay.de/itm/297084857731)). Mettler-Waagen XS205 und XPE205 als Angebote 3'200 bis 3'500 Dollar. Tektronix TBS1052B gebraucht etwa 319 Dollar statt 777 neu (Angebot).
+- **Gewinn und Risiko:** pro Stück oft mehrere hundert Franken, aber das Angebot ist unregelmässig. „Ungeprüft“ verkaufte Geräte verlieren stark an Wert; ohne Kalibrierung keine Zusage zur Genauigkeit machen ([Keysight-Ratgeber](https://www.keysight.com/used/fi/en/knowledge/guides/used-oscilloscope-buying-guide)). Kapital CHF 500 bis 3'000.
+- **Automatisierung:** Suchabos auf Modellnummern bei Troostwijk, Surplex, eGant und Ricardo, Rest Handarbeit mit Fachwissen.
+- **Bauplan für A&T:** nur Einträge in `EINKAUF_LIMITEN`, dazu in der Boykott-Prüfung von `js/occasion.js` die Marken Keysight und Siemens sperren.
+
+#### 9. Thule-Chariot-Veloanhänger (Saisonhandel)
+
+- **Was:** Kinder-Veloanhänger im Winter kaufen (November bis Februar) und im Frühling verkaufen (März bis Juni).
+- **Warum halal:** Kaufen, besitzen, ehrlich beschreiben. Für Thule keine Boykott-Erwähnung gefunden.
+- **Belege (meist Angebote):** Chariot Cross 2 auf Ricardo: Gebot CHF 519, Sofortkauf CHF 799 ([Ricardo](https://www.ricardo.ch/de/a/thule-chariot-cross-2-skis-accessories-1328457108/)). Chariot Sport 2 auf Tutti CHF 750 bis 999. Chariot CX1 auf eBay.de **verkauft** für 449 Euro. Eine Studie zu Saison-Preisen bei Gebrauchtem gibt es nicht, nur Erfahrungsberichte.
+- **Gewinn und Risiko:** grob CHF 80 bis 200 pro Anhänger, etwa 2 Stunden, Kapital CHF 400 bis 800 pro Stück. Sperrig, Lagerplatz nötig, Versand teuer (Abholung bevorzugen). Unterschied zur verworfenen Saison-Arbitrage mit Velos und Ski (5. Dezember): kleinerer, einheitlicher Markt, wenige Modelle. Trotzdem: Wenn der Frühling keinen Aufpreis bringt, bleibt nur ein kleiner Gewinn.
+- **Bauplan für A&T:** `EINKAUF_LIMITEN` mit Feld `saison: { kaufen: [11, 12, 1, 2], verkaufen: [3, 4, 5, 6] }`; `hoechstpreis()` zieht ausserhalb der Kauf-Monate nichts vor.
+
+#### 10. Märklin-Sammlungen aus Nachlässen, einzeln verkaufen (nur mit Geduld)
+
+- **Was:** Ganze Modellbahn-Sammlungen kaufen und Loks und Wagen einzeln verkaufen. Schweizer Modelle (SBB) erzielen höhere Preise.
+- **Belege:** Märklin Ae 6/6 analog auf Ricardo CHF 89 bis 120, digital (mfx) CHF 255 bis 300 (Angebote und Gebote, [Ricardo](https://www.ricardo.ch/de/s/m%C3%A4rklin%20ae%206%2F6/)). Wie viel Händler für Sammlungen zahlen, war nicht zu finden. Der Umsatz von Märklin sank 2024/25 auf 119,2 Mio. Euro, die Käufer werden älter ([drweb](https://www.drweb.de/maerklin/)).
+- **Gewinn und Risiko:** Gewinn pro Stunde tief bis mittel: viele billige Teile, jedes muss getestet und fotografiert werden. Schrumpfender Markt. Für Märklin und den Besitzer Simba Dickie keine Boykott-Erwähnung gefunden.
+- **Automatisierung:** Dieser Fall eignet sich am besten für **automatisches Inserieren**: Jede Lok hat eine Artikelnummer, daraus lassen sich Titel und Beschreibung als Vorlage erzeugen. Das Hochladen bleibt Handarbeit, weil Ricardo eine Partner-ID für die Schnittstelle verlangt.
+- **Bauplan für A&T:** `js/occasion.js`, Funktion `inseratVorlage(artikelnummer, zustand)`: erzeugt Titel und ehrliche Beschreibung (Zustand, getestet ja/nein, digital/analog) zum Kopieren.
+
+#### Ramadan 2027: Saisonhandel nur als kleine Ergänzung
+
+Der Ramadan beginnt voraussichtlich am **Montag, 8. Februar 2027** ([HalalTrip](https://www.halaltrip.com/prayer-tools/prayer-times/switzerland/zurich/ramadan)). Wer Ware verkaufen will, muss jetzt bestellen.
+- **Datteln:** Etwa die Hälfte der Medjool-Datteln weltweit stammt aus Israel, oft mit Herkunft „Westjordanland“ oder „Jordantal“ beschriftet ([Ethical Consumer](https://www.ethicalconsumer.org/food-drink/Palestine-Israel-dates)). Nur mit belegter palästinensischer (z. B. Zaytoun) oder tunesischer Herkunft. Wer Lebensmittel einführt und verkauft, braucht eine eigene, schriftliche Selbstkontrolle ([BLV-Merkblatt Onlinehandel](https://www.blv.admin.ch/dam/blv/de/dokumente/lebensmittel-und-ernaehrung/lebensmittelsicherheit/verantwortlichkeiten/infoblatt-onlinehandel-lebensmittel.pdf.download.pdf/Informationsblatt%20f%C3%BCr%20den%20Onlinehandel%20mit%20Lebensmitteln.pdf)). Zoll pro Herkunft im Zolltarif (Tares) prüfen.
+- **Gebetsteppiche und Dekoration:** Seit 2024 kein Industriezoll mehr, nur 8,1 % Einfuhr-Mehrwertsteuer ([SECO](https://www.seco.admin.ch/de/aufhebung-industriezoelle)). Einkauf 2 bis 12 Dollar, Angebote auf eBay.de 21 bis 35 Euro. Aber Aldi, Action und Kaufland verkaufen inzwischen günstige Ramadan-Ware ([echo24](https://www.echo24.de/welt/ramadan-halbmonde-neben-osterhasen-wie-der-handel-mit-muslimischer-deko-boomt-zr-94179884.html)).
+- **Urteil:** eine Saison pro Jahr, wenig automatisierbar, nach Versand und Gebühren kleine Marge. Nur sinnvoll, wenn der Nutzer ohnehin in der Gemeinschaft verkauft (z. B. über eine Moschee, mit deren Erlaubnis).
+
+#### Geprüft und verworfen (ausserhalb der Börse, diese Nacht)
+
+| Möglichkeit | Warum nicht |
+| --- | --- |
+| Industrie-Steuerungen (SPS-Module) | Einzelteile bringen wenig (Beckhoff EL1008 **verkauft** für 14 Euro, [eBay](https://www.ebay.de/itm/388432240320)), Fälschungen als „neu“ im Umlauf ([Rockwell](https://www.rockwellautomation.com/en-gb/sales/unauthorized-products.html)), Siemens ist Boykott-Ziel. Höchstens ganze Posten aus Auflösungen. |
+| woom-Kindervelos | Behalten 70 bis 85 % des Neupreises ([velocorner](https://velocorner.ch/en/used-2024-woom-woom-4-626907)), woom kauft selbst zurück (70 % bar oder 100 % als Gutschein, [woom](https://woom.com/en_US/where-can-i-find-a-used-woom-bike)). Kein Abstand zum Verdienen. |
+| Stokke Tripp Trapp | **verkauft** für 59 bis 150 Euro, sperrig, Marge sehr klein. |
+| Garmin-Uhren | Verlieren schnell und vorhersehbar an Wert (etwa 64 % nach einem Jahr, [the5krunner](https://the5krunner.com/2026/09/01/garmin-resale-value/)). Gewinn nur bei Fehlpreisen. |
+| Nintendo Switch 2 | Neu CHF 499 bei Digitec, gebraucht 350 bis 419 Euro (Angebote). Kein Abstand. |
+| Tonies-Figuren | Mittlerer Angebotspreis etwa 12 Euro ([monsterdealz](https://www.monsterdealz.de/magazin/tonies-gebraucht)), nur seltene Figuren lohnen sich. |
+
+**Werkzeuge der Plattformen (neu geprüft):** eBay hat gespeicherte Suchen mit E-Mail und Push ([eBay](https://www.ebay.de/help/buying/search-tips/saved-searches?id=4051)). Mit der Sell Inventory API (Schnittstelle zum Inserieren) kann man automatisch inserieren; dafür braucht man ein Entwickler-Konto und hinterlegte Regeln für Zahlung, Versand und Rückgabe, Privatkonten sind nicht ausdrücklich ausgeschlossen ([eBay](https://developer.ebay.com/api-docs/sell/inventory/static/overview.html)). Ricardo verlangt für die Schnittstelle eine Partner-ID ([Ricardo](https://help.ricardo.ch/hc/fr/articles/115002970729-How-to-start-quickly)); laut einem Anbieter nur mit einem bezahlten Pro-Shop und Handelsregister-Eintrag (nicht bestätigt). Seit 1. April 2026 gibt Ricardo bis zu 30 % Rabatt auf die Verkaufsgebühr ([Ricardo](https://help.ricardo.ch/hc/en-ch/articles/26398881565084-Discounts-on-the-selling-fee)); den Wert in `ausstiegsRechner` später anpassen.
+
+### Für die nächste Nacht offen
+
+- Eine bezahlbare, erlaubte Quelle für Abschriften der Quartalsgespräche finden (Kosten, Nutzungsbedingungen, Sprachen).
+- Im Prospekt von iShares SKUK und SP Funds SPSK das Scharia-Gremium nachlesen; Yahoo-Kürzel `SKUK.SW`, `HBKU.L`, `9403.SR` live in der App testen.
+- IBKR-Gebühren für Tadawul und Bursa Malaysia im Original.
+- Kreisschreiben 36, Punkt 5 (50-%-Regel) im Original bestätigen.
+- Aktienrückkäufe in Japan: Ergebnis der vorregistrierten Studie von 2025 ([Pacific-Basin Finance Journal 91](https://ideas.repec.org/a/eee/pacfin/v91y2025ics0927538x25000034.html)) und eine Datenquelle für TDnet.
+- Ausserhalb: verkaufte Preise für Siebträger-Maschinen auf Ricardo selbst ansehen; ob Ricardo und Tutti Suchabos mit Push haben; Anmeldung als Trödelgewerbe beim Einwohneramt Basel-Stadt klären (ab welchem Umfang „gewerbsmässig“).
+- Weiterhin offen: Netzwerk-Freigabe für finance.yahoo.com, sec.gov, arxiv.org, nber.org, interactivebrokers.com, estv.admin.ch.
 
 ---
 
