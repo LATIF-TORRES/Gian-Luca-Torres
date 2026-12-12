@@ -1,0 +1,15 @@
+{
+  "name": "arabisch-lesen-pdf",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Erstellt das PDF 'Arabisch lesen – von den Buchstaben bis zum Tajwid'",
+  "scripts": {
+    "build": "node build.js"
+  },
+  "dependencies": {
+    "@fontsource/amiri": "^5.2.0",
+    "@fontsource/amiri-quran": "^5.2.0",
+    "@fontsource/noto-naskh-arabic": "^5.3.1",
+    "@fontsource/noto-sans": "^5.2.0"
+  }
+}
